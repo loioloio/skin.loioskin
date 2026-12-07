@@ -1,4 +1,4 @@
 loioskin 1.0.0
 --------------
 - Lanzamiento inicial de loioskin.
-- Siete temas de escritorio: Windows 95, XP, 7, 10, 11, Linux y MAC.
+- Siete temas de escritorio intercambiables.

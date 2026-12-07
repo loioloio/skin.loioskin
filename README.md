@@ -12,6 +12,18 @@
   </p>
 </div>
 
+## Capturas
+
+<p align="center">
+  <img src="capturas/tema1.png" alt="Tema 1" width="48%" />
+  <img src="capturas/tema2.png" alt="Tema 2" width="48%" />
+  <img src="capturas/tema3.png" alt="Tema 3" width="48%" />
+  <img src="capturas/tema4.png" alt="Tema 4" width="48%" />
+  <img src="capturas/tema5.png" alt="Tema 5" width="48%" />
+  <img src="capturas/tema6.png" alt="Tema 6" width="48%" />
+  <img src="capturas/tema7.png" alt="Tema 7" width="48%" />
+</p>
+
 ## Instalación
 
 Descarga `skin.loioskin-1.0.0.zip` desde [Releases](https://github.com/loioloio/skin.loioskin/releases/latest) e instálalo en Kodi desde **Ajustes > Add-ons > Instalar desde archivo .zip**.
