@@ -1,13 +1,12 @@
-loioskin, skin para Kodi 21 Omega basada en Estuary, con
-siete temas de escritorio: Windows 95, XP, 7, 10, 11, Linux y manzana.
-Autor: RubénSDFA1laberot
+loioskin, a Kodi 21 Omega skin based on Estuary, with 7 themes.
+Author: RubénSDFA1laberot
 
 --------------------------------------------------------------------------
 
-Licencia del trabajo propio
+Own work license
 
-El arte propio (paneles, fondos, texturas, iconos dibujados
-para la skin y la fuente RetroPixel) se publican bajo:
+Original artwork (panels, backgrounds, textures, custom icons drawn for
+the skin, and the RetroPixel font) is licensed under:
 
     Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
     https://creativecommons.org/licenses/by-sa/4.0/
@@ -16,79 +15,78 @@ para la skin y la fuente RetroPixel) se publican bajo:
 
 Estuary
 
-loioskin deriva de Estuary, de phil65 e Ichabod Fletchman (equipo de Kodi).
-Los ficheros que vienen de Estuary, y los XML modificados a partir de
-ellos, conservan su licencia:
+loioskin is derived from Estuary, by phil65 and Ichabod Fletchman (Team Kodi).
+Files taken from Estuary, and XML files modified from them, keep their
+original license:
 
-  - Arte:   CC BY-SA 4.0
-            https://creativecommons.org/licenses/by-sa/4.0/
-  - Código: GNU GPL, versión 2.0
-            https://www.gnu.org/licenses/gpl-2.0
+  - Artwork: CC BY-SA 4.0
+             https://creativecommons.org/licenses/by-sa/4.0/
+  - Code:    GNU GPL, version 2.0
+             https://www.gnu.org/licenses/gpl-2.0
 
 --------------------------------------------------------------------------
 
-Iconos:
+Icons
 
-Cada uno conserva la licencia de su origen.
+Each icon set retains its upstream license:
 
-  - Windows 95: Chicago95, de grassmunk y colaboradores
-    (GPL-3.0-or-later / MIT, según su README).
+  - Theme 1 (95): Chicago95, by grassmunk and contributors
+    (GPL-3.0-or-later / MIT, per its README).
     https://github.com/grassmunk/Chicago95
 
-  - Windows XP: B00merang-Artwork/Windows-XP (GPL-2.0), solo reescalados.
+  - Theme 2 (XP): B00merang-Artwork/Windows-XP (GPL-2.0), rescaled only.
     https://github.com/B00merang-Artwork/Windows-XP
-    Los iconos de tiempo y de ajustes de XP son propios.
+    Weather and settings icons are original artwork.
 
-  - Windows 10: 
+  - Theme 4 (10):
     https://github.com/B00merang-Artwork/Windows-10
 
-  - Windows 11:
-    Los iconos de buscar, ajustes y apagado de la barra de tareas son de
-    Fluent UI System Icons, de Microsoft (MIT).
+  - Theme 5 (11):
+    Search, settings, and power icons on the taskbar are from
+    Fluent UI System Icons, by Microsoft (MIT).
     https://github.com/microsoft/fluentui-system-icons
 
-  - Linux: Papirus, de PapirusDevelopmentTeam (GPL-3.0).
+  - Theme 6: Papirus, by PapirusDevelopmentTeam (GPL-3.0).
     https://github.com/PapirusDevelopmentTeam/papirus-icon-theme
-    Tux es obra de Larry Ewing, creado con The GIMP; se permite su uso
-    citando al autor.
+    Tux is by Larry Ewing, created with The GIMP; free to use with
+    attribution.
 
-  - macOS: WhiteSur, de vinceliuice (GPL-3.0).
+  - Theme 7: WhiteSur, by vinceliuice (GPL-3.0).
     https://github.com/vinceliuice/WhiteSur-icon-theme
-    La manzana del menú Inicio es un dibujo propio.
-
+    The start menu icon is original artwork.
 
 --------------------------------------------------------------------------
 
-Fuentes
+Fonts
 
-  - Noto Sans y Noto Mono (SIL OFL 1.1): fonts/noto_license.txt
+  - Noto Sans and Noto Mono (SIL OFL 1.1): fonts/noto_license.txt
   - Open Sans (SIL OFL 1.1): fonts/opensans_license.txt
   - Inter (SIL OFL 1.1): fonts/inter_license.txt
   - Google Sans Flex (SIL OFL 1.1): fonts/googlesansflex_license.txt
   - W95FA (SIL OFL 1.1): fonts/w95fa_license.txt
   - Roboto (Apache-2.0): fonts/roboto_license.txt
-  - RetroPixel: propia, CC BY-SA 4.0.
+  - RetroPixel: original, CC BY-SA 4.0.
 
 --------------------------------------------------------------------------
 
-Otros recursos
+Other resources
 
-  - extras/home-images: fotos de pxhere.com bajo CC0 (ver el LICENSE de esa
-    carpeta).
-  - media/windows/subtitles/flags: banderas de Go Squared Ltd. (MIT, ver el
-    LICENSE.txt de esa carpeta).
-
---------------------------------------------------------------------------
-
-Marcas
-
-Microsoft, Windows y sus logotipos son marcas de Microsoft Corporation.
-Apple y macOS son marcas de Apple Inc. Linux es marca de Linus Torvalds.
-Esta skin no está afiliada a ninguna de estas empresas ni personas.
+  - extras/home-images: photos from pxhere.com under CC0 (see the LICENSE
+    file in that folder).
+  - media/windows/subtitles/flags: flags by Go Squared Ltd. (MIT, see the
+    LICENSE.txt file in that folder).
 
 --------------------------------------------------------------------------
 
-Aviso sobre el addon
+Trademarks
 
-Esta skin es de terceros y se puede desinstalar sin riesgo. No forma parte
-de Kodi ni del equipo de Kodi.
+Microsoft, Windows, and their logos are trademarks of Microsoft Corporation.
+Apple and macOS are trademarks of Apple Inc. Linux is a trademark of Linus
+Torvalds. This skin is not affiliated with any of these companies or people.
+
+--------------------------------------------------------------------------
+
+Add-on notice
+
+This is a third-party skin and can be uninstalled safely. It is not part
+of Kodi or Team Kodi.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- loioskin: mod de Estuary por RubénSDFA1laberot -->
-<addon id="skin.loioskin" version="1.0.0" name="loioskin" provider-name="RubénSDFA1laberot (basado en Estuary, de phil65 e Ichabod Fletchman)">
+<!-- loioskin: Estuary mod by RubénSDFA1laberot -->
+<addon id="skin.loioskin" version="1.0.0" name="loioskin" provider-name="RubénSDFA1laberot (based on Estuary, by phil65 and Ichabod Fletchman)">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>
@@ -16,7 +16,7 @@
 	</extension>
 	<extension point="xbmc.addon.metadata">
 		<platform>all</platform>
-		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0, GNU GENERAL PUBLIC LICENSE Version 3.0, MIT, SIL OFL 1.1, Apache 2.0 (ver LICENSE.txt)</license>
+		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0, GNU GENERAL PUBLIC LICENSE Version 3.0, MIT, SIL OFL 1.1, Apache 2.0 (see LICENSE.txt)</license>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -1,4 +1,4 @@
 loioskin 1.0.0
 --------------
-- Lanzamiento inicial de loioskin.
-- Siete temas de escritorio intercambiables.
+- Initial release of loioskin.
+- 7 switchable desktop themes.
