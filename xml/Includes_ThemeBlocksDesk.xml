@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Bloques por tema del indicador de carga, las etiquetas del escritorio y las fichas de las
+	     categorias de Home. Igual que en Includes_ThemeBlocksHome.xml, el include condicional se
+	     resuelve al cargar la ventana (el tema solo cambia con ReloadSkin) y la condicion lleva solo
+	     la parte de tema; lo dinamico se queda en el <visible>. -->
+	<include name="BusyIndicatorPlate">
+		<param name="plate">160</param>
+		<definition>
+			<control type="image">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>$PARAM[plate]</width>
+				<height>$PARAM[plate]</height>
+				<texture colordiffuse="$VAR[ThemeDialogHexVar]">windows/busy-plate.png</texture>
+			</control>
+		</definition>
+	</include>
+	<!-- 95: reloj de arena, la arena cae y gira media vuelta. -->
+	<include name="BusyIndicator95">
+		<definition>
+			<control type="multiimage">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>96</width>
+				<height>96</height>
+				<imagepath>windows/busy-win95</imagepath>
+				<timeperimage>110</timeperimage>
+				<fadetime>0</fadetime>
+				<loop>yes</loop>
+				<aspectratio>keep</aspectratio>
+			</control>
+		</definition>
+	</include>
+	<!-- XP: barra de progreso de Luna con tres bloques verdes. -->
+	<include name="BusyIndicatorXp">
+		<param name="xpwidth">136</param>
+		<definition>
+			<control type="multiimage">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>$PARAM[xpwidth]</width>
+				<height>$PARAM[xpwidth]</height>
+				<imagepath>windows/busy-xp</imagepath>
+				<timeperimage>70</timeperimage>
+				<fadetime>0</fadetime>
+				<loop>yes</loop>
+				<aspectratio>keep</aspectratio>
+			</control>
+		</definition>
+	</include>
+	<include name="BusyIndicatorWin7">
+		<param name="size">112</param>
+		<definition>
+			<control type="image">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<texture colordiffuse="FF2B74C0">windows/busy-win7.png</texture>
+				<animation effect="rotate" start="0" end="360" center="auto" time="1200" loop="true" reversible="false" condition="true">Conditional</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="BusyIndicatorWin10">
+		<param name="size">112</param>
+		<definition>
+			<control type="image">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<texture colordiffuse="FFFFFFFF">windows/busy-win10.png</texture>
+				<animation effect="rotate" start="0" end="360" center="auto" time="1400" loop="true" reversible="false" condition="true">Conditional</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="BusyIndicatorWin11">
+		<param name="size">112</param>
+		<definition>
+			<control type="image">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">windows/busy-win11.png</texture>
+				<animation effect="rotate" start="0" end="360" center="auto" time="1000" loop="true" reversible="false" condition="true">Conditional</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="BusyIndicatorLinux">
+		<param name="size">112</param>
+		<definition>
+			<control type="image">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<texture colordiffuse="FF3DAEE9">windows/busy-linux.png</texture>
+				<animation effect="rotate" start="0" end="360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
+			</control>
+		</definition>
+	</include>
+	<!-- Manzana: rueda de 12 marcas, una por fotograma, como el indicador de actividad de Manzana. -->
+	<include name="BusyIndicatorMac">
+		<param name="plate">160</param>
+		<param name="size">112</param>
+		<definition>
+			<!-- Manzana: placa oscura translucida de esquinas redondeadas, como los avisos de Manzana. -->
+			<control type="image">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>$PARAM[plate]</width>
+				<height>$PARAM[plate]</height>
+				<texture colordiffuse="E02A2A2D">windows/busy-plate-sq.png</texture>
+			</control>
+			<control type="multiimage">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<imagepath>windows/busy-mac</imagepath>
+				<timeperimage>83</timeperimage>
+				<fadetime>0</fadetime>
+				<loop>yes</loop>
+				<aspectratio>keep</aspectratio>
+			</control>
+		</definition>
+	</include>
+	<include name="DeskLabelBg95">
+		<param name="dots">true</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[x95]</left>
+				<top>102</top>
+				<width>$PARAM[w95]</width>
+				<height>30</height>
+				<texture colordiffuse="$PARAM[fill95]">colors/white.png</texture>
+				<visible>String.IsEqual(ListItem.Property(id),$PARAM[id])</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[x95]</left>
+				<top>102</top>
+				<width>$PARAM[w95]</width>
+				<height>30</height>
+				<texture>windows/desk-dots-$PARAM[w95].png</texture>
+				<visible>String.IsEqual(ListItem.Property(id),$PARAM[id]) + $PARAM[dots]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="DeskLabelBgMac">
+		<definition>
+			<control type="image">
+				<left>$PARAM[xmac]</left>
+				<top>101</top>
+				<width>$PARAM[wmac]</width>
+				<height>32</height>
+				<texture border="16" colordiffuse="$PARAM[fillmac]">windows/mac-pill.png</texture>
+				<visible>String.IsEqual(ListItem.Property(id),$PARAM[id])</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="HomeDeskFocus95">
+		<definition>
+			<focusedlayout width="231" height="146">
+				<control type="group">
+					<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
+					<include content="DeskLabelBgAll">
+						<param name="fill95" value="$VAR[ThemeHomeSelVar]"/>
+						<param name="fillmac" value="$VAR[ThemeFocusHexVar]"/>
+					</include>
+					<control type="image">
+						<left>75</left>
+						<top>8</top>
+						<width>80</width>
+						<height>80</height>
+						<texture>$VAR[HomeThumbVar]</texture>
+						<aspectratio>keep</aspectratio>
+						<animation effect="fade" start="0" end="100" time="300" reversible="false">Focus</animation>
+					</control>
+					<control type="image">
+						<left>75</left>
+						<top>8</top>
+						<width>80</width>
+						<height>80</height>
+						<texture colordiffuse="00FFFFFF">colors/black.png</texture>
+						<animation effect="fade" start="100" end="0" time="0" condition="[!Control.HasFocus($PARAM[panel_id])] | System.HasActiveModalDialog">Conditional</animation>
+					</control>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture>$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture colordiffuse="$VAR[ThemeDeskIconTintVar]">$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>98</top>
+					<width>231</width>
+					<height>38</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>font_desk95</font>
+					<textcolor>$VAR[ThemeHomeSelTextHexVar]</textcolor>
+					<label>$VAR[HomeLabelVar]</label>
+				</control>
+			</focusedlayout>
+		</definition>
+	</include>
+	<include name="HomeDeskFocusXp">
+		<definition>
+			<focusedlayout width="231" height="146">
+				<control type="group">
+					<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
+					<include content="DeskLabelBgAll">
+						<param name="fill95" value="$VAR[ThemeHomeSelVar]"/>
+						<param name="fillmac" value="$VAR[ThemeFocusHexVar]"/>
+					</include>
+					<control type="image">
+						<left>75</left>
+						<top>8</top>
+						<width>80</width>
+						<height>80</height>
+						<texture>$VAR[HomeThumbVar]</texture>
+						<aspectratio>keep</aspectratio>
+						<animation effect="fade" start="0" end="100" time="300" reversible="false">Focus</animation>
+					</control>
+					<control type="image">
+						<left>75</left>
+						<top>8</top>
+						<width>80</width>
+						<height>80</height>
+						<texture colordiffuse="00FFFFFF">colors/black.png</texture>
+						<animation effect="fade" start="100" end="0" time="0" condition="[!Control.HasFocus($PARAM[panel_id])] | System.HasActiveModalDialog">Conditional</animation>
+					</control>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture>$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture colordiffuse="$VAR[ThemeDeskIconTintVar]">$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>98</top>
+					<width>231</width>
+					<height>38</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<include>ThemeFont10</include>
+					<textcolor>$VAR[ThemeHomeSelTextHexVar]</textcolor>
+					<label>$VAR[HomeLabelVar]</label>
+				</control>
+			</focusedlayout>
+		</definition>
+	</include>
+	<include name="HomeDeskFocusWin">
+		<definition>
+			<focusedlayout width="231" height="146">
+				<control type="group">
+					<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
+					<control type="image">
+						<left>15</left>
+						<top>2</top>
+						<width>200</width>
+						<height>134</height>
+						<texture border="8">$VAR[ThemeDeskSelTexVar]</texture>
+					</control>
+					<include content="DeskLabelBgAll">
+						<param name="fill95" value="$VAR[ThemeHomeSelVar]"/>
+						<param name="fillmac" value="$VAR[ThemeFocusHexVar]"/>
+					</include>
+					<control type="image">
+						<left>75</left>
+						<top>8</top>
+						<width>80</width>
+						<height>80</height>
+						<texture>$VAR[HomeThumbVar]</texture>
+						<aspectratio>keep</aspectratio>
+						<animation effect="fade" start="0" end="100" time="300" reversible="false">Focus</animation>
+					</control>
+					<control type="image">
+						<left>75</left>
+						<top>8</top>
+						<width>80</width>
+						<height>80</height>
+						<texture colordiffuse="00FFFFFF">colors/black.png</texture>
+						<animation effect="fade" start="100" end="0" time="0" condition="[!Control.HasFocus($PARAM[panel_id])] | System.HasActiveModalDialog">Conditional</animation>
+					</control>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture>$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>98</top>
+					<width>231</width>
+					<height>38</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<include>ThemeFont10</include>
+					<textcolor>$VAR[ThemeHomeSelTextHexVar]</textcolor>
+					<label>$VAR[HomeLabelVar]</label>
+				</control>
+			</focusedlayout>
+		</definition>
+	</include>
+	<include name="HomeDeskFocusMac">
+		<definition>
+			<focusedlayout width="231" height="146">
+				<control type="group">
+					<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
+					<control type="image">
+						<left>71</left>
+						<top>4</top>
+						<width>88</width>
+						<height>88</height>
+						<texture border="14">windows/mac-icon-sel.png</texture>
+					</control>
+					<include content="DeskLabelBgAll">
+						<param name="fill95" value="$VAR[ThemeHomeSelVar]"/>
+						<param name="fillmac" value="$VAR[ThemeFocusHexVar]"/>
+					</include>
+					<control type="image">
+						<left>75</left>
+						<top>8</top>
+						<width>80</width>
+						<height>80</height>
+						<texture>$VAR[HomeThumbVar]</texture>
+						<aspectratio>keep</aspectratio>
+						<animation effect="fade" start="0" end="100" time="300" reversible="false">Focus</animation>
+					</control>
+					<control type="image">
+						<left>75</left>
+						<top>8</top>
+						<width>80</width>
+						<height>80</height>
+						<texture colordiffuse="00FFFFFF">colors/black.png</texture>
+						<animation effect="fade" start="100" end="0" time="0" condition="[!Control.HasFocus($PARAM[panel_id])] | System.HasActiveModalDialog">Conditional</animation>
+					</control>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture>$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>98</top>
+					<width>231</width>
+					<height>38</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>font10_mac_bold</font>
+					<textcolor>$VAR[ThemeHomeSelTextHexVar]</textcolor>
+					<shadowcolor>$VAR[HomeIconShadowVar]</shadowcolor>
+					<label>$VAR[HomeLabelVar]</label>
+				</control>
+			</focusedlayout>
+		</definition>
+	</include>
+	<include name="HomeDeskItem95">
+		<definition>
+			<itemlayout width="231" height="146">
+				<!-- Elemento seleccionado (el foco esta en un widget): mismo resalte que con foco, pero apagado, como una ventana inactiva. -->
+				<control type="group">
+					<visible>ListItem.IsSelected</visible>
+					<include content="DeskLabelBgAll">
+						<param name="fill95" value="FF808080"/>
+						<param name="fillmac" value="$VAR[MacPillHexVar]"/>
+						<param name="dots" value="false"/>
+					</include>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture>$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>98</top>
+					<width>231</width>
+					<height>38</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>font_desk95</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$VAR[HomeLabelVar]</label>
+				</control>
+			</itemlayout>
+		</definition>
+	</include>
+	<include name="HomeDeskItemXp">
+		<definition>
+			<itemlayout width="231" height="146">
+				<control type="group">
+					<visible>ListItem.IsSelected</visible>
+					<include content="DeskLabelBgAll">
+						<param name="fill95" value="FF808080"/>
+						<param name="fillmac" value="$VAR[MacPillHexVar]"/>
+						<param name="dots" value="false"/>
+					</include>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture>$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>98</top>
+					<width>231</width>
+					<height>38</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<include>ThemeFont10</include>
+					<textcolor>$VAR[HomeIconTextVar]</textcolor>
+					<shadowcolor>$VAR[HomeIconShadowVar]</shadowcolor>
+					<label>$VAR[HomeLabelVar]</label>
+				</control>
+			</itemlayout>
+		</definition>
+	</include>
+	<include name="HomeDeskItemWin">
+		<definition>
+			<itemlayout width="231" height="146">
+				<control type="image">
+					<left>15</left>
+					<top>2</top>
+					<width>200</width>
+					<height>134</height>
+					<texture border="8" colordiffuse="90FFFFFF">$VAR[ThemeDeskSelTexVar]</texture>
+					<visible>ListItem.IsSelected</visible>
+				</control>
+				<control type="group">
+					<visible>ListItem.IsSelected</visible>
+					<include content="DeskLabelBgAll">
+						<param name="fill95" value="FF808080"/>
+						<param name="fillmac" value="$VAR[MacPillHexVar]"/>
+						<param name="dots" value="false"/>
+					</include>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture>$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>98</top>
+					<width>231</width>
+					<height>38</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<include>ThemeFont10</include>
+					<textcolor>$VAR[HomeIconTextVar]</textcolor>
+					<shadowcolor>$VAR[HomeIconShadowVar]</shadowcolor>
+					<label>$VAR[HomeLabelVar]</label>
+				</control>
+			</itemlayout>
+		</definition>
+	</include>
+	<include name="HomeDeskItemMac">
+		<definition>
+			<itemlayout width="231" height="146">
+				<control type="image">
+					<left>71</left>
+					<top>4</top>
+					<width>88</width>
+					<height>88</height>
+					<texture border="14">windows/mac-icon-sel.png</texture>
+					<visible>ListItem.IsSelected</visible>
+				</control>
+				<control type="group">
+					<visible>ListItem.IsSelected</visible>
+					<include content="DeskLabelBgAll">
+						<param name="fill95" value="FF808080"/>
+						<param name="fillmac" value="$VAR[MacPillHexVar]"/>
+						<param name="dots" value="false"/>
+					</include>
+				</control>
+				<control type="image">
+					<left>75</left>
+					<top>8</top>
+					<width>80</width>
+					<height>80</height>
+					<texture>$VAR[HomeThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<!-- Manzana: negrita con sombra, como los nombres del escritorio de Manzana. Con $VAR en font no se aplicaba, va literal. -->
+				<control type="label">
+					<left>0</left>
+					<top>98</top>
+					<width>231</width>
+					<height>38</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>font10_mac_bold</font>
+					<textcolor>$VAR[HomeIconTextVar]</textcolor>
+					<shadowcolor>$VAR[HomeIconShadowVar]</shadowcolor>
+					<label>$VAR[HomeLabelVar]</label>
+				</control>
+			</itemlayout>
+		</definition>
+	</include>
+	<include name="WidgetListCategoriesItemNormal">
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<param name="icon_height">72</param>
+		<param name="icon_top">62</param>
+		<definition>
+			<control type="image">
+				<centertop>$PARAM[icon_top]</centertop>
+				<left>58</left>
+				<width>200</width>
+				<height>$PARAM[icon_height]</height>
+				<texture fallback="DefaultFolder.png" colordiffuse="$VAR[ThemeCardIconTintVar]">$PARAM[icon]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>38</left>
+				<top>97</top>
+				<width>240</width>
+				<height>88</height>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[ListItem.Label]</label>
+				<include>ThemeFont25_narrow</include>
+				<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeCardShadowVar]</shadowcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListCategoriesItemMac">
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<param name="icon_height">72</param>
+		<param name="icon_top">62</param>
+		<definition>
+			<control type="image">
+				<centertop>$PARAM[icon_top]</centertop>
+				<left>58</left>
+				<width>200</width>
+				<height>$PARAM[icon_height]</height>
+				<texture fallback="DefaultFolder.png" colordiffuse="$VAR[ThemeCardIconTintVar]">$PARAM[icon]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>38</left>
+				<top>97</top>
+				<width>240</width>
+				<height>88</height>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[ListItem.Label]</label>
+				<include>ThemeFont25_narrow</include>
+				<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeCardShadowVar]</shadowcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListCategoriesItemWin11">
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<definition>
+			<!-- Ventanitas 11: icono mas pequeno y alto para no pisar el texto de dos lineas. -->
+			<control type="image">
+				<top>30</top>
+				<left>58</left>
+				<width>200</width>
+				<height>76</height>
+				<texture fallback="DefaultFolder.png" colordiffuse="$VAR[ThemeCardIconTintVar]">$PARAM[icon]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>38</left>
+				<top>88</top>
+				<width>240</width>
+				<height>88</height>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[ListItem.Label]</label>
+				<font>font12_win11_n</font>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListCategoriesItemLinux">
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<param name="icon_height">72</param>
+		<param name="icon_top">62</param>
+		<definition>
+			<control type="image">
+				<centertop>$PARAM[icon_top]</centertop>
+				<left>58</left>
+				<width>200</width>
+				<height>$PARAM[icon_height]</height>
+				<texture fallback="DefaultFolder.png" colordiffuse="$VAR[ThemeCardIconTintVar]">$PARAM[icon]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>38</left>
+				<top>97</top>
+				<width>240</width>
+				<height>88</height>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[ListItem.Label]</label>
+				<include>ThemeFont25_narrow</include>
+				<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+				<shadowcolor>text_shadow</shadowcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListCategoriesFocusNormal">
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<param name="icon_height">72</param>
+		<param name="icon_top">62</param>
+		<definition>
+			<control type="image">
+				<centertop>$PARAM[icon_top]</centertop>
+				<left>58</left>
+				<width>200</width>
+				<height>$PARAM[icon_height]</height>
+				<texture fallback="DefaultFolder.png">$PARAM[icon]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>38</left>
+				<top>97</top>
+				<width>240</width>
+				<height>88</height>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[ListItem.Label]</label>
+				<include>ThemeFont25_narrow</include>
+				<shadowcolor>$VAR[ThemeCardShadowVar]</shadowcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListCategoriesFocusMac">
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<param name="icon_height">72</param>
+		<param name="icon_top">62</param>
+		<definition>
+			<control type="image">
+				<centertop>$PARAM[icon_top]</centertop>
+				<left>58</left>
+				<width>200</width>
+				<height>$PARAM[icon_height]</height>
+				<texture fallback="DefaultFolder.png">$PARAM[icon]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>38</left>
+				<top>97</top>
+				<width>240</width>
+				<height>88</height>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[ListItem.Label]</label>
+				<include>ThemeFont25_narrow</include>
+				<shadowcolor>$VAR[ThemeCardShadowVar]</shadowcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListCategoriesFocusWin11">
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<definition>
+			<!-- Ventanitas 11: icono mas pequeno y alto para no pisar el texto de dos lineas. -->
+			<control type="image">
+				<top>30</top>
+				<left>58</left>
+				<width>200</width>
+				<height>76</height>
+				<texture fallback="DefaultFolder.png">$PARAM[icon]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>38</left>
+				<top>88</top>
+				<width>240</width>
+				<height>88</height>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[ListItem.Label]</label>
+				<font>font12_win11_n</font>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListCategoriesFocusLinux">
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<param name="icon_height">72</param>
+		<param name="icon_top">62</param>
+		<definition>
+			<control type="image">
+				<centertop>$PARAM[icon_top]</centertop>
+				<left>58</left>
+				<width>200</width>
+				<height>$PARAM[icon_height]</height>
+				<texture fallback="DefaultFolder.png">$PARAM[icon]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>38</left>
+				<top>97</top>
+				<width>240</width>
+				<height>88</height>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[ListItem.Label]</label>
+				<include>ThemeFont25_narrow</include>
+				<shadowcolor>text_shadow</shadowcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+</includes>

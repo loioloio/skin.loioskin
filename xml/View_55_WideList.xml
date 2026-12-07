@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="View_55_WideList">
+		<param name="bottom_offset">list_bottom_offset</param>
+		<definition>
+			<control type="group">
+				<include>OpenClose_Right</include>
+				<visible>Control.IsVisible(55)</visible>
+				<include>Visible_Right</include>
+				<include content="ViewSurface">
+					<param name="left" value="594" />
+					<param name="right" value="0" />
+				</include>
+				<include>Addons95BarGap</include>
+				<control type="list" id="55">
+					<left>594</left>
+					<top>list_top_offset</top>
+					<bottom>$PARAM[bottom_offset]</bottom>
+					<right>0</right>
+					<scrolltime tween="cubic" easing="out">500</scrolltime>
+					<orientation>vertical</orientation>
+					<pagecontrol>531</pagecontrol>
+					<onleft condition="!String.IsEmpty(Container.PluginName) + Window.IsVisible(videos)">9900</onleft>
+					<onleft condition="String.IsEmpty(Container.PluginName) | !Window.IsVisible(videos)">9000</onleft>
+					<onright>531</onright>
+					<onup>55</onup>
+					<ondown>55</ondown>
+					<viewtype label="$LOCALIZE[31107]">list</viewtype>
+					<focusedlayout height="list_item_height" condition="Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(movies) | Container.Content(musicvideos) | Container.Content(videos) | Container.Content(games) | Window.IsActive(videoplaylist) | Window.IsActive(musicplaylist)">
+						<include content="ViewThemeListFocusBar" condition="!Skin.HasSetting(mac_theme)">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<include content="ViewThemeListFocusBarMac" condition="$EXP[theme_mac]">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<include content="ViewThemeListFocusBarMacDark" condition="$EXP[theme_mac]">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<include content="ViewThemeListFocusPill">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<control type="image">
+							<left>35</left>
+							<centertop>50%</centertop>
+							<width>32</width>
+							<height>32</height>
+							<texture>$VAR[ListWatchedIconVar]</texture>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>40</right>
+							<aligny>center</aligny>
+							<scroll>true</scroll>
+							<label>$VAR[ListLabelVar]</label>
+							<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>40</right>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$VAR[ListLabel2Var]</label>
+							<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+					</focusedlayout>
+					<itemlayout height="list_item_height" condition="Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(movies) | Container.Content(musicvideos) | Container.Content(videos) | Container.Content(games) | Window.IsActive(videoplaylist) | Window.IsActive(musicplaylist)">
+						<control type="image">
+							<left>35</left>
+							<centertop>50%</centertop>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="$VAR[ThemeListWatchedTintVar]">$VAR[ListWatchedIconVar]</texture>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>40</right>
+							<aligny>center</aligny>
+							<label>$VAR[ListLabelVar]</label>
+							<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>40</right>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$VAR[ListLabel2Var]</label>
+							<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+					</itemlayout>
+					<focusedlayout height="list_item_height" condition="!Container.Content(songs) + !Container.Content(addons) + !Container.Content(playlists) + !Container.Content() + !Container.Content(tvshows) + !Container.Content(seasons) + !Container.Content(episodes) + !Container.Content(movies) + !Container.Content(musicvideos) + !Container.Content(videos) + !Container.Content(favourites) + !Container.Content(recordings)">
+						<include content="ViewThemeListFocusBar" condition="!Skin.HasSetting(mac_theme)">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<include content="ViewThemeListFocusBarMac" condition="$EXP[theme_mac]">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<include content="ViewThemeListFocusBarMacDark" condition="$EXP[theme_mac]">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<include content="ViewThemeListFocusPill">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<control type="image">
+							<left>35</left>
+							<centertop>50%</centertop>
+							<width>32</width>
+							<height>32</height>
+							<texture>$VAR[ListWatchedIconVar]</texture>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>40</right>
+							<aligny>center</aligny>
+							<scroll>true</scroll>
+							<label>$INFO[ListItem.Label]</label>
+							<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>40</right>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$VAR[ListLabel2Var]</label>
+							<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+					</focusedlayout>
+					<itemlayout height="list_item_height" condition="!Container.Content(songs) + !Container.Content(addons) + !Container.Content(playlists) + !Container.Content() + !Container.Content(tvshows) + !Container.Content(seasons) + !Container.Content(episodes) + !Container.Content(movies) + !Container.Content(musicvideos) + !Container.Content(videos) + !Container.Content(favourites) + !Container.Content(recordings)">
+						<control type="image">
+							<left>35</left>
+							<centertop>50%</centertop>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="$VAR[ThemeListWatchedTintVar]">$VAR[ListWatchedIconVar]</texture>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>40</right>
+							<aligny>center</aligny>
+							<label>$VAR[ListLabelVar]</label>
+							<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>40</right>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$VAR[ListLabel2Var]</label>
+							<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+					</itemlayout>
+					<focusedlayout height="list_item_height" condition="Container.Content(playlists) | Container.Content(favourites) | Container.Content()">
+						<include content="ViewThemeListFocusBar" condition="!Skin.HasSetting(mac_theme)">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<include content="ViewThemeListFocusBarMac" condition="$EXP[theme_mac]">
+							<param name="visible" value="Control.HasFocus(55)" />
+							<param name="left" value="12" />
+							<param name="right" value="12" />
+						</include>
+						<include content="ViewThemeListFocusBarMacDark" condition="$EXP[theme_mac]">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<include content="ViewThemeListFocusPill">
+							<param name="visible" value="Control.HasFocus(55)" />
+						</include>
+						<control type="group">
+							<left>20</left>
+							<top>10</top>
+							<width>60</width>
+							<bottom>10</bottom>
+							<visible>$EXP[iconos_fondo_claro] + !String.StartsWith(ListItem.Icon,Default)</visible>
+							<control type="image">
+								<left>-2</left>
+								<top>-2</top>
+								<right>-2</right>
+								<bottom>-2</bottom>
+								<aspectratio>keep</aspectratio>
+								<texture colordiffuse="50000000">$VAR[ThemeListIconVar]</texture>
+							</control>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<top>10</top>
+							<width>60</width>
+							<bottom>10</bottom>
+							<aspectratio>keep</aspectratio>
+							<texture>$VAR[ThemeListIconVar]</texture>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>100</right>
+							<aligny>center</aligny>
+							<scroll>true</scroll>
+							<label>$INFO[ListItem.Label]</label>
+							<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+					</focusedlayout>
+					<itemlayout height="list_item_height" condition="Container.Content(playlists) | Container.Content(favourites) | Container.Content()">
+						<control type="group">
+							<left>20</left>
+							<top>10</top>
+							<width>60</width>
+							<bottom>10</bottom>
+							<visible>$EXP[iconos_fondo_claro] + !String.StartsWith(ListItem.Icon,Default)</visible>
+							<control type="image">
+								<left>-2</left>
+								<top>-2</top>
+								<right>-2</right>
+								<bottom>-2</bottom>
+								<aspectratio>keep</aspectratio>
+								<texture colordiffuse="50000000">$VAR[ThemeListIconVar]</texture>
+							</control>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<top>10</top>
+							<width>60</width>
+							<bottom>10</bottom>
+							<aspectratio>keep</aspectratio>
+							<texture colordiffuse="$VAR[ThemeListIconTintVar]">$VAR[ThemeListIconVar]</texture>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>0</top>
+							<bottom>0</bottom>
+							<right>100</right>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+							<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+					</itemlayout>
+					<include condition="Window.IsActive(music)">SongsListLayout</include>
+					<include>AddonsListLayout</include>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="SongsListLayout">
+		<focusedlayout height="list_item_height" condition="Container.Content(songs)">
+			<include content="ViewThemeListFocusBar" condition="!Skin.HasSetting(mac_theme)">
+				<param name="visible" value="Control.hasFocus(55)" />
+			</include>
+			<include content="ViewThemeListFocusBarMac" condition="$EXP[theme_mac]">
+				<param name="visible" value="Control.hasFocus(55)" />
+			</include>
+			<include content="ViewThemeListFocusBarMacDark" condition="$EXP[theme_mac]">
+				<param name="visible" value="Control.hasFocus(55)" />
+			</include>
+			<include content="ViewThemeListFocusPill">
+				<param name="visible" value="Control.hasFocus(55)" />
+			</include>
+			<control type="label">
+				<left>35</left>
+				<right>40</right>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$VAR[ListLabelVar]</label>
+				<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+			</control>
+			<control type="label">
+				<left>35</left>
+				<right>40</right>
+				<align>right</align>
+				<aligny>center</aligny>
+				<label>$VAR[ListLabel2Var]</label>
+				<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+			</control>
+		</focusedlayout>
+		<itemlayout height="list_item_height" condition="Container.Content(songs)">
+			<control type="label">
+				<left>35</left>
+				<right>40</right>
+				<aligny>center</aligny>
+				<label>$VAR[ListLabelVar]</label>
+				<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+			</control>
+			<control type="label">
+				<left>35</left>
+				<right>40</right>
+				<align>right</align>
+				<aligny>center</aligny>
+				<label>$VAR[ListLabel2Var]</label>
+				<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+			</control>
+		</itemlayout>
+	</include>
+	<include name="AddonsListLayout">
+		<focusedlayout height="list_item_height" condition="Container.Content(addons)">
+			<include content="ViewThemeListFocusBar" condition="!Skin.HasSetting(mac_theme)">
+				<param name="visible" value="Control.hasFocus(55)" />
+			</include>
+			<include content="ViewThemeListFocusBarMac" condition="$EXP[theme_mac]">
+				<param name="visible" value="Control.hasFocus(55)" />
+			</include>
+			<include content="ViewThemeListFocusBarMacDark" condition="$EXP[theme_mac]">
+				<param name="visible" value="Control.hasFocus(55)" />
+			</include>
+			<include content="ViewThemeListFocusPill">
+				<param name="visible" value="Control.hasFocus(55)" />
+			</include>
+			<control type="group">
+				<left>20</left>
+				<top>25</top>
+				<width>32</width>
+				<height>32</height>
+				<visible>$EXP[iconos_fondo_claro] + !ListItem.IsParentFolder + !Skin.HasSetting(mac_theme)</visible>
+				<control type="image">
+					<left>-2</left>
+					<top>-2</top>
+					<right>-2</right>
+					<bottom>-2</bottom>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="50000000">$VAR[AddonsListIconVar]</texture>
+				</control>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>25</top>
+				<width>32</width>
+				<height>32</height>
+				<texture>$VAR[AddonsListIconVar]</texture>
+			</control>
+			<control type="label">
+				<left>75</left>
+				<right>40</right>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$INFO[ListItem.Label]</label>
+				<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+			</control>
+			<control type="label">
+				<left>75</left>
+				<right>90</right>
+				<align>right</align>
+				<aligny>center</aligny>
+				<include>ThemeFont27</include>
+				<label>$VAR[AddonsLabel2Var]</label>
+				<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+				<scroll>true</scroll>
+			</control>
+			<control type="image">
+				<right>40</right>
+				<top>25</top>
+				<width>32</width>
+				<height>32</height>
+				<texture colordiffuse="white">$VAR[AddonsOriginVar]</texture>
+				<visible>!ListItem.IsFolder</visible>
+			</control>
+		</focusedlayout>
+		<itemlayout height="list_item_height" condition="Container.Content(addons)">
+			<control type="group">
+				<left>20</left>
+				<top>25</top>
+				<width>32</width>
+				<height>32</height>
+				<visible>$EXP[iconos_fondo_claro] + !ListItem.IsParentFolder + !Skin.HasSetting(mac_theme)</visible>
+				<control type="image">
+					<left>-2</left>
+					<top>-2</top>
+					<right>-2</right>
+					<bottom>-2</bottom>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="50000000">$VAR[AddonsListIconVar]</texture>
+				</control>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>25</top>
+				<width>32</width>
+				<height>32</height>
+				<texture>$VAR[AddonsListIconVar]</texture>
+			</control>
+			<control type="label">
+				<left>75</left>
+				<right>40</right>
+				<aligny>center</aligny>
+				<label>$INFO[ListItem.Label]</label>
+				<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+			</control>
+			<control type="label">
+				<left>75</left>
+				<right>90</right>
+				<align>right</align>
+				<aligny>center</aligny>
+				<include>ThemeFont27</include>
+				<label>$VAR[AddonsLabel2Var]</label>
+				<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+			</control>
+			<control type="image">
+				<right>40</right>
+				<top>25</top>
+				<width>32</width>
+				<height>32</height>
+				<texture colordiffuse="white">$VAR[AddonsOriginVar]</texture>
+				<visible>!ListItem.IsFolder</visible>
+			</control>
+		</itemlayout>
+	</include>
+</includes>

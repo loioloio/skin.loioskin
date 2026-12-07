@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">10</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<controls>
+		<control type="group">
+		<centertop>50%</centertop>
+		<height>750</height>
+		<centerleft>50%</centerleft>
+		<width>1200</width>
+		<include content="DialogBackgroundCommons">
+			<param name="width" value="1200" />
+			<param name="height" value="750" />
+			<param name="header_label" value="$LOCALIZE[13406]" />
+			<param name="header_id" value="2" />
+		</include>
+		<control type="label">
+			<description>path label</description>
+			<left>30</left>
+			<top>90</top>
+			<width>1140</width>
+			<height>30</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<include>ThemeFont12</include>
+			<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+			<label>$LOCALIZE[1021]</label>
+		</control>
+		<!-- Caja de la lista: superficie de vista del tema. -->
+		<control type="image">
+			<left>25</left>
+			<top>145</top>
+			<width>830</width>
+			<height>285</height>
+			<texture border="8">$VAR[ThemeViewPathVar]</texture>
+		</control>
+		<control type="list" id="10">
+			<left>35</left>
+			<top>155</top>
+			<width>800</width>
+			<height>265</height>
+			<onup>18</onup>
+			<onleft>11</onleft>
+			<onright>60</onright>
+			<ondown>12</ondown>
+			<pagecontrol>60</pagecontrol>
+			<scrolltime>200</scrolltime>
+			<itemlayout height="70" width="800">
+				<control type="label">
+					<left>10</left>
+					<right>10</right>
+					<top>0</top>
+					<bottom>0</bottom>
+					<aligny>center</aligny>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout height="70" width="800">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<bottom>0</bottom>
+					<right>0</right>
+					<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+				</control>
+				<control type="label">
+					<left>10</left>
+					<top>0</top>
+					<bottom>0</bottom>
+					<right>10</right>
+					<aligny>center</aligny>
+					<textcolor>$VAR[ThemeOnFocusTextHexVar]</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</focusedlayout>
+		</control>
+		<control type="scrollbar" id="60">
+			<left>839</left>
+			<top>155</top>
+			<width>12</width>
+			<height>265</height>
+			<onleft>10</onleft>
+			<onright>11</onright>
+			<orientation>vertical</orientation>
+		</control>
+		<!-- Botones con los mismos controles que los demas dialogos del tema, separados 10 px. -->
+		<include content="PadButton">
+			<param name="id" value="11" />
+			<param name="label" value="$LOCALIZE[1024]" />
+			<param name="font" value="ThemeFont25_title" />
+			<param name="width" value="290" />
+			<param name="left" value="880" />
+			<param name="top" value="145" />
+			<param name="onup" value="11" />
+			<param name="ondown" value="13" />
+			<param name="onleft" value="10" />
+			<param name="onright" value="10" />
+		</include>
+		<include content="PadButton">
+			<param name="id" value="13" />
+			<param name="label" value="$LOCALIZE[15019]" />
+			<param name="font" value="ThemeFont25_title" />
+			<param name="width" value="290" />
+			<param name="left" value="880" />
+			<param name="top" value="239" />
+			<param name="onup" value="11" />
+			<param name="ondown" value="14" />
+			<param name="onleft" value="10" />
+			<param name="onright" value="10" />
+		</include>
+		<include content="PadButton">
+			<param name="id" value="14" />
+			<param name="label" value="$LOCALIZE[1210]" />
+			<param name="font" value="ThemeFont25_title" />
+			<param name="width" value="290" />
+			<param name="left" value="880" />
+			<param name="top" value="333" />
+			<param name="onup" value="13" />
+			<param name="ondown" value="12" />
+			<param name="onleft" value="10" />
+			<param name="onright" value="10" />
+		</include>
+		<control type="label">
+			<description>Name label</description>
+			<left>30</left>
+			<top>460</top>
+			<width>1140</width>
+			<height>30</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<include>ThemeFont12</include>
+			<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+			<label>$LOCALIZE[1022]</label>
+		</control>
+		<include content="DialogTextField">
+			<param name="left" value="30" />
+			<param name="top" value="506" />
+			<param name="width" value="1140" />
+			<param name="height" value="84" />
+			<param name="ring" value="Control.HasFocus(12)" />
+		</include>
+		<control type="edit" id="12">
+			<description>Name Button</description>
+			<left>40</left>
+			<top>506</top>
+			<width>1120</width>
+			<height>84</height>
+			<include>ThemeFont25_title</include>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label></label>
+			<textcolor>$VAR[ThemeKbKeyTextHexVar]</textcolor>
+			<focusedcolor>$VAR[ThemeKbKeyTextHexVar]</focusedcolor>
+			<texturefocus />
+			<texturenofocus />
+			<onup>10</onup>
+			<ondown>18</ondown>
+		</control>
+		<include content="PadButton">
+			<param name="id" value="18" />
+			<param name="label" value="$LOCALIZE[186]" />
+			<param name="font" value="ThemeFont25_title" />
+			<param name="width" value="240" />
+			<param name="left" value="355" />
+			<param name="top" value="636" />
+			<param name="onup" value="12" />
+			<param name="ondown" value="18" />
+			<param name="onleft" value="19" />
+			<param name="onright" value="19" />
+		</include>
+		<include content="PadButton">
+			<param name="id" value="19" />
+			<param name="label" value="$LOCALIZE[222]" />
+			<param name="font" value="ThemeFont25_title" />
+			<param name="width" value="240" />
+			<param name="left" value="605" />
+			<param name="top" value="636" />
+			<param name="onup" value="12" />
+			<param name="ondown" value="19" />
+			<param name="onleft" value="18" />
+			<param name="onright" value="18" />
+		</include>
+		</control>
+	</controls>
+</window>

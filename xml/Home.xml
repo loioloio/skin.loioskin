@@ -1,0 +1,1669 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>9900</defaultcontrol>
+	<!-- Primer arranque: activa tema Manzana por defecto y abre el selector de temas tras inicializar ajustes. -->
+	<onload condition="!Skin.HasSetting(primer_arranque) + !Skin.HasSetting(95_theme) + !Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">Skin.SetBool(mac_theme)</onload>
+	<onload condition="!Skin.HasSetting(primer_arranque)">Skin.SetBool(primer_arranque)</onload>
+	<onload condition="!Skin.HasSetting(primer_arranque) + [Skin.HasSetting(tema_por_defecto) | [!Skin.HasSetting(95_theme) + !Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)]]">ActivateWindow(1113)</onload>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<control type="button" id="20000">
+			<include>HiddenObject</include>
+			<animation effect="fade" time="300" start="100" end="0">Focus</animation>
+			<onfocus>SetFocus(2000)</onfocus>
+			<onclick>noop</onclick>
+			<visible allowhiddenfocus="true">Control.HasFocus(20000)</visible>
+		</control>
+		<control type="button" id="20001">
+			<include>HiddenObject</include>
+			<animation effect="fade" time="300" start="100" end="0">Focus</animation>
+			<onfocus>SetFocus(2000)</onfocus>
+			<onclick>noop</onclick>
+			<visible allowhiddenfocus="true">Control.HasFocus(20001)</visible>
+		</control>
+		<include>DefaultBackground</include>
+		<control type="group">
+			<animation effect="fade" start="100" end="0" time="200" tween="sine" condition="$EXP[infodialog_active]">Conditional</animation>
+			<control type="group" id="2000">
+				<left>462</left>
+				<animation type="Conditional" condition="Control.IsVisible(20000)" reversible="false">
+					<effect type="slide" end="0,20" time="60" tween="sine" />
+					<effect type="slide" end="0,-20" time="180" tween="sine" delay="80" />
+				</animation>
+				<animation type="Conditional" condition="Control.IsVisible(20001)" reversible="false">
+					<effect type="slide" end="0,-20" time="60" tween="sine" />
+					<effect type="slide" end="0,20" time="180" tween="sine" delay="80" />
+				</animation>
+				<include>OpenClose_Right</include>
+				<control type="group" id="5000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="movies"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="movies"/>
+					</include>
+					<control type="grouplist" id="5001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>5010</pagecontrol>
+						<include content="WidgetListCategories" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_categories_widget)">
+							<param name="content_path" value="library://video/movies/"/>
+							<param name="additional_movie_items" value="true"/>
+							<param name="widget_header" value="$LOCALIZE[31148]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="5900"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_inprogress_widget)">
+							<param name="content_path" value="special://skin/playlists/inprogress_movies.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31010]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="5100"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_recentlyadded_widget)">
+							<param name="content_path" value="special://skin/playlists/recent_unwatched_movies.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[20386]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="5200"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_unwatched_widget)">
+							<param name="content_path" value="special://skin/playlists/unwatched_movies.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31007]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="5300"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_random_widget)">
+							<param name="content_path" value="special://skin/playlists/random_movies.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31006]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="browse_mode" value="never"/>
+							<param name="list_id" value="5400"/>
+						</include>
+						<include content="WidgetListCategories" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_genres_widget)">
+							<param name="content_path" value="videodb://movies/genres/"/>
+							<param name="widget_header" value="$LOCALIZE[135]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="5500"/>
+							<param name="icon" value="$VAR[WidgetGenreIconVar]"/>
+							<param name="icon_height" value="70"/>
+							<param name="icon_top" value="74"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_sets_widget)">
+							<param name="content_path" value="videodb://movies/sets/"/>
+							<param name="widget_header" value="$LOCALIZE[31075]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="sortby" value="random"/>
+							<param name="list_id" value="5600"/>
+							<param name="onclick_condition" value="true"/>
+							<param name="onclick_action" value="$VAR[MovieSetOnClickActionVar]"/>
+						</include>
+					</control>
+					<include content="ImageWidget" condition="!Library.HasContent(movies)">
+						<param name="text_label" value="$LOCALIZE[31104]" />
+						<param name="button_label" value="$LOCALIZE[31110]" />
+						<param name="button_onclick" value="ActivateWindow(videos,files,return)"/>
+						<param name="button_id" value="5500"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoMovieButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="5010"/>
+					</include>
+				</control>
+				<control type="group" id="6000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="tvshows"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="tvshows"/>
+					</include>
+					<control type="grouplist" id="6001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>6010</pagecontrol>
+						<include content="WidgetListCategories" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_categories_widget)">
+							<param name="content_path" value="library://video/tvshows/"/>
+							<param name="additional_tvshow_items" value="true"/>
+							<param name="widget_header" value="$LOCALIZE[31148]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="6900"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_inprogress_widget)">
+							<param name="content_path" value="videodb://inprogresstvshows"/>
+							<param name="sortby" value="lastplayed"/>
+							<param name="sortorder" value="descending"/>
+							<param name="widget_header" value="$LOCALIZE[626]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="6100"/>
+							<param name="onclick_condition" value="true"/>
+							<param name="onclick_action" value="$VAR[TVShowOnClickActionVar]"/>
+						</include>
+						<include content="WidgetListEpisodes" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_recentlyaddedepisodes_widget)">
+							<param name="content_path" value="special://skin/playlists/recent_unwatched_episodes.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[20387]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="6200"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_unwatched_widget)">
+							<param name="content_path" value="special://skin/playlists/unwatched_tvshows.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31122]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="6300"/>
+							<param name="onclick_condition" value="true"/>
+							<param name="onclick_action" value="$VAR[TVShowOnClickActionVar]"/>
+						</include>
+						<include content="WidgetListCategories" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_genres_widget)">
+							<param name="content_path" value="videodb://tvshows/genres/"/>
+							<param name="widget_header" value="$LOCALIZE[135]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="6400"/>
+							<param name="icon" value="$VAR[WidgetGenreIconVar]"/>
+							<param name="icon_height" value="70"/>
+							<param name="icon_top" value="74"/>
+						</include>
+						<include content="WidgetListCategories" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_studios_widget)">
+							<param name="content_path" value="videodb://tvshows/studios/"/>
+							<param name="widget_header" value="$LOCALIZE[20388]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="6500"/>
+							<param name="icon" value="$VAR[WidgetStudioIconVar]"/>
+							<param name="icon_height" value="70"/>
+							<param name="icon_top" value="74"/>
+						</include>
+					</control>
+					<include content="ImageWidget" condition="!Library.HasContent(tvshows)">
+						<param name="text_label" value="$LOCALIZE[31104]" />
+						<param name="button_label" value="$LOCALIZE[31110]" />
+						<param name="button_onclick" value="ActivateWindow(videos,files,return)"/>
+						<param name="button_id" value="6400"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoTVShowButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="6010"/>
+					</include>
+				</control>
+				<control type="group" id="7000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="music"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="music"/>
+					</include>
+					<control type="grouplist" id="7001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>7010</pagecontrol>
+						<include content="WidgetListCategories" condition="Library.HasContent(music) + !Skin.HasSetting(home_no_music_categories_widget)">
+							<param name="content_path" value="library://music/"/>
+							<param name="widget_header" value="$LOCALIZE[31148]"/>
+							<param name="widget_target" value="music"/>
+							<param name="list_id" value="7900"/>
+						</include>
+						<include content="WidgetListSquare" condition="Library.HasContent(music) + !Skin.HasSetting(home_no_music_recentlyplayedalbums_widget)">
+							<param name="content_path" value="musicdb://recentlyplayedalbums"/>
+							<param name="widget_header" value="$LOCALIZE[517]"/>
+							<param name="widget_target" value="music"/>
+							<param name="list_id" value="7100"/>
+							<param name="fallback_icon" value="DefaultMusicAlbums.png"/>
+							<param name="onclick_condition" value="true"/>
+							<param name="onclick_action" value="$VAR[AlbumOnClickActionVar]"/>
+						</include>
+						<include content="WidgetListSquare" condition="Library.HasContent(music) + !Skin.HasSetting(home_no_music_recentalbums_widget)">
+							<param name="content_path" value="musicdb://recentlyaddedalbums/"/>
+							<param name="widget_header" value="$LOCALIZE[359]"/>
+							<param name="widget_target" value="music"/>
+							<param name="list_id" value="7200"/>
+							<param name="fallback_icon" value="DefaultMusicAlbums.png"/>
+							<param name="onclick_condition" value="true"/>
+							<param name="onclick_action" value="$VAR[AlbumOnClickActionVar]"/>
+						</include>
+						<include content="WidgetListSquare" condition="Library.HasContent(music) + !Skin.HasSetting(home_no_music_randomalbums_widget)">
+							<param name="content_path" value="special://skin/playlists/random_albums.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31012]"/>
+							<param name="widget_target" value="music"/>
+							<param name="browse_mode" value="never"/>
+							<param name="list_id" value="7300"/>
+							<param name="fallback_icon" value="DefaultMusicAlbums.png"/>
+							<param name="onclick_condition" value="true"/>
+							<param name="onclick_action" value="$VAR[AlbumOnClickActionVar]"/>
+						</include>
+						<include content="WidgetListSquare" condition="Library.HasContent(music) + !Skin.HasSetting(home_no_music_randomartists_widget)">
+							<param name="content_path" value="special://skin/playlists/random_artists.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31013]"/>
+							<param name="widget_target" value="music"/>
+							<param name="browse_mode" value="never"/>
+							<param name="list_id" value="7400"/>
+							<param name="fallback_icon" value="DefaultMusicArtists.png"/>
+						</include>
+						<include content="WidgetListSquare" condition="Library.HasContent(music) + !Skin.HasSetting(home_no_music_unplayedalbums_widget)">
+							<param name="content_path" value="special://skin/playlists/unplayed_albums.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31014]"/>
+							<param name="widget_target" value="music"/>
+							<param name="list_id" value="7500"/>
+							<param name="fallback_icon" value="DefaultMusicAlbums.png"/>
+							<param name="onclick_condition" value="true"/>
+							<param name="onclick_action" value="$VAR[AlbumOnClickActionVar]"/>
+						</include>
+						<include content="WidgetListSquare" condition="Library.HasContent(music) + !Skin.HasSetting(home_no_music_mostplayedalbums_widget)">
+							<param name="content_path" value="special://skin/playlists/mostplayed_albums.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31011]"/>
+							<param name="widget_target" value="music"/>
+							<param name="list_id" value="7600"/>
+							<param name="fallback_icon" value="DefaultMusicAlbums.png"/>
+							<param name="sortby" value="playcount"/>
+							<param name="sortorder" value="descending"/>
+							<param name="onclick_condition" value="true"/>
+							<param name="onclick_action" value="$VAR[AlbumOnClickActionVar]"/>
+						</include>
+					</control>
+					<include content="ImageWidget" condition="!Library.HasContent(music)">
+						<param name="text_label" value="$LOCALIZE[31104]" />
+						<param name="button_label" value="$LOCALIZE[31110]" />
+						<param name="button_onclick" value="ActivateWindow(music,files)"/>
+						<param name="button_id" value="7600"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoMusicButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="7010"/>
+					</include>
+				</control>
+				<control type="group" id="8000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="addons"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="addons"/>
+					</include>
+					<control type="grouplist" id="8001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>8010</pagecontrol>
+						<include content="WidgetListCategories" condition="!Skin.HasSetting(home_no_addons_categories_widget)" >
+							<param name="content_path" value="addons://"/>
+							<param name="widget_header" value="$LOCALIZE[31148]"/>
+							<param name="widget_target" value="addonbrowser"/>
+							<param name="list_id" value="8900"/>
+							<param name="visible" value="Integer.IsGreater(Container(8109).NumItems,0) | Integer.IsGreater(Container(8209).NumItems,0) | Integer.IsGreater(Container(8309).NumItems,0) | Integer.IsGreater(Container(8409).NumItems,0) | Integer.IsGreater(Container(8509).NumItems,0) | Integer.IsGreater(Container(8709).NumItems,0)"/>
+						</include>
+						<include content="WidgetListSquare">
+							<param name="content_path" value="addons://sources/video/"/>
+							<param name="widget_header" value="$LOCALIZE[1037]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="sortby" value="lastused"/>
+							<param name="sortorder" value="descending"/>
+							<param name="list_id" value="8100"/>
+							<param name="carga_externa" value="true"/>
+							<param name="fila" value="Integer.IsGreater(Container(8109).NumItems,0)"/>
+							<param name="fallback_icon" value="DefaultAddon.png"/>
+						</include>
+						<include content="WidgetListSquare">
+							<param name="content_path" value="addons://sources/audio/"/>
+							<param name="widget_header" value="$LOCALIZE[1038]"/>
+							<param name="widget_target" value="music"/>
+							<param name="sortby" value="lastused"/>
+							<param name="sortorder" value="descending"/>
+							<param name="list_id" value="8200"/>
+							<param name="carga_externa" value="true"/>
+							<param name="fila" value="Integer.IsGreater(Container(8209).NumItems,0)"/>
+							<param name="fallback_icon" value="DefaultAddon.png"/>
+						</include>
+						<include content="WidgetListSquare">
+							<param name="content_path" value="addons://sources/game/"/>
+							<param name="widget_header" value="$LOCALIZE[35049]"/>
+							<param name="widget_target" value="games"/>
+							<param name="sortby" value="lastused"/>
+							<param name="sortorder" value="descending"/>
+							<param name="list_id" value="8700"/>
+							<param name="carga_externa" value="true"/>
+							<param name="fila" value="Integer.IsGreater(Container(8709).NumItems,0)"/>
+							<param name="fallback_icon" value="DefaultAddonGame.png"/>
+							<param name="visible" value="System.GetBool(gamesgeneral.enable)"/>
+						</include>
+						<include content="WidgetListSquare">
+							<param name="content_path" value="addons://sources/executable/"/>
+							<param name="widget_header" value="$LOCALIZE[1043]"/>
+							<param name="widget_target" value="programs"/>
+							<param name="sortby" value="lastused"/>
+							<param name="sortorder" value="descending"/>
+							<param name="list_id" value="8300"/>
+							<param name="carga_externa" value="true"/>
+							<param name="fila" value="Integer.IsGreater(Container(8309).NumItems,0)"/>
+							<param name="fallback_icon" value="DefaultAddon.png"/>
+						</include>
+						<include content="WidgetListSquare" condition="System.Platform.Android">
+							<param name="content_path" value="androidapp://sources/apps/"/>
+							<param name="widget_header" value="$LOCALIZE[20244]"/>
+							<param name="widget_target" value="programs"/>
+							<param name="sortby" value="lastused"/>
+							<param name="sortorder" value="descending"/>
+							<param name="list_id" value="8400"/>
+							<param name="carga_externa" value="true"/>
+							<param name="fila" value="Integer.IsGreater(Container(8409).NumItems,0)"/>
+							<param name="fallback_icon" value="DefaultAddon.png"/>
+						</include>
+						<include content="WidgetListSquare">
+							<param name="content_path" value="addons://sources/image/"/>
+							<param name="widget_header" value="$LOCALIZE[1039]"/>
+							<param name="widget_target" value="pictures"/>
+							<param name="sortby" value="lastused"/>
+							<param name="sortorder" value="descending"/>
+							<param name="list_id" value="8500"/>
+							<param name="carga_externa" value="true"/>
+							<param name="fila" value="Integer.IsGreater(Container(8509).NumItems,0)"/>
+						</include>
+					</control>
+					<!-- Cargadores de las filas de Add-ons: fuera del grouplist (no ocupan sitio) y siempre visibles, porque Kodi solo
+					     carga una lista visible. Cada fila de 8001 se muestra si su cargador tiene algo; ver WidgetListSquare. -->
+					<control type="list" id="8109">
+						<left>-4000</left>
+						<top>0</top>
+						<width>1</width>
+						<height>1</height>
+						<itemlayout width="1" height="1" />
+						<focusedlayout width="1" height="1" />
+						<content limit="1">addons://sources/video/</content>
+					</control>
+					<control type="list" id="8209">
+						<left>-4000</left>
+						<top>0</top>
+						<width>1</width>
+						<height>1</height>
+						<itemlayout width="1" height="1" />
+						<focusedlayout width="1" height="1" />
+						<content limit="1">addons://sources/audio/</content>
+					</control>
+					<control type="list" id="8709">
+						<left>-4000</left>
+						<top>0</top>
+						<width>1</width>
+						<height>1</height>
+						<itemlayout width="1" height="1" />
+						<focusedlayout width="1" height="1" />
+						<content limit="1">addons://sources/game/</content>
+					</control>
+					<control type="list" id="8309">
+						<left>-4000</left>
+						<top>0</top>
+						<width>1</width>
+						<height>1</height>
+						<itemlayout width="1" height="1" />
+						<focusedlayout width="1" height="1" />
+						<content limit="1">addons://sources/executable/</content>
+					</control>
+					<control type="list" id="8409">
+						<left>-4000</left>
+						<top>0</top>
+						<width>1</width>
+						<height>1</height>
+						<visible>System.Platform.Android</visible>
+						<itemlayout width="1" height="1" />
+						<focusedlayout width="1" height="1" />
+						<content limit="1">androidapp://sources/apps/</content>
+					</control>
+					<control type="list" id="8509">
+						<left>-4000</left>
+						<top>0</top>
+						<width>1</width>
+						<height>1</height>
+						<itemlayout width="1" height="1" />
+						<focusedlayout width="1" height="1" />
+						<content limit="1">addons://sources/image/</content>
+					</control>
+					<include content="ImageWidget">
+						<param name="text_label" value="$LOCALIZE[31119]" />
+						<param name="button_label" value="$LOCALIZE[31118]" />
+						<param name="button_onclick" value="ActivateWindow(addonbrowser)"/>
+						<param name="button_id" value="8600"/>
+						<param name="visible" value="!Integer.IsGreater(Container(8001).NumItems,0)"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoProgramsButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="8010"/>
+					</include>
+				</control>
+				<control type="group" id="11000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="video"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="video"/>
+					</include>
+					<control type="grouplist" id="11001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>11010</pagecontrol>
+						<include content="WidgetListCategories">
+							<param name="content_path" value="library://video/"/>
+							<param name="widget_header" value="$LOCALIZE[31148]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="11900"/>
+						</include>
+						<include content="WidgetListCategories">
+							<param name="content_path" value="sources://video/"/>
+							<param name="widget_header" value="$LOCALIZE[20094]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="11100"/>
+						</include>
+						<include content="WidgetListCategories">
+							<param name="content_path" value="special://videoplaylists/"/>
+							<param name="widget_header" value="$LOCALIZE[136]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="11200"/>
+							<param name="icon" value="$VAR[WidgetPlaylistIconVar]"/>
+						</include>
+					</control>
+					<include content="ImageWidget">
+						<param name="text_label" value="$LOCALIZE[31105]" />
+						<param name="button_label" value="$LOCALIZE[31110]" />
+						<param name="button_onclick" value="ActivateWindow(videos,root)"/>
+						<param name="button_id" value="11300"/>
+						<param name="visible" value="!Integer.IsGreater(Container(11001).NumItems,0)"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoVideosButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="11010"/>
+					</include>
+				</control>
+				<control type="group" id="12000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="livetv"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="livetv"/>
+					</include>
+					<control type="grouplist" id="12001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>12010</pagecontrol>
+						<include content="WidgetListCategories" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_categories_widget)">
+							<param name="content_path" value="pvr://tv/"/>
+							<param name="widget_header" value="$LOCALIZE[31148]"/>
+							<param name="list_id" value="12900"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentlyplayed_widget)">
+							<param name="content_path" value="pvr://channels/tv/*?view=lastplayed"/>
+							<param name="sortby" value="lastplayed"/>
+							<param name="sortorder" value="descending"/>
+							<param name="widget_header" value="$LOCALIZE[31016]"/>
+							<param name="widget_target" value="tvchannels"/>
+							<param name="item_limit" value="15"/>
+							<param name="list_id" value="12200"/>
+							<param name="info_update" value="5000"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentrecordings_widget)">
+							<param name="content_path" value="pvr://recordings/tv/active?view=flat"/>
+							<param name="sortby" value="date"/>
+							<param name="sortorder" value="descending"/>
+							<param name="widget_header" value="$LOCALIZE[31015]"/>
+							<param name="widget_target" value="tvrecordings"/>
+							<param name="item_limit" value="15"/>
+							<param name="list_id" value="12300"/>
+							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
+							<param name="label2" value="$VAR[SeasonEpisodeAndNameLabel]"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_timers_widget)">
+							<param name="content_path" value="pvr://timers/tv/timers/?view=hidedisabled"/>
+							<param name="sortorder" value="ascending"/>
+							<param name="sortby" value="date"/>
+							<param name="widget_header" value="$LOCALIZE[19040]"/>
+							<param name="widget_target" value="tvtimers"/>
+							<param name="item_limit" value="15"/>
+							<param name="list_id" value="12400"/>
+							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
+							<param name="label2" value="$VAR[SeasonEpisodeAndNameLabel]"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_channelgroups_widget)">
+							<param name="content_path" value="pvr://channels/tv"/>
+							<param name="widget_header" value="$LOCALIZE[19173]"/>
+							<param name="widget_target" value="tvguide"/>
+							<param name="list_id" value="12500"/>
+							<param name="item_treshold" value="1"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_savedsearches_widget)">
+							<param name="content_path" value="pvr://search/tv/savedsearches"/>
+							<param name="sortorder" value="descending"/>
+							<param name="sortby" value="date"/>
+							<param name="widget_header" value="$LOCALIZE[19337]"/>
+							<param name="widget_target" value="tvsearch"/>
+							<param name="list_id" value="12600"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentlyaddedchannels_widget)">
+							<param name="content_path" value="pvr://channels/tv/*?view=dateadded"/>
+							<param name="sortby" value="dateadded"/>
+							<param name="sortorder" value="descending"/>
+							<param name="widget_header" value="$LOCALIZE[855]"/>
+							<param name="widget_target" value="tvchannels"/>
+							<param name="item_limit" value="15"/>
+							<param name="list_id" value="12700"/>
+							<param name="info_update" value="5000"/>
+							<param name="label2" value="$INFO[ListItem.DateAdded]"/>
+						</include>
+					</control>
+					<include content="ImageWidget" condition="!System.HasPVRAddon">
+						<param name="text_label" value="$LOCALIZE[31143]" />
+						<param name="button_label" value="$LOCALIZE[31144]" />
+						<param name="button_onclick" value="ActivateWindow(addonbrowser,addons://default_binary_addons_source/kodi.pvrclient,return)"/>
+						<param name="button_id" value="12400"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoTVButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="12010"/>
+					</include>
+				</control>
+				<control type="group" id="13000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="radio"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="radio"/>
+					</include>
+					<control type="grouplist" id="13001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>13010</pagecontrol>
+						<include content="WidgetListCategories" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_radio_categories_widget)">
+							<param name="content_path" value="pvr://radio/"/>
+							<param name="widget_header" value="$LOCALIZE[31148]"/>
+							<param name="list_id" value="13900"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_radio_recentlyplayed_widget)">
+							<param name="content_path" value="pvr://channels/radio/*?view=lastplayed"/>
+							<param name="sortby" value="lastplayed"/>
+							<param name="sortorder" value="descending"/>
+							<param name="widget_header" value="$LOCALIZE[31018]"/>
+							<param name="widget_target" value="radiochannels"/>
+							<param name="item_limit" value="15"/>
+							<param name="list_id" value="13200"/>
+							<param name="info_update" value="5000"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_radio_recentrecordings_widget)">
+							<param name="content_path" value="pvr://recordings/radio/active?view=flat"/>
+							<param name="sortby" value="date"/>
+							<param name="sortorder" value="descending"/>
+							<param name="widget_header" value="$LOCALIZE[31015]"/>
+							<param name="widget_target" value="radiorecordings"/>
+							<param name="item_limit" value="15"/>
+							<param name="list_id" value="13300"/>
+							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
+							<param name="label2" value="$VAR[SeasonEpisodeAndNameLabel]"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_radio_timers_widget)">
+							<param name="content_path" value="pvr://timers/radio/timers/?view=hidedisabled"/>
+							<param name="sortorder" value="ascending"/>
+							<param name="sortby" value="date"/>
+							<param name="widget_header" value="$LOCALIZE[19040]"/>
+							<param name="widget_target" value="radiotimers"/>
+							<param name="item_limit" value="15"/>
+							<param name="list_id" value="13400"/>
+							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
+							<param name="label2" value="$VAR[SeasonEpisodeAndNameLabel]"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_radio_channelgroups_widget)">
+							<param name="content_path" value="pvr://channels/radio"/>
+							<param name="widget_header" value="$LOCALIZE[19174]"/>
+							<param name="widget_target" value="radioguide"/>
+							<param name="list_id" value="13500"/>
+							<param name="item_treshold" value="1"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_radio_savedsearches_widget)">
+							<param name="content_path" value="pvr://search/radio/savedsearches"/>
+							<param name="sortorder" value="descending"/>
+							<param name="sortby" value="date"/>
+							<param name="widget_header" value="$LOCALIZE[19337]"/>
+							<param name="widget_target" value="radiosearch"/>
+							<param name="list_id" value="13600"/>
+						</include>
+						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_radio_recentlyaddedchannels_widget)">
+							<param name="content_path" value="pvr://channels/radio/*?view=dateadded"/>
+							<param name="sortby" value="dateadded"/>
+							<param name="sortorder" value="descending"/>
+							<param name="widget_header" value="$LOCALIZE[855]"/>
+							<param name="widget_target" value="radiochannels"/>
+							<param name="item_limit" value="15"/>
+							<param name="list_id" value="13700"/>
+							<param name="info_update" value="5000"/>
+							<param name="label2" value="$INFO[ListItem.DateAdded]"/>
+						</include>
+					</control>
+					<include content="ImageWidget" condition="!System.HasPVRAddon">
+						<param name="text_label" value="$LOCALIZE[31143]" />
+						<param name="button_label" value="$LOCALIZE[31144]" />
+						<param name="button_onclick" value="ActivateWindow(addonbrowser,addons://default_binary_addons_source/kodi.pvrclient,return)"/>
+						<param name="button_id" value="13400"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoRadioButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="13010"/>
+					</include>
+				</control>
+				<control type="group" id="14000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="favorites"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="favorites"/>
+					</include>
+					<control type="panel" id="14100">
+						<left>65</left>
+						<top>0</top>
+						<right>0</right>
+						<bottom>84</bottom>
+						<onleft>9000</onleft>
+						<onright>9000</onright>
+						<onup>14100</onup>
+						<ondown>14100</ondown>
+						<preloaditems>2</preloaditems>
+						<scrolltime tween="cubic" easing="out">500</scrolltime>
+						<orientation>vertical</orientation>
+						<pagecontrol>14010</pagecontrol>
+						<visible>Integer.IsGreater(Container(14100).NumItems,0) | Container(14100).IsUpdating</visible>
+						<visible>!Skin.HasSetting(mac_theme)</visible>
+						<!-- Linux: ficha moderna (la misma que en la ventana de Favoritos), sin zoom en el foco. -->
+						<itemlayout width="330" height="352" condition="Skin.HasSetting(linux_theme)">
+							<control type="group">
+								<top>130</top>
+								<include content="InfoWallLinuxFavLayout">
+									<param name="w" value="330" />
+									<param name="h" value="360" />
+									<param name="img" value="248" />
+									<param name="img_left" value="41" />
+									<param name="txt_top" value="280" />
+									<param name="txt_w" value="282" />
+									<param name="txt_h" value="62" />
+								</include>
+							</control>
+						</itemlayout>
+						<focusedlayout width="330" height="352" condition="Skin.HasSetting(linux_theme)">
+							<control type="group">
+								<top>130</top>
+								<include content="InfoWallLinuxFavLayout">
+									<param name="focused" value="true" />
+									<param name="w" value="330" />
+									<param name="h" value="360" />
+									<param name="img" value="248" />
+									<param name="img_left" value="41" />
+									<param name="txt_top" value="280" />
+									<param name="txt_w" value="282" />
+									<param name="txt_h" value="62" />
+								</include>
+							</control>
+						</focusedlayout>
+						<itemlayout width="330" height="352" condition="!Skin.HasSetting(linux_theme)">
+							<control type="group">
+								<top>130</top>
+								<include content="InfoWallMusicLayout">
+									<param name="fallback_image" value="DefaultFavourites.png" />
+									<param name="focused" value="false" />
+									<param name="card_h" value="336" />
+									<param name="img_h" value="230" />
+									<param name="txt_top" value="262" />
+								</include>
+							</control>
+						</itemlayout>
+						<focusedlayout width="330" height="352" condition="!Skin.HasSetting(linux_theme)">
+							<control type="group">
+								<depth>DepthContentPopout</depth>
+								<top>130</top>
+								<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="170,320">Focus</animation>
+								<animation effect="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="170,320">UnFocus</animation>
+								<include content="InfoWallMusicLayout">
+									<param name="fallback_image" value="DefaultFavourites.png" />
+									<param name="focused" value="true" />
+									<param name="card_h" value="336" />
+									<param name="img_h" value="230" />
+									<param name="txt_top" value="262" />
+									<param name="tcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+								</include>
+							</control>
+						</focusedlayout>
+						<content>favourites://</content>
+					</control>
+					<!-- Manzana: gemelo del panel de favoritos con celdas de 352 px y el borde inferior 100 px mas arriba, para que la ultima fila no quede bajo el Dock (se desplaza al bajar). -->
+					<control type="panel" id="14100">
+						<left>65</left>
+						<top>0</top>
+						<right>0</right>
+						<bottom>100</bottom>
+						<onleft>9000</onleft>
+						<onright>9000</onright>
+						<onup>14100</onup>
+						<ondown>14100</ondown>
+						<preloaditems>2</preloaditems>
+						<scrolltime tween="cubic" easing="out">500</scrolltime>
+						<orientation>vertical</orientation>
+						<pagecontrol>14010</pagecontrol>
+						<visible>Integer.IsGreater(Container(14100).NumItems,0) | Container(14100).IsUpdating</visible>
+						<visible>Skin.HasSetting(mac_theme)</visible>
+						<itemlayout width="330" height="352">
+							<control type="group">
+								<top>130</top>
+								<include content="InfoWallMusicLayout">
+									<param name="fallback_image" value="DefaultFavourites.png" />
+									<param name="focused" value="false" />
+								</include>
+							</control>
+						</itemlayout>
+						<focusedlayout width="330" height="352">
+							<control type="group">
+								<depth>DepthContentPopout</depth>
+								<top>130</top>
+								<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="170,320">Focus</animation>
+								<animation effect="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="170,320">UnFocus</animation>
+								<include content="InfoWallMusicLayout">
+									<param name="fallback_image" value="DefaultFavourites.png" />
+									<param name="focused" value="true" />
+									<param name="tcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+								</include>
+							</control>
+						</focusedlayout>
+						<content>favourites://</content>
+					</control>
+					<include content="ImageWidget">
+						<param name="text_label" value="$LOCALIZE[31025]" />
+						<param name="button_label" value="$LOCALIZE[31116]" />
+						<param name="button_onclick" value=""/>
+						<param name="button_id" value="5500"/>
+						<param name="visible" value="!Integer.IsGreater(Container(14100).NumItems,0) + !Container(14100).IsUpdating"/>
+						<param name="visible_1" value="false"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoFavButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="14010"/>
+					</include>
+				</control>
+				<control type="group" id="15000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="weather"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="weather"/>
+					</include>
+					<control type="grouplist" id="15001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>15010</pagecontrol>
+						<control type="group" id="16678">
+							<description>Weather info</description>
+							<left>68</left>
+							<right>70</right>
+							<top>102</top>
+							<height>360</height>
+							<visible>!String.IsEmpty(Weather.plugin)</visible>
+							<control type="image">
+								<bottom>90</bottom>
+								<width>100%</width>
+								<texture border="21">dialogs/dialog-bg.png</texture>
+							</control>
+							<control type="group">
+								<visible>!Weather.IsFetched + Weather.IsUpdating</visible>
+								<top>90</top>
+								<left>600</left>
+								<control type="image">
+									<width>100</width>
+									<height>100</height>
+									<aspectratio aligny="center">keep</aspectratio>
+									<texture colordiffuse="black">dialogs/extendedprogress/loading-back.png</texture>
+								</control>
+								<control type="image">
+									<width>100</width>
+									<height>100</height>
+									<aspectratio aligny="center">keep</aspectratio>
+									<texture>dialogs/extendedprogress/loading.png</texture>
+									<animation effect="rotate" center="auto" start="360" end="0" time="1500" loop="true" condition="true">Conditional</animation>
+								</control>
+							</control>
+							<control type="label">
+								<left>840</left>
+								<top>60</top>
+								<aligny>center</aligny>
+								<height>24</height>
+								<right>60</right>
+								<align>right</align>
+								<include>ThemeFont30_title</include>
+								<label>$INFO[Weather.Data(Current.Location)]</label>
+							</control>
+							<control type="label">
+								<left>840</left>
+								<top>120</top>
+								<aligny>center</aligny>
+								<height>24</height>
+								<right>60</right>
+								<align>right</align>
+								<include>ThemeFont14</include>
+								<label>$INFO[Weather.Data(Current.Condition)]</label>
+							</control>
+							<control type="label">
+								<left>840</left>
+								<top>180</top>
+								<aligny>center</aligny>
+								<height>24</height>
+								<right>60</right>
+								<align>right</align>
+								<include>ThemeFont14</include>
+								<label>$INFO[Weather.Data(Current.Temperature)]</label>
+							</control>
+							<control type="grouplist">
+								<top>50</top>
+								<left>50</left>
+								<right>20</right>
+								<orientation>horizontal</orientation>
+								<align>left</align>
+								<itemgap>-110</itemgap>
+								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
+									<param name="label" value="Weather.Data(Current.Wind)" />
+									<param name="texture" value="icons/weather/wind.png" />
+									<param name="header" value="404" />
+								</include>
+								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
+									<param name="label" value="Weather.Data(Current.Humidity)" />
+									<param name="texture" value="icons/weather/humidity.png" />
+									<param name="header" value="406" />
+								</include>
+								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
+									<param name="label" value="Weather.Data(Current.Precipitation)" />
+									<param name="texture" value="icons/weather/rain.png" />
+									<param name="header" value="33021" />
+								</include>
+								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
+									<param name="label" value="Weather.Data(Today.Sunrise)" />
+									<param name="texture" value="icons/weather/sunrise.png" />
+									<param name="header" value="405" />
+								</include>
+								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
+									<param name="label" value="Weather.Data(Today.Sunset)" />
+									<param name="texture" value="icons/weather/sunset.png" />
+									<param name="header" value="403" />
+								</include>
+							</control>
+						</control>
+						<include content="WeatherWidget" condition="!String.IsEmpty(Weather.Plugin)">
+							<param name="content_include" value="DailyItems" />
+							<param name="list_id" value="15200" />
+							<param name="widget_header" value="$LOCALIZE[31019]"/>
+							<param name="visible" value="!String.IsEmpty(Weather.Data(Daily.IsFetched))" />
+						</include>
+						<include content="WeatherWidget" condition="!String.IsEmpty(Weather.Plugin)">
+							<param name="content_include" value="HourlyItems" />
+							<param name="list_id" value="15100" />
+							<param name="widget_header" value="$LOCALIZE[33036]"/>
+							<param name="visible" value="!String.IsEmpty(Weather.Data(Hourly.IsFetched))" />
+						</include>
+					</control>
+					<include content="ImageWidget" condition="String.IsEmpty(Weather.plugin)">
+						<param name="text_label" value="$LOCALIZE[31120]" />
+						<param name="button_label" value="$LOCALIZE[31121]" />
+						<param name="button_onclick" value="ActivateWindow(servicesettings,weather)"/>
+						<param name="button_id" value="15300"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoWeatherButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="15010"/>
+					</include>
+				</control>
+				<control type="group" id="16000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="musicvideos"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="musicvideos"/>
+					</include>
+					<control type="grouplist" id="16001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>16010</pagecontrol>
+						<include content="WidgetListCategories" condition="Library.HasContent(musicvideos) + !Skin.HasSetting(home_no_musicvideos_categories_widget)">
+							<param name="content_path" value="library://video/musicvideos/"/>
+							<param name="widget_header" value="$LOCALIZE[31148]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="16900"/>
+						</include>
+						<include content="WidgetListEpisodes" condition="Library.HasContent(musicvideos) + !Skin.HasSetting(show_musicvideoposter) + !Skin.HasSetting(home_no_musicvideos_recentlyadded_widget)">
+							<param name="content_path" value="videodb://recentlyaddedmusicvideos/"/>
+							<param name="widget_header" value="$LOCALIZE[20390]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="main_label" value="$INFO[ListItem.Label]" />
+							<param name="sub_label" value="$INFO[ListItem.Artist]" />
+							<param name="thumb_label" value="$INFO[ListItem.Year]" />
+							<param name="fallback_image" value="DefaultMusicSongs.png" />
+							<param name="list_id" value="16300"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(musicvideos) + Skin.HasSetting(show_musicvideoposter) + !Skin.HasSetting(home_no_musicvideos_recentlyadded_widget)">
+							<param name="content_path" value="videodb://recentlyaddedmusicvideos/"/>
+							<param name="widget_header" value="$LOCALIZE[20390]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="fallback_image" value="DefaultMusicSongs.png" />
+							<param name="list_id" value="16300"/>
+						</include>
+						<include content="WidgetListEpisodes" condition="Library.HasContent(musicvideos) + !Skin.HasSetting(show_musicvideoposter) + !Skin.HasSetting(home_no_musicvideos_unwatched_widget)">
+							<param name="content_path" value="special://skin/playlists/unwatched_musicvideos.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31151]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="main_label" value="$INFO[ListItem.Label]" />
+							<param name="sub_label" value="$INFO[ListItem.Artist]" />
+							<param name="thumb_label" value="$INFO[ListItem.Year]" />
+							<param name="fallback_image" value="DefaultMusicSongs.png" />
+							<param name="list_id" value="16400"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(musicvideos) + Skin.HasSetting(show_musicvideoposter) + !Skin.HasSetting(home_no_musicvideos_unwatched_widget)">
+							<param name="content_path" value="special://skin/playlists/unwatched_musicvideos.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31151]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="fallback_image" value="DefaultMusicSongs.png" />
+							<param name="list_id" value="16400"/>
+						</include>
+						<include content="WidgetListSquare" condition="Library.HasContent(musicvideos) + !Skin.HasSetting(home_no_musicvideos_randomartists_widget)">
+							<param name="content_path" value="special://skin/playlists/random_musicvideo_artists.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31013]"/>
+							<param name="widget_target" value="music"/>
+							<param name="browse_mode" value="never"/>
+							<param name="list_id" value="16200"/>
+							<param name="widget_limit" value="10"/>
+						</include>
+						<include content="WidgetListEpisodes" condition="Library.HasContent(musicvideos) + !Skin.HasSetting(show_musicvideoposter) + !Skin.HasSetting(home_no_musicvideos_random_widget)">
+							<param name="content_path" value="special://skin/playlists/random_musicvideos.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31152]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="main_label" value="$INFO[ListItem.Label]" />
+							<param name="sub_label" value="$INFO[ListItem.Artist]" />
+							<param name="thumb_label" value="$INFO[ListItem.Year]" />
+							<param name="fallback_image" value="DefaultMusicSongs.png" />
+							<param name="list_id" value="16500"/>
+						</include>
+						<include content="WidgetListPoster" condition="Library.HasContent(musicvideos) + Skin.HasSetting(show_musicvideoposter) + !Skin.HasSetting(home_no_musicvideos_random_widget)">
+							<param name="content_path" value="special://skin/playlists/random_musicvideos.xsp"/>
+							<param name="widget_header" value="$LOCALIZE[31152]"/>
+							<param name="widget_target" value="videos"/>
+							<param name="browse_mode" value="never"/>
+							<param name="fallback_image" value="DefaultMusicSongs.png" />
+							<param name="list_id" value="16500"/>
+						</include>
+						<include content="WidgetListCategories" condition="Library.HasContent(musicvideos) + !Skin.HasSetting(home_no_musicvideos_studios_widget)">
+							<param name="content_path" value="videodb://musicvideos/studios/"/>
+							<param name="widget_header" value="$LOCALIZE[20388]"/>
+							<param name="widget_target" value="music"/>
+							<param name="list_id" value="16600"/>
+							<param name="icon" value="$VAR[WidgetStudioIconVar]"/>
+							<param name="icon_height" value="70"/>
+							<param name="icon_top" value="74"/>
+						</include>
+					</control>
+					<include content="ImageWidget" condition="!Library.HasContent(musicvideos)">
+						<param name="text_label" value="$LOCALIZE[31104]" />
+						<param name="button_label" value="$LOCALIZE[31110]" />
+						<param name="button_onclick" value="ActivateWindow(videos,files,return)"/>
+						<param name="button_id" value="16800"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoMusicVideoButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="16010"/>
+					</include>
+				</control>
+				<control type="group" id="4000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="pictures"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="pictures"/>
+					</include>
+					<control type="grouplist" id="4001">
+						<include>WidgetGroupListCommon</include>
+						<include content="WidgetListCategories" condition="!Skin.HasSetting(HomeMenuNoPicturesButton)">
+							<param name="content_path" value="sources://pictures/"/>
+							<param name="widget_header" value="$LOCALIZE[20094]"/>
+							<param name="widget_target" value="pictures"/>
+							<param name="list_id" value="4100"/>
+							<param name="icon_height" value="110"/>
+							<param name="icon_top" value="74"/>
+						</include>
+					</control>
+				</control>
+				<control type="group" id="17000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="games"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="games"/>
+					</include>
+					<control type="grouplist" id="17001">
+						<include>WidgetGroupListCommon</include>
+						<pagecontrol>17010</pagecontrol>
+						<include content="WidgetListSquare">
+							<param name="content_path" value="addons://sources/game/"/>
+							<param name="widget_header" value="$LOCALIZE[35049]"/>
+							<param name="widget_target" value="games"/>
+							<param name="sortby" value="lastused"/>
+							<param name="sortorder" value="descending"/>
+							<param name="list_id" value="17200"/>
+							<param name="fallback_icon" value="DefaultAddonGame.png"/>
+						</include>
+					</control>
+					<include content="ImageWidget">
+						<param name="text_label" value="$LOCALIZE[31162]" />
+						<param name="button_label" value="$LOCALIZE[31144]" />
+						<param name="button_onclick" value="ActivateWindow(addonbrowser,addons://default_binary_addons_source/category.gameaddons,return)"/>
+						<param name="button_id" value="17100"/>
+						<param name="visible" value="!Integer.IsGreater(Container(17001).NumItems,0)"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoGamesButton)"/>
+					</include>
+					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
+						<param name="scrollbar_id" value="17010"/>
+					</include>
+				</control>
+				<control type="group" id="21000">
+					<include content="HomeWidgetVisible">
+						<param name="id" value="disc"/>
+					</include>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="disc"/>
+					</include>
+					<include content="ImageWidget">
+						<param name="text_label" value="$INFO[System.DVDLabel]" />
+						<param name="button_label" value="$LOCALIZE[341]" />
+						<param name="button_onclick" value="PlayDisc"/>
+						<param name="button_id" value="21100"/>
+						<param name="visible" value="true"/>
+						<param name="button2_label" value="$LOCALIZE[13424]" />
+						<param name="button2_onclick" value="PlayPlaylist"/>
+						<param name="visible_2" value="System.HasMediaBlurayPlaylist"/>
+						<param name="button3_label" value="$LOCALIZE[13391]"/>
+						<param name="button3_onclick" value="EjectTray()"/>
+						<param name="visible_3" value="true"/>
+						<param name="button4_label" value="$LOCALIZE[600]"/>
+						<param name="button4_onclick" value="RipCD"/>
+						<param name="visible_4" value="System.HasMediaAudioCD"/>
+					</include>
+				</control>
+			</control>
+			<control type="group">
+				<depth>DepthContentPanel</depth>
+				<include>OpenClose_Left</include>
+				<!-- Fondo de la barra lateral: solo en modo lista (home_list_mode en el visible de cada imagen). Este grupo contiene todo el menu del Inicio,
+				     iconos incluidos, asi que no se le puede poner la condicion a el: dejaria sin foco a los iconos de escritorio. -->
+				<!-- Home: la capa lateral va azul Explorer en ambos casos (es el panel de
+				     tareas del Explorer, no un panel de contenido). -->
+				<control type="image">
+					<left>-40</left>
+					<top>-10%</top>
+					<width>522</width>
+					<height>120%</height>
+					<bordersize>20</bordersize>
+					<texture colordiffuse="$VAR[ThemeSideTintVar]">$VAR[ThemeSidePanelVar]</texture>
+					<visible>Skin.HasSetting(home_list_mode) + !Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)+ !Skin.HasSetting(linux_theme)+ !Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<control type="image">
+					<left>-40</left>
+					<top>-10%</top>
+					<width>522</width>
+					<height>120%</height>
+					<texture>windows/xp-sidepanel-flat.png</texture>
+					<aspectratio>scale</aspectratio>
+					<visible>Skin.HasSetting(home_list_mode) + Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)+ !Skin.HasSetting(linux_theme)+ !Skin.HasSetting(mac_theme)</visible>
+					<hitrect x="-100" y="0" w="1" h="1" />
+				</control>
+				<control type="image">
+					<left>-40</left>
+					<top>-10%</top>
+					<width>522</width>
+					<height>120%</height>
+					<texture>windows/win7-sidepanel-flat.png</texture>
+					<aspectratio>scale</aspectratio>
+					<visible>Skin.HasSetting(home_list_mode) + Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)+ !Skin.HasSetting(linux_theme)+ !Skin.HasSetting(mac_theme)</visible>
+					<hitrect x="-100" y="0" w="1" h="1" />
+				</control>
+				<control type="image">
+					<left>-40</left>
+					<top>-10%</top>
+					<width>522</width>
+					<height>120%</height>
+					<texture>windows/win10-sidepanel-flat.png</texture>
+					<aspectratio>scale</aspectratio>
+					<visible>Skin.HasSetting(home_list_mode) + Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)+ !Skin.HasSetting(linux_theme)+ !Skin.HasSetting(mac_theme)</visible>
+					<hitrect x="-100" y="0" w="1" h="1" />
+				</control>
+				<control type="image">
+					<left>-40</left>
+					<top>-10%</top>
+					<width>522</width>
+					<height>120%</height>
+					<texture colordiffuse="$VAR[MacSidebarTintVar]">windows/mac-sidepanel-flat.png</texture>
+					<aspectratio>scale</aspectratio>
+					<visible>Skin.HasSetting(home_list_mode) + Skin.HasSetting(mac_theme)</visible>
+					<hitrect x="-100" y="0" w="1" h="1" />
+				</control>
+				<control type="image">
+					<left>-40</left>
+					<top>-10%</top>
+					<width>522</width>
+					<height>120%</height>
+					<texture colordiffuse="$VAR[ThemeSideTintVar]">windows/win11-sidepanel-flat.png</texture>
+					<aspectratio>scale</aspectratio>
+					<visible>Skin.HasSetting(home_list_mode) + Skin.HasSetting(win11_theme)</visible>
+					<hitrect x="-100" y="0" w="1" h="1" />
+				</control>
+				<control type="image">
+					<left>-40</left>
+					<top>-10%</top>
+					<width>522</width>
+					<height>120%</height>
+					<texture>windows/linux-sidepanel-flat.png</texture>
+					<aspectratio>scale</aspectratio>
+					<visible>Skin.HasSetting(home_list_mode) + Skin.HasSetting(linux_theme)</visible>
+					<hitrect x="-100" y="0" w="1" h="1" />
+				</control>
+				<!-- Iconos de escritorio en dos paneles (9010 izquierda, 9011 derecha) dentro del grupo 9000. Derecha entra siempre en los widgets del icono
+				     seleccionado; abajo en el ultimo de la izquierda pasa al primero de la derecha y arriba hace el camino inverso. El grupo recuerda el panel
+				     donde estaba el foco, asi que los onleft/ondown 9000 de widgets y barra vuelven al panel correcto. menucol dice cual manda (2 = derecha). -->
+				<control type="group" id="9000">
+					<left>0</left>
+					<top>34</top>
+					<width>462</width>
+					<bottom>-10</bottom>
+					<!-- Manzana: 16 px mas abajo para separar la primera fila de la barra de menus (el Dock no pisa estas columnas). -->
+					<animation effect="slide" end="0,16" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+					<control type="panel" id="9010">
+						<left>0</left>
+						<top>0</top>
+						<width>231</width>
+						<height>1022</height>
+						<orientation>horizontal</orientation>
+						<onfocus>ClearProperty(listposition,home)</onfocus>
+						<onfocus>SetProperty(menucol,1,home)</onfocus>
+						<onright>SetFocus($VAR[HomeMenuIdVar])</onright>
+						<onup condition="Skin.HasSetting(mac_theme)">9991</onup>
+						<onup>700</onup>
+						<ondown>SetFocus(9011,0,absolute)</ondown>
+						<onleft>700</onleft>
+						<scrolltime tween="cubic" easing="out">500</scrolltime>
+						<include content="HomeDeskLayouts">
+							<param name="panel_id" value="9010"/>
+						</include>
+						<visible>!Skin.HasSetting(home_list_mode)</visible>
+						<content>
+							<include>HomeItem_movies</include>
+							<include>HomeItem_tvshows</include>
+							<include>HomeItem_music</include>
+							<include>HomeItem_video</include>
+							<include>HomeItem_weather</include>
+							<include>HomeItem_addons</include>
+							<include>HomeItem_favorites</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="0" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="1" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="2" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="3" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="4" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="5" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="6" />
+							</include>
+						</content>
+					</control>
+					<control type="panel" id="9011">
+						<left>231</left>
+						<top>0</top>
+						<width>231</width>
+						<height>1022</height>
+						<orientation>horizontal</orientation>
+						<onfocus>ClearProperty(listposition,home)</onfocus>
+						<onfocus>SetProperty(menucol,2,home)</onfocus>
+						<onright>SetFocus($VAR[HomeMenuIdVar])</onright>
+						<onup condition="!Skin.HasSetting(home_list_mode)">SetFocus(9010,6,absolute)</onup><onup condition="Skin.HasSetting(home_list_mode)">SetFocus(9020,99,absolute)</onup>
+						<ondown>9900</ondown>
+						<onleft>SetFocus(9010,$INFO[Container(9011).Position],absolute)</onleft>
+						<scrolltime tween="cubic" easing="out">500</scrolltime>
+						<include content="HomeDeskLayouts">
+							<param name="panel_id" value="9011"/>
+						</include>
+						<visible>!Skin.HasSetting(home_list_mode)</visible>
+						<content>
+							<include>HomeItem_disc</include>
+							<include>HomeItem_musicvideos</include>
+							<include>HomeItem_livetv</include>
+							<include>HomeItem_radio</include>
+							<include>HomeItem_games</include>
+							<include>HomeItem_pictures</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="7" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="8" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="9" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="10" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="11" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="12" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="13" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="14" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="15" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="16" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="17" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="18" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="19" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="20" />
+							</include>
+						</content>
+					</control>
+					<!-- Modo lista (ajuste home_list_mode): la lista de una columna de Estuary con los mismos botones y el mismo orden de los dos paneles, con
+					     Favoritos al final (con Add-ons, Peliculas y Juegos justo encima, en ese orden de abajo arriba) para que subir desde la barra de tareas (SetFocus 99) caiga en Favoritos. Con el raton se sale a los widgets en horizontal
+					     sin cruzar otro boton. -->
+					<control type="fixedlist" id="9020">
+						<left>0</left>
+						<top>16</top>
+						<width>462</width>
+						<bottom>-10</bottom>
+						<movement>7</movement>
+						<focusposition>0</focusposition>
+						<onfocus>ClearProperty(listposition,home)</onfocus>
+						<onright>SetFocus($VAR[HomeMenuIdVar])</onright>
+						<onup condition="Skin.HasSetting(mac_theme)">9991</onup>
+						<onup condition="!Skin.HasSetting(mac_theme)">700</onup>
+						<ondown>9900</ondown>
+						<onleft>700</onleft>
+						<scrolltime tween="cubic" easing="out">500</scrolltime>
+						<visible>Skin.HasSetting(home_list_mode)</visible>
+						<focusedlayout height="95">
+							<control type="group">
+								<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
+								<!-- Linux: el gris con margen y esquinas redondeadas del resto de listas (ListFocusPill), no el azul del escritorio. -->
+								<control type="image">
+									<left>0</left>
+									<top>0</top>
+									<width>462</width>
+									<height>95</height>
+									<texture border="8" colordiffuse="$VAR[ThemeHomeSelVar]">$VAR[ThemeHomeSelTexVar]</texture>
+									<visible>!$EXP[theme_linux]</visible>
+								</control>
+								<include content="ListFocusPill">
+									<param name="visible" value="$EXP[theme_linux]" />
+								</include>
+								<!-- XP: aro blanco, porque 316AC5 no se distingue del azul del panel. -->
+								<control type="image">
+									<left>0</left>
+									<top>0</top>
+									<width>462</width>
+									<height>95</height>
+									<texture border="8">windows/ring-white-64.png</texture>
+									<visible>$EXP[theme_xp]</visible>
+								</control>
+								<!-- Win11: barra de acento a la izquierda de la pastilla con foco. -->
+								<control type="image">
+									<left>8</left>
+									<top>25</top>
+									<width>5</width>
+									<height>45</height>
+									<texture colordiffuse="$VAR[ThemeFocusHexVar]">colors/white.png</texture>
+									<visible>$EXP[theme_win11]</visible>
+								</control>
+							</control>
+							<control type="image">
+								<left>12</left>
+								<top>12</top>
+								<width>72</width>
+								<height>72</height>
+								<texture>$VAR[HomeThumbVar]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>104</left>
+								<top>0</top>
+								<height>95</height>
+								<width>560</width>
+								<aligny>center</aligny>
+								<include>ThemeFont37</include>
+								<textcolor>$VAR[ThemeHomeSelTextHexVar]</textcolor>
+								<focusedcolor>$VAR[ThemeHomeSelTextHexVar]</focusedcolor>
+								<selectedcolor>$VAR[ThemeHomeSelTextHexVar]</selectedcolor>
+								<label>$VAR[HomeLabelVar]</label>
+							</control>
+						</focusedlayout>
+						<itemlayout height="95">
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>462</width>
+								<height>95</height>
+								<texture border="8" colordiffuse="$VAR[ThemeHomeSelVar]">$VAR[ThemeHomeSelTexVar]</texture>
+								<visible>Container(9020).ListItem.IsSelected + !$EXP[theme_linux]</visible>
+							</control>
+							<!-- Manzana: seleccion sin foco (el foco esta en un widget): pastilla gris y texto oscuro, como una ventana inactiva. -->
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>462</width>
+								<height>95</height>
+								<texture border="16" colordiffuse="$VAR[MacInactiveRowHexVar]">windows/mac-view-r.png</texture>
+								<visible>$EXP[theme_mac] + ListItem.IsSelected + !Container(9020).ListItem.IsSelected</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>462</width>
+								<height>95</height>
+								<texture border="8">windows/ring-white-64.png</texture>
+								<visible>Container(9020).ListItem.IsSelected + $EXP[theme_xp]</visible>
+							</control>
+							<control type="image">
+								<left>8</left>
+								<top>25</top>
+								<width>5</width>
+								<height>45</height>
+								<texture colordiffuse="$VAR[ThemeFocusHexVar]">colors/white.png</texture>
+								<visible>Container(9020).ListItem.IsSelected + $EXP[theme_win11]</visible>
+							</control>
+							<control type="image">
+								<left>12</left>
+								<top>12</top>
+								<width>72</width>
+								<height>72</height>
+								<texture>$VAR[HomeThumbVar]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>104</left>
+								<top>0</top>
+								<height>95</height>
+								<width>560</width>
+								<aligny>center</aligny>
+								<include>ThemeFont37</include>
+								<textcolor>$VAR[ThemeSideTextHexVar]</textcolor>
+								<focusedcolor>$VAR[ThemeSideTextHexVar]</focusedcolor>
+								<selectedcolor>$VAR[ThemeHomeSideSelectedTextVar]</selectedcolor>
+								<label>$VAR[HomeLabelVar]</label>
+							</control>
+						</itemlayout>
+						<content>
+							<include>HomeItem_tvshows</include>
+							<include>HomeItem_music</include>
+							<include>HomeItem_video</include>
+							<include>HomeItem_weather</include>
+							<include>HomeItem_disc</include>
+							<include>HomeItem_musicvideos</include>
+							<include>HomeItem_livetv</include>
+							<include>HomeItem_radio</include>
+							<include>HomeItem_pictures</include>
+							<include>HomeItem_games</include>
+							<include>HomeItem_movies</include>
+							<include>HomeItem_addons</include>
+							<include>HomeItem_favorites</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="0" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="1" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="2" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="3" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="4" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="5" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="6" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="7" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="8" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="9" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="10" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="11" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="12" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="13" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="14" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="15" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="16" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="17" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="18" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="19" />
+							</include>
+							<include content="HomeSlotItem">
+								<param name="slot" value="20" />
+							</include>
+						</content>
+					</control>
+				</control>
+				<control type="grouplist" id="700">
+					<orientation>horizontal</orientation>
+					<itemgap>8</itemgap>
+					<left>8</left>
+					<width>464</width>
+					<height>120</height>
+					<top>50</top>
+					<onup condition="!Skin.HasSetting(home_list_mode)">SetFocus(9010,6,absolute)</onup><onup condition="Skin.HasSetting(home_list_mode)">SetFocus(9020,99,absolute)</onup>
+					<ondown condition="!Skin.HasSetting(home_list_mode)">SetFocus(9010,0,absolute)</ondown>
+					<ondown condition="Skin.HasSetting(home_list_mode)">SetFocus(9020,0,absolute)</ondown>
+					<onright>2000</onright>
+					<onleft>9000</onleft>
+					<align>center</align>
+					<include content="IconButton">
+						<param name="control_id" value="803" />
+						<param name="onclick" value="Fullscreen" />
+						<param name="icon" value="icons/now-playing/fullscreen.png" />
+						<param name="label" value="$LOCALIZE[31000]" />
+						<param name="visible" value="Player.HasMedia + !Player.IsRemote" />
+					</include>
+					<include content="IconButton">
+						<param name="control_id" value="805" />
+						<param name="onclick" value="ActivateWindow(playercontrols)" />
+						<param name="icon" value="icons/now-playing/fullscreen.png" />
+						<param name="label" value="$LOCALIZE[31000]" />
+						<param name="visible" value="Player.HasMedia + Player.IsRemote + !Player.HasAudio" />
+					</include>
+				</control>
+			</control>
+			<!-- Barra de tareas: accesos rapidos (801 buscar, 802 ajustes, 804 apagar),
+			     Start (9900), ultimos add-ons (9911) y reloj. El 9911 es una list
+			     horizontal con los 4 ultimos add-ons de video usados. El boton de
+			     informacion se quito: el reloj abre Info del sistema, que ya
+			     lleva la ficha de Acerca de. -->
+			<!-- Barra de tareas -->
+			<control type="group">
+				<left>0</left>
+				<right>0</right>
+				<bottom>0</bottom>
+				<height>84</height>
+				<animation effect="slide" end="0,-8" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<include condition="$EXP[theme_95]" content="HomeTaskbar95" />
+				<include condition="$EXP[theme_xp]" content="HomeTaskbarXp" />
+				<include condition="$EXP[theme_win7]" content="HomeTaskbarWin7" />
+				<include condition="$EXP[theme_win10]" content="HomeTaskbarWin10" />
+				<include condition="$EXP[theme_win11]" content="HomeTaskbarWin11" />
+				<include condition="$EXP[theme_linux]" content="HomeTaskbarLinux" />
+				<include condition="$EXP[theme_mac]" content="HomeTaskbarMac" />
+				<control type="button" id="9920">
+					<right>112</right>
+					<top>10</top>
+					<width>220</width>
+					<height>64</height>
+					<label></label>
+					<texturefocus />
+					<texturenofocus />
+					<onup condition="!Skin.HasSetting(home_list_mode)">SetFocus(9010,6,absolute)</onup><onup condition="Skin.HasSetting(home_list_mode)">SetFocus(9020,99,absolute)</onup>
+					<ondown>9000</ondown>
+					<onleft>9921</onleft>
+					<onright>804</onright>
+					<onclick>ActivateWindow(SystemInfo)</onclick>
+					<visible>false</visible>
+				</control>
+			</control>
+			<!-- Fin barra de tareas -->
+			<control type="group">
+				<depth>DepthBars</depth>
+				<bottom>94</bottom>
+				<height>40</height>
+				<animation effect="fade" start="0" end="100" time="300" delay="300">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+				<include condition="!Skin.HasSetting(hide_mediaflags)">MediaFlags</include>
+				<control type="rss">
+					<animation effect="slide" end="0,90" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
+					<left>0</left>
+					<bottom>0</bottom>
+					<height>39</height>
+					<width>100%</width>
+					<include>ThemeFont12</include>
+					<urlset>1</urlset>
+					<hitrect x="-100" y="0" w="1" h="1" />
+					<titlecolor>white</titlecolor>
+					<textcolor>white</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+					<headlinecolor>white</headlinecolor>
+					<visible>Skin.HasSetting(hide_mediaflags) | !ControlGroup(2000).HasFocus</visible>
+					<visible>!Skin.HasSetting(win11_theme)+ !Skin.HasSetting(linux_theme)+ !Skin.HasSetting(mac_theme)</visible>
+					<animation effect="fade" time="300">VisibleChange</animation>
+				</control>
+				<!-- Ticker RSS para temas claros (Manzana y Win11) -->
+				<control type="rss">
+					<animation effect="slide" end="0,90" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
+					<left>0</left>
+					<bottom>0</bottom>
+					<height>39</height>
+					<width>100%</width>
+					<include>ThemeFont12</include>
+					<urlset>1</urlset>
+					<hitrect x="-100" y="0" w="1" h="1" />
+					<titlecolor>$VAR[ThemeTaskTextHexVar]</titlecolor>
+					<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+					<shadowcolor>$VAR[ThemeDialogShadowVar]</shadowcolor>
+					<headlinecolor>$VAR[ThemeTaskTextHexVar]</headlinecolor>
+					<visible>Skin.HasSetting(hide_mediaflags) | !ControlGroup(2000).HasFocus</visible>
+					<visible>Skin.HasSetting(mac_theme)</visible>
+					<animation effect="fade" time="300">VisibleChange</animation>
+				</control>
+				<control type="rss">
+					<animation effect="slide" end="0,90" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
+					<left>0</left>
+					<bottom>0</bottom>
+					<height>39</height>
+					<width>100%</width>
+					<include>ThemeFont12</include>
+					<urlset>1</urlset>
+					<hitrect x="-100" y="0" w="1" h="1" />
+					<titlecolor>$VAR[ThemeTaskTextHexVar]</titlecolor>
+					<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+					<shadowcolor>$VAR[ThemeDialogShadowVar]</shadowcolor>
+					<headlinecolor>$VAR[ThemeTaskTextHexVar]</headlinecolor>
+					<visible>Skin.HasSetting(hide_mediaflags) | !ControlGroup(2000).HasFocus</visible>
+					<visible>Skin.HasSetting(win11_theme)</visible>
+					<animation effect="fade" time="300">VisibleChange</animation>
+				</control>
+				<!-- Ticker RSS para tema Linux -->
+				<control type="rss">
+					<animation effect="slide" end="0,90" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
+					<left>0</left>
+					<bottom>0</bottom>
+					<height>39</height>
+					<width>100%</width>
+					<include>ThemeFont12</include>
+					<urlset>1</urlset>
+					<hitrect x="-100" y="0" w="1" h="1" />
+					<titlecolor>$VAR[ThemeTaskTextHexVar]</titlecolor>
+					<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+					<shadowcolor>$VAR[ThemeDialogShadowVar]</shadowcolor>
+					<headlinecolor>$VAR[ThemeTaskTextHexVar]</headlinecolor>
+					<visible>Skin.HasSetting(hide_mediaflags) | !ControlGroup(2000).HasFocus</visible>
+					<visible>Skin.HasSetting(linux_theme)</visible>
+					<animation effect="fade" time="300">VisibleChange</animation>
+				</control>
+			</control>
+		</control>
+		<include content="MacMenuBar">
+			<param name="name" value="$LOCALIZE[10000]" />
+		</include>
+		<!-- Manzana: la manzana y loioskin de la barra son un boton (se llega subiendo desde los iconos o con el raton) que abre el mismo menu de Inicio que la manzana del Dock. -->
+		<control type="button" id="9991">
+			<left>6</left>
+			<top>2</top>
+			<width>180</width>
+			<height>30</height>
+			<label></label>
+			<texturefocus border="16" colordiffuse="$VAR[MacMenuBtnFocusTintVar]">windows/mac-view-r.png</texturefocus>
+			<texturenofocus />
+			<onup>9991</onup>
+			<ondown>9000</ondown>
+			<onleft>9991</onleft>
+			<onright>9991</onright>
+			<onclick>ActivateWindow(1111)</onclick>
+			<visible>Skin.HasSetting(mac_theme)</visible>
+		</control>
+		<!-- Contenedor auxiliar para disparar favoritos por indice -->
+		<control type="list" id="9990">
+			<left>-400</left>
+			<top>0</top>
+			<width>300</width>
+			<height>300</height>
+			<onleft>9990</onleft>
+			<onright>9990</onright>
+			<onup>9990</onup>
+			<ondown>9990</ondown>
+			<!-- home_helper_run previene que Kodi devuelva el foco a la lista oculta al cerrar la ventana invocada -->
+			<onfocus condition="!Skin.HasSetting(home_helper_run)">SetFocus(9000)</onfocus>
+			<itemlayout height="60" width="300">
+				<control type="label">
+					<width>300</width>
+					<height>60</height>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout height="60" width="300">
+				<control type="label">
+					<width>300</width>
+					<height>60</height>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</focusedlayout>
+			<content>favourites://</content>
+		</control>
+	</controls>
+</window>

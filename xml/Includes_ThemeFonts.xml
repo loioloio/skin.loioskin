@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Kodi no resuelve $VAR dentro de <font> y cae en font13, asi que la fuente del tema se elige con includes condicionales al cargar la ventana.
+	     Todas las ramas usan font13 de la familia de cada tema: los tamanos que pedian las variables
+	     (23 a 27 px en la mayoria) nunca llegaron a verse y encogian el texto respecto a lo ya revisado.
+	     Para dar a un uso otro tamano, cambiar solo las ramas de su include. -->
+	<include name="ThemeFontLiteral">
+		<param name="font" />
+		<definition>
+			<font>$PARAM[font]</font>
+		</definition>
+	</include>
+	<include name="ThemeFont_clock">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont_clockmono">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont10">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont12">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont13">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont14">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont20_title">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont23_narrow">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont25_narrow">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont25_title">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont27">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont27_narrow">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont30_title">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont32">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont32_title">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont36_title">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont37">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont40_title">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont45">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont45_title">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont52_title">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont_MainMenu">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFont_flag">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+	<include name="ThemeFontWeatherTemp">
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_mac" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="font" value="font13_linux" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="font" value="font13_win11" />
+		</include>
+		<include content="ThemeFontLiteral" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="font" value="font13_win10" />
+		</include>
+		<include content="ThemeFontLiteral" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="font" value="font13" />
+		</include>
+	</include>
+</includes>

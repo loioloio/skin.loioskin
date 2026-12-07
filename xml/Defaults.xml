@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<default type="image">
+		<texture></texture>
+		<aspectratio>stretch</aspectratio>
+	</default>
+	<default type="multiimage">
+		<aspectratio align="center">scale</aspectratio>
+		<fadetime>800</fadetime>
+		<timeperimage>7000</timeperimage>
+		<randomize>true</randomize>
+	</default>
+	<default type="label">
+		<label></label>
+		<align>left</align>
+		<include>ThemeFont13</include>
+		<textcolor>$VAR[ThemeLabelDefaultVar]</textcolor>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+		<selectedcolor>$VAR[ThemeOnPanelTextHexVar]</selectedcolor>
+		<scroll>false</scroll>
+		<scrollspeed>40</scrollspeed>
+	</default>
+	<default type="fadelabel">
+		<align>left</align>
+		<include>ThemeFont13</include>
+		<textcolor>$VAR[ThemeLabelDefaultVar]</textcolor>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+	</default>
+	<default type="button">
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+		<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+		<include>ThemeFont13</include>
+		<textcolor>black</textcolor>
+		<focusedcolor>white</focusedcolor>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+		<textoffsetx>7</textoffsetx>
+		<aligny>center</aligny>
+		<pulseonselect>no</pulseonselect>
+	</default>
+	<default type="togglebutton">
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+		<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+		<alttexturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</alttexturefocus>
+		<alttexturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</alttexturenofocus>
+		<textcolor>black</textcolor>
+		<focusedcolor>white</focusedcolor>
+		<include>ThemeFont13</include>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+		<pulseonselect>no</pulseonselect>
+	</default>
+	<default type="textbox">
+		<align>left</align>
+		<textcolor>$VAR[ThemeLabelDefaultVar]</textcolor>
+		<include>ThemeFont13</include>
+	</default>
+	<default type="progress">
+		<texturebg border="3">progress/texturebg_border_white.png</texturebg>
+		<midtexture colordiffuse="$VAR[ThemeProgressHexVar]" border="3">progress/texturebg_white.png</midtexture>
+		<lefttexture></lefttexture>
+		<righttexture></righttexture>
+		<overlaytexture></overlaytexture>
+	</default>
+	<default type="spincontrol">
+		<textureup colordiffuse="$VAR[ThemeSpinHexVar]">buttons/spinctrl/arrow-light-up.png</textureup>
+		<texturedown colordiffuse="$VAR[ThemeSpinHexVar]">buttons/spinctrl/arrow-light-down.png</texturedown>
+		<textureupfocus>buttons/spinctrl/arrow-light-up.png</textureupfocus>
+		<texturedownfocus>buttons/spinctrl/arrow-light-down.png</texturedownfocus>
+		<textureupdisabled colordiffuse="disabled">buttons/spinctrl/arrow-light-up.png</textureupdisabled>
+		<texturedowndisabled colordiffuse="disabled">buttons/spinctrl/arrow-light-down.png</texturedowndisabled>
+		<align>right</align>
+		<width>77</width>
+		<height>33</height>
+		<include>ThemeFont13</include>
+		<reverse>yes</reverse>
+		<textcolor>white</textcolor>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+		<subtype>text</subtype>
+		<textoffsetx>-5</textoffsetx>
+		<textoffsety>0</textoffsety>
+		<pulseonselect>no</pulseonselect>
+	</default>
+	<default type="spincontrolex">
+		<spinwidth>32</spinwidth>
+		<spinheight>60</spinheight>
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+		<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+		<textureup colordiffuse="$VAR[ThemeSpinHexVar]">buttons/spinctrl/arrow-light-up.png</textureup>
+		<texturedown colordiffuse="$VAR[ThemeSpinHexVar]">buttons/spinctrl/arrow-light-down.png</texturedown>
+		<textureupfocus>buttons/spinctrl/arrow-light-up.png</textureupfocus>
+		<texturedownfocus>buttons/spinctrl/arrow-light-down.png</texturedownfocus>
+		<textureupdisabled colordiffuse="disabled">buttons/spinctrl/arrow-light-up.png</textureupdisabled>
+		<texturedowndisabled colordiffuse="disabled">buttons/spinctrl/arrow-light-down.png</texturedowndisabled>
+		<include>ThemeFont13</include>
+		<textcolor>white</textcolor>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+		<textoffsetx>7</textoffsetx>
+		<aligny>center</aligny>
+		<reverse>yes</reverse>
+		<pulseonselect>no</pulseonselect>
+	</default>
+	<default type="radiobutton">
+		<radiowidth>120</radiowidth>
+		<radioheight>76</radioheight>
+		<textureradioonfocus>buttons/radio-button-on.png</textureradioonfocus>
+		<textureradioonnofocus>buttons/radio-button-on.png</textureradioonnofocus>
+		<textureradioofffocus>buttons/radio-button-off.png</textureradioofffocus>
+		<textureradiooffnofocus>buttons/radio-button-off.png</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">buttons/radio-button-on.png</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">buttons/radio-button-off.png</textureradiooffdisabled>
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+		<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+		<include>ThemeFont13</include>
+		<textcolor>white</textcolor>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+		<textoffsetx>7</textoffsetx>
+		<align>left</align>
+		<aligny>center</aligny>
+		<pulseonselect>no</pulseonselect>
+	</default>
+	<default type="colorbutton">
+		<colorwidth>150</colorwidth>
+		<colorheight>76</colorheight>
+		<texturecolormask>buttons/color-button-box.png</texturecolormask>
+		<texturecolordisabledmask colordiffuse="disabled">buttons/color-button-box.png</texturecolordisabledmask>
+		<include>ThemeFont13</include>
+		<textcolor>white</textcolor>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+		<textoffsetx>7</textoffsetx>
+		<align>left</align>
+		<aligny>center</aligny>
+		<pulseonselect>no</pulseonselect>
+	</default>
+	<default type="scrollbar">
+		<include>ScrollbarTextures</include>
+		<textureslidernib></textureslidernib>
+		<textureslidernibfocus></textureslidernibfocus>
+		<showonepage>false</showonepage>
+		<orientation>vertical</orientation>
+	</default>
+	<default type="grouplist">
+		<itemgap>0</itemgap>
+		<align>left</align>
+	</default>
+	<default type="slider">
+		<texturesliderbar border="10" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/slider-back.png</texturesliderbar>
+		<texturesliderbardisabled colordiffuse="disabled">buttons/slider-back.png</texturesliderbardisabled>
+		<textureslidernib colordiffuse="$VAR[ThemeBtnTintVar]">buttons/slider-nib.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="$VAR[ThemeFocusHexVar]">buttons/slider-nib.png</textureslidernibfocus>
+		<textureslidernibdisabled colordiffuse="disabled">buttons/slider-nib.png</textureslidernibdisabled>
+		<orientation>horizontal</orientation>
+	</default>
+	<default type="sliderex">
+		<textoffsetx>7</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+		<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+		<sliderwidth>150</sliderwidth>
+		<sliderheight>28</sliderheight>
+		<texturesliderbar colordiffuse="$VAR[ThemeBtnTintVar]">buttons/slider-back.png</texturesliderbar>
+		<texturesliderbardisabled colordiffuse="disabled">buttons/slider-back.png</texturesliderbardisabled>
+		<textureslidernib colordiffuse="$VAR[ThemeBtnTintVar]">buttons/slider-nib.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="$VAR[ThemeFocusHexVar]">buttons/slider-nib.png</textureslidernibfocus>
+		<textureslidernibdisabled colordiffuse="disabled">buttons/slider-nib.png</textureslidernibdisabled>
+		<include>ThemeFont13</include>
+		<textcolor>white</textcolor>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+	</default>
+	<default type="mover">
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+		<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+	</default>
+	<default type="resize">
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+		<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+	</default>
+	<default type="edit">
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/dialogbutton-fo.png</texturefocus>
+		<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/dialogbutton-nofo.png</texturenofocus>
+		<include>ThemeFont13</include>
+		<textcolor>black</textcolor>
+		<focusedcolor>white</focusedcolor>
+		<disabledcolor>$VAR[ThemeDisabledTextHexVar]</disabledcolor>
+		<invalidcolor>invalid</invalidcolor>
+		<textoffsetx>7</textoffsetx>
+		<aligny>center</aligny>
+		<pulseonselect>no</pulseonselect>
+	</default>
+</includes>

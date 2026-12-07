@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>996</defaultcontrol>
+	<include>Animation_MenuPopupOpenClose</include>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+	</coordinates>
+	<controls>
+		<control type="image">
+			<left>-1920</left>
+			<top>-1080</top>
+			<width>5760</width>
+			<height>3240</height>
+			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<texture colordiffuse="80000000">colors/black.png</texture>
+		</control>
+		<control type="button">
+			<left>-1920</left>
+			<top>-1080</top>
+			<width>5760</width>
+			<height>3240</height>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<animation effect="slide" end="0,175" time="0" condition="Window.IsActive(home)">conditional</animation>
+			<!-- Fondo uno por tema, como las entradas de abajo (ver ContextMenuBg). -->
+			<include content="ContextMenuBg" condition="$EXP[theme_95]">
+				<param name="bg" value="windows/win95-raised-80.png" />
+			</include>
+			<include content="ContextMenuBg" condition="$EXP[theme_xp]">
+				<param name="bg" value="buttons/xp-menu-bg.png" />
+			</include>
+			<include content="ContextMenuBg" condition="$EXP[theme_win7]">
+				<param name="bg" value="buttons/win7-menu-bg.png" />
+			</include>
+			<include content="ContextMenuBg" condition="$EXP[theme_win10]">
+				<param name="bg" value="buttons/win10-menu-bg.png" />
+			</include>
+			<include content="ContextMenuBg" condition="$EXP[theme_win11] + !Skin.HasSetting(win11_dark)">
+				<param name="bg" value="buttons/win11-btn-nofo.png" />
+			</include>
+			<include content="ContextMenuBg" condition="$EXP[win11_dark]">
+				<param name="bg" value="buttons/win11-btn-nofo-dark.png" />
+			</include>
+			<include content="ContextMenuBg" condition="$EXP[theme_linux]">
+				<param name="bg" value="buttons/linux-menu-bg.png" />
+			</include>
+			<include content="ContextMenuBg" condition="$EXP[theme_mac] + !Skin.HasSetting(mac_dark)">
+				<param name="bg" value="buttons/mac-btn-nofo.png" />
+			</include>
+			<include content="ContextMenuBg" condition="$EXP[mac_dark]">
+				<param name="bg" value="buttons/mac-btn-nofo-dark.png" />
+			</include>
+			<control type="grouplist" id="996">
+				<description>grouplist for context buttons</description>
+				<left>0</left>
+				<top>0</top>
+				<width>450</width>
+				<height max="780">auto</height>
+				<usecontrolcoords>true</usecontrolcoords>
+			</control>
+			<include content="UpDownArrows">
+				<param name="container_id" value="996" />
+				<param name="posx" value="201" />
+				<param name="up_posy" value="-40" />
+				<param name="down_posy" value="798" />
+			</include>
+		</control>
+		<!-- Boton plantilla de cada entrada, uno por tema: foco, tinte y colores de texto fijos (ver ContextMenuBg). -->
+		<include content="ContextMenuButton" condition="$EXP[theme_95]">
+			<param name="fo" value="buttons/ctx-fo-95.png" />
+			<param name="tint" value="FF000080" />
+			<param name="txt" value="FF000000" />
+			<param name="txtfo" value="FFFFFFFF" />
+		</include>
+		<include content="ContextMenuButton" condition="$EXP[theme_xp]">
+			<param name="fo" value="buttons/ctx-fo-xp.png" />
+			<param name="tint" value="FF316AC5" />
+			<param name="txt" value="FF000000" />
+			<param name="txtfo" value="FFFFFFFF" />
+		</include>
+		<include content="ContextMenuButton" condition="$EXP[theme_win7]">
+			<param name="fo" value="buttons/ctx-fo-win7.png" />
+			<param name="tint" value="FFFFFFFF" />
+			<param name="txt" value="FF1E1E1E" />
+			<param name="txtfo" value="FF000000" />
+		</include>
+		<include content="ContextMenuButton" condition="$EXP[theme_win10]">
+			<param name="fo" value="buttons/ctx-fo-win10.png" />
+			<param name="tint" value="FF414141" />
+			<param name="txt" value="FFFFFFFF" />
+			<param name="txtfo" value="FFFFFFFF" />
+		</include>
+		<include content="ContextMenuButton" condition="$EXP[theme_win11] + !Skin.HasSetting(win11_dark)">
+			<param name="fo" value="buttons/ctx-fo-win11.png" />
+			<param name="tint" value="FFCCCCCC" />
+			<param name="txt" value="FF1B1B1B" />
+			<param name="txtfo" value="FF000000" />
+		</include>
+		<include content="ContextMenuButton" condition="$EXP[win11_dark]">
+			<param name="fo" value="buttons/ctx-fo-win11.png" />
+			<param name="tint" value="FF323232" />
+			<param name="txt" value="FFFFFFFF" />
+			<param name="txtfo" value="FFFFFFFF" />
+		</include>
+		<include content="ContextMenuButton" condition="$EXP[theme_linux]">
+			<param name="fo" value="buttons/ctx-fo-linux.png" />
+			<param name="tint" value="FF5F6368" />
+			<param name="txt" value="FFEFF0F1" />
+			<param name="txtfo" value="FFE3E3E3" />
+		</include>
+		<include content="ContextMenuButton" condition="$EXP[theme_mac] + !Skin.HasSetting(mac_dark)">
+			<param name="fo" value="buttons/ctx-fo-mac.png" />
+			<param name="tint" value="FF0071E3" />
+			<param name="txt" value="FF1D1D1F" />
+			<param name="txtfo" value="FFFFFFFF" />
+		</include>
+		<include content="ContextMenuButton" condition="$EXP[mac_dark]">
+			<param name="fo" value="buttons/ctx-fo-mac.png" />
+			<param name="tint" value="FF0A84FF" />
+			<param name="txt" value="FFF5F5F7" />
+			<param name="txtfo" value="FFFFFFFF" />
+		</include>
+	</controls>
+</window>

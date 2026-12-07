@@ -1,0 +1,854 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Bloques por tema de la X de cerrar, el marco de los dialogos y las superficies de lista de las
+	     ventanas que quedaban. Antes se creaban los siete y se ocultaban con <visible>; ahora el include
+	     condicional se resuelve al cargar la ventana y solo se crean los del tema activo. En estos bloques
+	     los <visible> que quedan son los que dependen de la ventana o del contenido. -->
+	<include name="CloseX95">
+		<param name="onclick">Action(close)</param>
+		<definition>
+			<control type="button">
+				<right>10</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/win95-close-fo.png</texturefocus>
+				<texturenofocus>windows/win95-close.png</texturenofocus>
+				<onclick>$PARAM[onclick]</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="CloseXXp">
+		<param name="onclick">Action(close)</param>
+		<definition>
+			<control type="button">
+				<right>10</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/xp-close-fo.png</texturefocus>
+				<texturenofocus>windows/xp-close.png</texturenofocus>
+				<onclick>$PARAM[onclick]</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="CloseXWin7">
+		<param name="onclick">Action(close)</param>
+		<definition>
+			<control type="button">
+				<right>10</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/win7-close-fo.png</texturefocus>
+				<texturenofocus>windows/win7-close.png</texturenofocus>
+				<onclick>$PARAM[onclick]</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="CloseXWin10">
+		<param name="onclick">Action(close)</param>
+		<param name="win10_h">70</param>
+		<definition>
+			<control type="button">
+				<right>0</right>
+				<top>0</top>
+				<width>98</width>
+				<height>$PARAM[win10_h]</height>
+				<texturefocus>windows/win10-cap-close-fo$PARAM[win10_sfx].png</texturefocus>
+				<texturenofocus>windows/win10-cap-close$PARAM[win10_sfx].png</texturenofocus>
+				<onclick>$PARAM[onclick]</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="CloseXWin11">
+		<param name="onclick">Action(close)</param>
+		<definition>
+			<control type="button">
+				<right>0</right>
+				<top>0</top>
+				<width>98</width>
+				<height>70</height>
+				<texturefocus>windows/win11-close-fo.png</texturefocus>
+				<texturenofocus>windows/win11-close.png</texturenofocus>
+				<onclick>$PARAM[onclick]</onclick>
+				<visible>!$EXP[addons_dark] + !$EXP[win11_dark]</visible>
+			</control>
+			<control type="button">
+				<right>0</right>
+				<top>0</top>
+				<width>98</width>
+				<height>70</height>
+				<texturefocus>windows/win11-close-fo.png</texturefocus>
+				<texturenofocus>windows/win11-close-w.png</texturenofocus>
+				<onclick>$PARAM[onclick]</onclick>
+				<visible>$EXP[addons_dark] | $EXP[win11_dark]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="CloseXLinux">
+		<param name="onclick">Action(close)</param>
+		<definition>
+			<control type="button">
+				<right>10</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/linux-close-fo.png</texturefocus>
+				<texturenofocus>windows/linux-close.png</texturenofocus>
+				<onclick>$PARAM[onclick]</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="CloseXMac">
+		<param name="onclick">Action(close)</param>
+		<param name="mac_visible">true</param>
+		<definition>
+			<control type="button">
+				<right>10</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/mac-close-fo.png</texturefocus>
+				<texturenofocus>windows/mac-close.png</texturenofocus>
+				<onclick>$PARAM[onclick]</onclick>
+				<visible>$PARAM[mac_visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="DialogBackgroundShadow">
+		<definition>
+			<control type="image">
+				<left>-20</left>
+				<top>-20</top>
+				<right>-20</right>
+				<bottom>-20</bottom>
+				<texture colordiffuse="00FFFFFF">colors/white.png</texture>
+				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+				<bordersize>20</bordersize>
+			</control>
+		</definition>
+	</include>
+	<include name="DialogBackgroundTitle">
+		<definition>
+			<control type="label" id="$PARAM[header_id]">
+				<left>40</left>
+				<top>0</top>
+				<right>100</right>
+				<height>70</height>
+				<include>ThemeFont32_title</include>
+				<label>$PARAM[header_label]</label>
+				<aligny>center</aligny>
+				<textcolor>$VAR[ThemeDlgTitleTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeDlgTitleShadowVar]</shadowcolor>
+			</control>
+		</definition>
+	</include>
+	<include name="DialogBackground95">
+		<definition>
+			<control type="image">
+				<left>-4</left>
+				<top>-4</top>
+				<right>-4</right>
+				<bottom>-4</bottom>
+				<texture border="6">windows/win95-raised-80.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<height>70</height>
+				<texture colordiffuse="dialog_header_tint">colors/white.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>70</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture colordiffuse="$VAR[ThemeDialogHexVar]">colors/white.png</texture>
+			</control>
+			<include content="DialogBackgroundTitle">
+				<param name="header_id" value="$PARAM[header_id]" />
+				<param name="header_label" value="$PARAM[header_label]" />
+			</include>
+		</definition>
+	</include>
+	<include name="DialogBackgroundXp">
+		<definition>
+			<include content="DialogBackgroundShadow" />
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture border="16,70,16,16">windows/xp-dialog-128.png</texture>
+			</control>
+			<!-- XP: titulo en negrita (el $VAR de la fuente no se aplica a esta etiqueta, asi que va fija). -->
+			<control type="label" id="$PARAM[header_id]">
+				<left>40</left>
+				<top>0</top>
+				<right>100</right>
+				<height>70</height>
+				<font>font32_title_xp</font>
+				<label>$PARAM[header_label]</label>
+				<aligny>center</aligny>
+				<textcolor>$VAR[ThemeDlgTitleTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeDlgTitleShadowVar]</shadowcolor>
+			</control>
+		</definition>
+	</include>
+	<include name="DialogBackgroundWin7">
+		<definition>
+			<include content="DialogBackgroundShadow" />
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture border="16,70,16,16">windows/win7-dialog-128.png</texture>
+			</control>
+			<include content="DialogBackgroundTitle">
+				<param name="header_id" value="$PARAM[header_id]" />
+				<param name="header_label" value="$PARAM[header_label]" />
+			</include>
+		</definition>
+	</include>
+	<include name="DialogBackgroundWin10">
+		<definition>
+			<include content="DialogBackgroundShadow" />
+			<control type="image">
+				<left>-2</left>
+				<top>-2</top>
+				<right>-2</right>
+				<bottom>-2</bottom>
+				<texture colordiffuse="$VAR[ThemeFrameHexVar]">colors/black.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<height>70</height>
+				<texture>windows/win10-titlebar-active.png</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>70</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture colordiffuse="$VAR[ThemeDialogHexVar]">colors/white.png</texture>
+			</control>
+			<include content="DialogBackgroundTitle">
+				<param name="header_id" value="$PARAM[header_id]" />
+				<param name="header_label" value="$PARAM[header_label]" />
+			</include>
+		</definition>
+	</include>
+	<include name="DialogBackgroundWin11">
+		<definition>
+			<include content="DialogBackgroundShadow" />
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<height>70</height>
+				<texture border="16" colordiffuse="$VAR[Win11CardTintVar]">windows/win11-dialog-top-128.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>70</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture border="16" colordiffuse="$VAR[Win11WindowTintVar]">windows/win11-dialog-body-128.png</texture>
+			</control>
+			<include content="DialogBackgroundTitle">
+				<param name="header_id" value="$PARAM[header_id]" />
+				<param name="header_label" value="$PARAM[header_label]" />
+			</include>
+		</definition>
+	</include>
+	<include name="DialogBackgroundLinux">
+		<definition>
+			<include content="DialogBackgroundShadow" />
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<height>70</height>
+				<texture border="16">windows/linux-dialog-top-128.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>70</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture border="16">windows/linux-dialog-body-128.png</texture>
+			</control>
+			<include content="DialogBackgroundTitle">
+				<param name="header_id" value="$PARAM[header_id]" />
+				<param name="header_label" value="$PARAM[header_label]" />
+			</include>
+		</definition>
+	</include>
+	<include name="DialogBackgroundMac">
+		<definition>
+			<include content="DialogBackgroundShadow" />
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<height>70</height>
+				<texture border="16" colordiffuse="$VAR[MacTitlebarTintVar]">windows/mac-dialog-top-128.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>70</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture border="16" colordiffuse="$VAR[MacWindowTintVar]">windows/mac-dialog-body-128.png</texture>
+			</control>
+			<!-- Manzana: el titulo va tras el semaforo de la izquierda. -->
+			<control type="label" id="$PARAM[header_id]">
+				<left>100</left>
+				<top>0</top>
+				<right>40</right>
+				<height>70</height>
+				<include>ThemeFont32_title</include>
+				<label>$PARAM[header_label]</label>
+				<aligny>center</aligny>
+				<textcolor>$VAR[ThemeDlgTitleTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeDlgTitleShadowVar]</shadowcolor>
+			</control>
+		</definition>
+	</include>
+	<!-- Va despues del boton de fondo y de la X para que el semaforo quede encima y reciba los clics. -->
+	<include name="DialogBackgroundMacButtons">
+		<definition>
+			<control type="button">
+				<left>20</left>
+				<top>23</top>
+				<width>24</width>
+				<height>24</height>
+				<texturefocus>windows/mac-light-close-fo.png</texturefocus>
+				<texturenofocus>windows/mac-light-close.png</texturenofocus>
+				<onclick>Action(close)</onclick>
+			</control>
+			<control type="button">
+				<left>44</left>
+				<top>23</top>
+				<width>24</width>
+				<height>24</height>
+				<texturefocus>windows/mac-light-min-fo.png</texturefocus>
+				<texturenofocus>windows/mac-light-min.png</texturenofocus>
+				<onclick>Minimize</onclick>
+			</control>
+			<control type="button">
+				<left>68</left>
+				<top>23</top>
+				<width>24</width>
+				<height>24</height>
+				<texturefocus>windows/mac-light-max-fo.png</texturefocus>
+				<texturenofocus>windows/mac-light-max.png</texturenofocus>
+				<onclick>Action(togglefullscreen)</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="ContentPanelDual95">
+		<param name="width">500</param>
+		<param name="left">-40</param>
+		<param name="top">-10%</param>
+		<param name="height">120%</param>
+		<param name="flipx">false</param>
+		<definition>
+			<control type="image">
+				<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[ThemeSideTintVar]">$VAR[ThemeSidePanelVar]</texture>
+				<bordersize>20</bordersize>
+				<width>$PARAM[width]</width>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<visible>!$EXP[addons_dark]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ContentPanelDualXp">
+		<param name="width">500</param>
+		<param name="left">-40</param>
+		<param name="top">-10%</param>
+		<param name="height">120%</param>
+		<param name="flipx">false</param>
+		<param name="fill_inset">0</param>
+		<definition>
+			<control type="image">
+				<texture colordiffuse="$VAR[ThemeWinSurfaceHexVar]">colors/white.png</texture>
+				<bordersize>$PARAM[fill_inset]</bordersize>
+				<width>$PARAM[width]</width>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<visible>![$EXP[mac_addons_dark] + !Window.IsActive(home) + !$PARAM[flipx]]</visible>
+				<visible>!$EXP[addons_dark]</visible>
+			</control>
+			<control type="group">
+				<visible>$EXP[addons_dark] + !$PARAM[flipx]</visible>
+				<control type="image">
+					<left>0</left>
+					<width>594</width>
+					<top>70</top>
+					<bottom>0</bottom>
+					<texture flipx="true" border="8">windows/xp-panel-addons.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="ContentPanelDualWin7">
+		<param name="width">500</param>
+		<param name="left">-40</param>
+		<param name="top">-10%</param>
+		<param name="height">120%</param>
+		<param name="flipx">false</param>
+		<param name="fill_inset">0</param>
+		<definition>
+			<control type="image">
+				<texture colordiffuse="$VAR[ThemeWinSurfaceHexVar]">colors/white.png</texture>
+				<bordersize>$PARAM[fill_inset]</bordersize>
+				<width>$PARAM[width]</width>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<visible>![$EXP[mac_addons_dark] + !Window.IsActive(home) + !$PARAM[flipx]]</visible>
+				<visible>!$EXP[addons_dark]</visible>
+			</control>
+			<control type="group">
+				<visible>$EXP[addons_dark] + !$PARAM[flipx]</visible>
+				<control type="image">
+					<left>0</left>
+					<width>594</width>
+					<top>70</top>
+					<bottom>0</bottom>
+					<texture flipx="true" border="8">windows/win7-panel-addons.png</texture>
+				</control>
+				<!-- Win7: dos rayos de luz diagonales por encima del cristal (muy difuminados, se estiran con el panel). -->
+				<control type="image">
+					<left>0</left>
+					<width>594</width>
+					<top>70</top>
+					<bottom>0</bottom>
+					<texture flipx="true">windows/win7-panel-sheen.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="ContentPanelDualWin10">
+		<param name="width">500</param>
+		<param name="left">-40</param>
+		<param name="top">-10%</param>
+		<param name="height">120%</param>
+		<param name="flipx">false</param>
+		<param name="fill_inset">0</param>
+		<definition>
+			<control type="image">
+				<texture colordiffuse="$VAR[ThemeWinSurfaceHexVar]">colors/white.png</texture>
+				<bordersize>$PARAM[fill_inset]</bordersize>
+				<width>$PARAM[width]</width>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<visible>![$EXP[mac_addons_dark] + !Window.IsActive(home) + !$PARAM[flipx]]</visible>
+				<visible>!$EXP[addons_dark]</visible>
+			</control>
+			<control type="group">
+				<visible>$EXP[addons_dark] + !$PARAM[flipx]</visible>
+				<control type="image">
+					<left>0</left>
+					<width>594</width>
+					<top>53</top>
+					<bottom>0</bottom>
+					<texture flipx="true" border="8">windows/win10-panel-addons.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="ContentPanelDualWin11">
+		<param name="width">500</param>
+		<param name="left">-40</param>
+		<param name="top">-10%</param>
+		<param name="height">120%</param>
+		<param name="flipx">false</param>
+		<param name="fill_inset">0</param>
+		<definition>
+			<control type="image">
+				<texture colordiffuse="$VAR[ThemeWinSurfaceHexVar]">colors/white.png</texture>
+				<bordersize>$PARAM[fill_inset]</bordersize>
+				<width>$PARAM[width]</width>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<visible>![$EXP[mac_addons_dark] + !Window.IsActive(home) + !$PARAM[flipx]]</visible>
+				<visible>!$EXP[addons_dark]</visible>
+			</control>
+			<control type="group">
+				<visible>$EXP[addons_dark] + !$PARAM[flipx]</visible>
+				<control type="image">
+					<left>0</left>
+					<width>594</width>
+					<top>70</top>
+					<bottom>0</bottom>
+					<texture flipx="true" border="8">windows/win11-panel-addons.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="ContentPanelDualLinux">
+		<param name="width">500</param>
+		<param name="left">-40</param>
+		<param name="top">-10%</param>
+		<param name="height">120%</param>
+		<param name="flipx">false</param>
+		<param name="fill_inset">0</param>
+		<definition>
+			<control type="image">
+				<texture colordiffuse="$VAR[ThemeWinSurfaceHexVar]">colors/white.png</texture>
+				<bordersize>$PARAM[fill_inset]</bordersize>
+				<width>$PARAM[width]</width>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<visible>![$EXP[mac_addons_dark] + !Window.IsActive(home) + !$PARAM[flipx]]</visible>
+				<visible>!$EXP[addons_dark]</visible>
+			</control>
+			<control type="group">
+				<visible>$EXP[addons_dark] + !$PARAM[flipx]</visible>
+				<control type="image">
+					<left>0</left>
+					<width>594</width>
+					<top>70</top>
+					<bottom>0</bottom>
+					<texture flipx="true" border="8">windows/linux-panel-addons.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="ContentPanelDualMac">
+		<param name="width">500</param>
+		<param name="left">-40</param>
+		<param name="top">-10%</param>
+		<param name="height">120%</param>
+		<param name="flipx">false</param>
+		<param name="fill_inset">0</param>
+		<definition>
+			<control type="image">
+				<texture colordiffuse="$VAR[ThemeWinSurfaceHexVar]">colors/white.png</texture>
+				<bordersize>$PARAM[fill_inset]</bordersize>
+				<width>$PARAM[width]</width>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<visible>![$EXP[mac_addons_dark] + !Window.IsActive(home) + !$PARAM[flipx]]</visible>
+				<visible>!$EXP[addons_dark]</visible>
+			</control>
+			<!-- Manzana, zona de add-ons: la ficha izquierda es una caja blanca redondeada y dentro, las cajas oscuras de miniatura y plot. -->
+			<control type="image">
+				<left>8</left>
+				<top>56</top>
+				<width>584</width>
+				<bottom>8</bottom>
+				<texture border="22" colordiffuse="$VAR[MacSurfaceTintVar]">windows/mac-glass-clear-r.png</texture>
+				<visible>$EXP[mac_addons_dark] + !Window.IsActive(home) + !$PARAM[flipx]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurface95">
+		<param name="left">0</param>
+		<param name="right">0</param>
+		<param name="top">110</param>
+		<param name="bottom">80</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/win95-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceXp">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/xp-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWin7">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/win7-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWin10">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/win10-view.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWin11">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/win11-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceLinux">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/linux-view.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceMac">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="16" colordiffuse="$VAR[MacWindowTintVar]">windows/mac-view-r.png</texture>
+				<visible>!$EXP[mac_addons_dark]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceW95">
+		<param name="left">0</param>
+		<param name="width">800</param>
+		<param name="top">110</param>
+		<param name="bottom">80</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/win95-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+			<!-- 95, zona de add-ons: damero de 1 bit (celdas de 2 px) sobre el degradado. Con aspectratio scale la textura de 544 px se recorta a la caja en vez de estirarse, asi las celdas no se deforman. -->
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<bordersize>8</bordersize>
+				<aspectratio align="left" aligny="top">scale</aspectratio>
+				<texture>windows/win95-damero.png</texture>
+				<visible>$EXP[addons_dark]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWXp">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/xp-view$VAR[ThemeViewDarkSfxVar].png</texture>
+				<animation effect="slide" start="0,0" end="-3,0" time="0" condition="$EXP[addons_dark]">Conditional</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWWin7">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/win7-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWWin10">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/win10-view.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWWin11">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/win11-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWLinux">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="8">windows/linux-view.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWMac">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="16" colordiffuse="$VAR[MacWindowTintVar]">windows/mac-view-r.png</texture>
+				<visible>![$EXP[mac_addons_dark] + !Window.IsActive(home)]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture border="36">windows/mac-glass-soft-r.png</texture>
+				<visible>$EXP[mac_addons_dark] + !Window.IsActive(home)</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWH95">
+		<param name="left">0</param>
+		<param name="width">560</param>
+		<param name="top">110</param>
+		<param name="height">490</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<texture border="8">windows/win95-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+			<!-- 95, zona de add-ons: lineas horizontales de 2 px (tipo CRT) tras la miniatura (misma tecnica de recorte que el damero del plot). -->
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<bordersize>8</bordersize>
+				<aspectratio align="left" aligny="top">scale</aspectratio>
+				<texture>windows/win95-lineas.png</texture>
+				<visible>$EXP[addons_dark]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWHXp">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<texture border="8">windows/xp-view$VAR[ThemeViewDarkSfxVar].png</texture>
+				<animation effect="slide" start="0,0" end="-3,0" time="0" condition="$EXP[addons_dark]">Conditional</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWHWin7">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<texture border="8">windows/win7-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWHWin10">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<texture border="8">windows/win10-view.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWHWin11">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<texture border="8">windows/win11-view$VAR[ThemeViewDarkSfxVar].png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWHLinux">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<texture border="8">windows/linux-view.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWHMac">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<texture border="16" colordiffuse="$VAR[MacWindowTintVar]">windows/mac-view-r.png</texture>
+				<visible>![$EXP[mac_addons_dark] + !Window.IsActive(home)]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<texture border="36">windows/mac-glass-soft-r.png</texture>
+				<visible>$EXP[mac_addons_dark] + !Window.IsActive(home)</visible>
+			</control>
+		</definition>
+	</include>
+</includes>

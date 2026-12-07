@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window type="dialog" id="1102">
+	<defaultcontrol always="true">1000</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<controls>
+		<control type="group">
+			<left>13%</left>
+			<centertop>50%</centertop>
+			<height>770</height>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="84%" />
+				<param name="height" value="770" />
+				<param name="header_label" value="$INFO[Window(home).Property(TextViewer_Header)]" />
+				<param name="header_id" value="1" />
+			</include>
+			<!-- Superficie de documento del tema (blanca con texto oscuro; Linux 232629 con texto claro). -->
+			<control type="group">
+				<width>84%</width>
+				<height>770</height>
+				<control type="image">
+					<left>16</left>
+					<right>16</right>
+					<top>86</top>
+					<bottom>16</bottom>
+					<texture border="8">$VAR[ThemeViewPathVar]</texture>
+				</control>
+				<control type="textbox" id="2000">
+					<left>40</left>
+					<right>60</right>
+					<top>100</top>
+					<!-- Altura ajustada a 18 lineas exactas segun interlineado de ThemeFont37Var. -->
+					<height>619</height>
+					<pagecontrol>3000</pagecontrol>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<include>ThemeFont37</include>
+					<label>$INFO[Window(home).Property(TextViewer_Text)]</label>
+				</control>
+				<control type="scrollbar" id="3000">
+					<right>30</right>
+					<top>100</top>
+					<height>619</height>
+					<width>14</width>
+					<include condition="$EXP[theme_95]">ScrollbarBg_95</include>
+					<texturesliderbackground colordiffuse="$VAR[ThemeDocTrackHexVar]">colors/white.png</texturesliderbackground>
+					<ondown>3000</ondown>
+					<onup>3000</onup>
+				</control>
+			</control>
+		</control>
+		<control type="button" id="1000">
+			<include>HiddenObject</include>
+			<onclick>Action(Close)</onclick>
+			<onup>PageUp(3000)</onup>
+			<ondown>PageDown(3000)</ondown>
+		</control>
+	</controls>
+</window>

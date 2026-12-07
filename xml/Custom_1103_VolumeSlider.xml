@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1103">
+	<defaultcontrol condition="Skin.HasSetting(mac_theme)">16</defaultcontrol>
+	<defaultcontrol condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">17</defaultcontrol>
+	<defaultcontrol condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">15</defaultcontrol>
+	<defaultcontrol condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">14</defaultcontrol>
+	<defaultcontrol condition="Skin.HasSetting(win7_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">13</defaultcontrol>
+	<defaultcontrol condition="Skin.HasSetting(xp_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win7_theme)">12</defaultcontrol>
+	<defaultcontrol>11</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<depth>DepthOSD+</depth>
+	<controls>
+		<control type="button">
+			<description>background close area</description>
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<bottom>0</bottom>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<!-- Panel sobre la barra de tareas, abajo a la derecha (junto a la bandeja): no tapa la lista del menu. -->
+		<control type="group">
+			<right>40</right>
+			<bottom>110</bottom>
+			<width>640</width>
+			<height>180</height>
+			<include content="DialogBackground">
+				<param name="width" value="640" />
+				<param name="height" value="180" />
+				<param name="header_label" value="$LOCALIZE[13376]" />
+				<param name="header_id" value="" />
+			</include>
+			<control type="image">
+				<left>30</left>
+				<top>105</top>
+				<width>40</width>
+				<height>40</height>
+				<texture colordiffuse="$VAR[ThemeOnPanelTextHexVar]">$VAR[VolumeIconVar]</texture>
+			</control>
+			<control type="slider" id="11">
+				<left>90</left>
+				<width>380</width>
+				<top>111</top>
+				<height>28</height>
+				<info>Player.Volume</info>
+				<action>Volume</action>
+				<visible>!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(xp_theme)</visible>
+			</control>
+			<control type="slider" id="12">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<texturesliderbar border="12,0,12,0">buttons/xp-vol-pista.png</texturesliderbar>
+				<texturesliderbardisabled border="12,0,12,0">buttons/xp-vol-pista.png</texturesliderbardisabled>
+				<textureslidernib>buttons/xp-vol-nib.png</textureslidernib>
+				<textureslidernibfocus>buttons/xp-vol-nib-fo.png</textureslidernibfocus>
+				<info>Player.Volume</info>
+				<action>Volume</action>
+				<visible>Skin.HasSetting(xp_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win7_theme)</visible>
+			</control>
+			<control type="slider" id="13">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<texturesliderbar border="12,0,12,0">buttons/win7-vol-pista.png</texturesliderbar>
+				<texturesliderbardisabled border="12,0,12,0">buttons/win7-vol-pista.png</texturesliderbardisabled>
+				<textureslidernib>buttons/win7-vol-nib.png</textureslidernib>
+				<textureslidernibfocus>buttons/win7-vol-nib-fo.png</textureslidernibfocus>
+				<info>Player.Volume</info>
+				<action>Volume</action>
+				<visible>Skin.HasSetting(win7_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)</visible>
+			</control>
+			<!-- Canal, relleno hasta el tirador (progress con Player.Volume, que es proporcional al volumen) y tirador. -->
+			<control type="image">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<texture border="12,0,12,0">buttons/win10-vol-pista.png</texture>
+				<visible>Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)</visible>
+			</control>
+			<control type="progress">
+				<left>97</left>
+				<width>366</width>
+				<top>124</top>
+				<height>2</height>
+				<info>Player.Volume</info>
+				<texturebg />
+				<midtexture colordiffuse="FF0078D7">colors/white.png</midtexture>
+				<visible>Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)</visible>
+			</control>
+			<control type="slider" id="14">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<texturesliderbar colordiffuse="00FFFFFF">buttons/win10-vol-pista.png</texturesliderbar>
+				<texturesliderbardisabled colordiffuse="00FFFFFF">buttons/win10-vol-pista.png</texturesliderbardisabled>
+				<textureslidernib>buttons/win10-vol-nib.png</textureslidernib>
+				<textureslidernibfocus>buttons/win10-vol-nib-fo.png</textureslidernibfocus>
+				<info>Player.Volume</info>
+				<action>Volume</action>
+				<visible>Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)</visible>
+			</control>
+			<!-- Canal, relleno hasta el tirador (progress con Player.Volume, que es proporcional al volumen) y tirador. -->
+			<control type="image">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<texture border="12,0,12,0">buttons/win11-vol-pista.png</texture>
+				<visible>Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)</visible>
+			</control>
+			<control type="progress">
+				<left>104</left>
+				<width>352</width>
+				<top>123</top>
+				<height>4</height>
+				<info>Player.Volume</info>
+				<texturebg />
+				<midtexture colordiffuse="$VAR[ThemeFocusHexVar]">colors/white.png</midtexture>
+				<visible>Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)</visible>
+			</control>
+			<control type="slider" id="15">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<texturesliderbar colordiffuse="00FFFFFF">buttons/win11-vol-pista.png</texturesliderbar>
+				<texturesliderbardisabled colordiffuse="00FFFFFF">buttons/win11-vol-pista.png</texturesliderbardisabled>
+				<textureslidernib>buttons/win11-vol-nib.png</textureslidernib>
+				<textureslidernibfocus>buttons/win11-vol-nib-fo.png</textureslidernibfocus>
+				<info>Player.Volume</info>
+				<action>Volume</action>
+				<visible>Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)</visible>
+			</control>
+			<!-- Canal, relleno hasta el tirador (progress con Player.Volume, que es proporcional al volumen) y tirador. -->
+			<control type="image">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<texture border="12,0,12,0">buttons/mac-vol-pista.png</texture>
+				<visible>Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<control type="progress">
+				<left>104</left>
+				<width>352</width>
+				<top>123</top>
+				<height>4</height>
+				<info>Player.Volume</info>
+				<texturebg />
+				<midtexture colordiffuse="FF0A84FF">colors/white.png</midtexture>
+				<visible>Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<control type="slider" id="16">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<!-- Altura minima de 36 px: Kodi escala el nib segun el alto del control. -->
+				<texturesliderbar colordiffuse="00FFFFFF">buttons/mac-vol-pista.png</texturesliderbar>
+				<texturesliderbardisabled colordiffuse="00FFFFFF">buttons/mac-vol-pista.png</texturesliderbardisabled>
+				<textureslidernib>buttons/mac-vol-nib.png</textureslidernib>
+				<textureslidernibfocus>buttons/mac-vol-nib-fo.png</textureslidernibfocus>
+				<info>Player.Volume</info>
+				<action>Volume</action>
+				<visible>Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<!-- Canal, relleno hasta el tirador (progress con Player.Volume, que es proporcional al volumen) y tirador. -->
+			<control type="image">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<texture border="12,0,12,0">buttons/linux-vol-pista.png</texture>
+				<visible>Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<control type="progress">
+				<left>104</left>
+				<width>352</width>
+				<top>122</top>
+				<height>6</height>
+				<info>Player.Volume</info>
+				<texturebg />
+				<midtexture colordiffuse="FFA8C7FA">colors/white.png</midtexture>
+				<visible>Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<control type="slider" id="17">
+				<left>90</left>
+				<width>380</width>
+				<top>107</top>
+				<height>36</height>
+				<texturesliderbar colordiffuse="00FFFFFF">buttons/linux-vol-pista.png</texturesliderbar>
+				<texturesliderbardisabled colordiffuse="00FFFFFF">buttons/linux-vol-pista.png</texturesliderbardisabled>
+				<textureslidernib>buttons/linux-vol-nib.png</textureslidernib>
+				<textureslidernibfocus>buttons/linux-vol-nib-fo.png</textureslidernibfocus>
+				<info>Player.Volume</info>
+				<action>Volume</action>
+				<visible>Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<control type="label">
+				<left>480</left>
+				<top>105</top>
+				<width>130</width>
+				<height>40</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<include>ThemeFont12</include>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<label>$INFO[Player.Volume]</label>
+			</control>
+		</control>
+	</controls>
+</window>

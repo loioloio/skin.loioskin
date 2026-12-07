@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">21</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<depth>DepthDialog+</depth>
+	<controls>
+		<control type="group">
+			<centertop>50%</centertop>
+			<height>742</height>
+			<centerleft>50%</centerleft>
+			<width>545</width>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="545" />
+				<param name="height" value="742" />
+				<param name="header_label" value="$LOCALIZE[31161]" />
+				<param name="header_id" value="" />
+			</include>
+			<control type="textbox" id="1">
+				<left>20</left>
+				<top>78</top>
+				<width>505</width>
+				<height>60</height>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+			<!-- Campo del numero: igual que el teclado de texto. -->
+			<include content="DialogTextField">
+				<param name="left" value="45" />
+				<param name="top" value="148" />
+				<param name="width" value="455" />
+				<param name="height" value="70" />
+			</include>
+			<control type="label" id="4">
+				<description>Edit Text</description>
+				<left>55</left>
+				<top>148</top>
+				<width>435</width>
+				<height>70</height>
+				<include>ThemeFont37</include>
+				<textcolor>$VAR[ThemeKbKeyTextHexVar]</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+			<!-- Rejilla 3x4 regular (teclas de 145x84, separacion de 10) y pie con Retroceso y Hecho dentro del dialogo. -->
+			<include content="PadButton">
+				<param name="id" value="11" />
+				<param name="label" value="$LOCALIZE[12311]" />
+				<param name="left" value="45" />
+				<param name="top" value="238" />
+				<param name="onup" value="23" />
+				<param name="ondown" value="14" />
+				<param name="onleft" value="13" />
+				<param name="onright" value="12" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="12" />
+				<param name="label" value="$LOCALIZE[12312]" />
+				<param name="left" value="200" />
+				<param name="top" value="238" />
+				<param name="onup" value="23" />
+				<param name="ondown" value="15" />
+				<param name="onleft" value="11" />
+				<param name="onright" value="13" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="13" />
+				<param name="label" value="$LOCALIZE[12313]" />
+				<param name="left" value="355" />
+				<param name="top" value="238" />
+				<param name="onup" value="21" />
+				<param name="ondown" value="16" />
+				<param name="onleft" value="12" />
+				<param name="onright" value="11" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="14" />
+				<param name="label" value="$LOCALIZE[12314]" />
+				<param name="left" value="45" />
+				<param name="top" value="332" />
+				<param name="onup" value="11" />
+				<param name="ondown" value="17" />
+				<param name="onleft" value="16" />
+				<param name="onright" value="15" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="15" />
+				<param name="label" value="$LOCALIZE[12315]" />
+				<param name="left" value="200" />
+				<param name="top" value="332" />
+				<param name="onup" value="12" />
+				<param name="ondown" value="18" />
+				<param name="onleft" value="14" />
+				<param name="onright" value="16" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="16" />
+				<param name="label" value="$LOCALIZE[12316]" />
+				<param name="left" value="355" />
+				<param name="top" value="332" />
+				<param name="onup" value="13" />
+				<param name="ondown" value="19" />
+				<param name="onleft" value="15" />
+				<param name="onright" value="14" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="17" />
+				<param name="label" value="$LOCALIZE[12317]" />
+				<param name="left" value="45" />
+				<param name="top" value="426" />
+				<param name="onup" value="14" />
+				<param name="ondown" value="20" />
+				<param name="onleft" value="19" />
+				<param name="onright" value="18" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="18" />
+				<param name="label" value="$LOCALIZE[12318]" />
+				<param name="left" value="200" />
+				<param name="top" value="426" />
+				<param name="onup" value="15" />
+				<param name="ondown" value="10" />
+				<param name="onleft" value="17" />
+				<param name="onright" value="19" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="19" />
+				<param name="label" value="$LOCALIZE[12319]" />
+				<param name="left" value="355" />
+				<param name="top" value="426" />
+				<param name="onup" value="16" />
+				<param name="ondown" value="22" />
+				<param name="onleft" value="18" />
+				<param name="onright" value="17" />
+			</include>
+			<!-- Fila 4: anterior, 0 y siguiente. -->
+			<include content="PadButton">
+				<param name="id" value="20" />
+				<param name="label" value="" />
+				<param name="icon" value="icons/keyboard/arrowleft.png" />
+				<param name="left" value="45" />
+				<param name="top" value="520" />
+				<param name="onup" value="17" />
+				<param name="ondown" value="23" />
+				<param name="onleft" value="22" />
+				<param name="onright" value="10" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="10" />
+				<param name="label" value="$LOCALIZE[12310]" />
+				<param name="left" value="200" />
+				<param name="top" value="520" />
+				<param name="onup" value="18" />
+				<param name="ondown" value="23" />
+				<param name="onleft" value="20" />
+				<param name="onright" value="22" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="22" />
+				<param name="label" value="" />
+				<param name="icon" value="icons/keyboard/arrowright.png" />
+				<param name="left" value="355" />
+				<param name="top" value="520" />
+				<param name="onup" value="19" />
+				<param name="ondown" value="21" />
+				<param name="onleft" value="10" />
+				<param name="onright" value="20" />
+			</include>
+			<!-- Pie: Retroceso a la izquierda y Hecho (primario) a la derecha. -->
+			<include content="PadButton">
+				<param name="id" value="23" />
+				<param name="label" value="$LOCALIZE[20181]" />
+				<param name="font" value="ThemeFont25_title" />
+				<param name="width" value="222" />
+				<param name="left" value="45" />
+				<param name="top" value="624" />
+				<param name="onup" value="20" />
+				<param name="ondown" value="11" />
+				<param name="onleft" value="21" />
+				<param name="onright" value="21" />
+			</include>
+			<include content="PadButton">
+				<param name="id" value="21" />
+				<param name="label" value="$LOCALIZE[20177]" />
+				<param name="font" value="ThemeFont25_title" />
+				<param name="shape" value="$VAR[ThemeDlgBtnPrimaryShapeVar]" />
+				<param name="face" value="$VAR[ThemeDlgBtnPrimaryFaceHexVar]" />
+				<param name="textcolor" value="$VAR[ThemeDlgBtnPrimaryTextHexVar]" />
+				<param name="width" value="222" />
+				<param name="left" value="278" />
+				<param name="top" value="624" />
+				<param name="onup" value="22" />
+				<param name="ondown" value="13" />
+				<param name="onleft" value="23" />
+				<param name="onright" value="23" />
+			</include>
+		</control>
+	</controls>
+</window>

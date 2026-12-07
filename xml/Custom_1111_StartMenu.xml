@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1111">
+	<!-- always="true" preserva el ultimo foco sin saltar al boton de cierre oculto -->
+	<onload condition="!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">Control.SetFocus(9901,0,absolute)</onload>
+	<onload condition="!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">Control.SetFocus(9902,0,absolute)</onload>
+	<!-- Foco inicial por onload: defaultcontrol no evalua condiciones de skin. -->
+	<onload condition="Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">SetFocus(9201)</onload>
+	<onload condition="Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">SetFocus(9801)</onload>
+	<onload condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">SetFocus(9702)</onload>
+	<onload condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">SetFocus(9514)</onload>
+	<onload condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">SetFocus(9613)</onload>
+	<onload condition="Skin.HasSetting(mac_theme)">SetFocus(9401)</onload>
+	<!-- Marca puesta por la fila de iconos de Opciones para colocar el menu bajo ella; se limpia al cerrar. -->
+	<onunload>ClearProperty(inicio_arriba,home)</onunload>
+	<defaultcontrol always="true">9902</defaultcontrol>
+	<controls>
+		<!-- Capa de fondo para capturar clic exterior y cerrar el dialogo. -->
+		<control type="button" id="9990">
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<height>100%</height>
+			<label></label>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Dialog.Close(1111)</onclick>
+		</control>
+		<include condition="$EXP[theme_95]" content="StartMenuGroups95" />
+		<include condition="$EXP[theme_xp]" content="StartMenuGroupsXp" />
+		<include condition="$EXP[theme_win7]" content="StartMenuGroupsWin7" />
+		<include condition="$EXP[theme_win10]" content="StartMenuGroupsWin10" />
+		<include condition="$EXP[theme_win11]" content="StartMenuGroupsWin11" />
+		<include condition="$EXP[theme_linux]" content="StartMenuGroupsLinux" />
+		<include condition="$EXP[theme_mac]" content="StartMenuGroupsMac" />
+		<control type="button" id="9931">
+			<left>-3000</left>
+			<top>-3000</top>
+			<width>1</width>
+			<height>1</height>
+			<texturefocus />
+			<texturenofocus />
+			<label></label>
+			<include>ThemeFont12</include>
+			<visible allowhiddenfocus="true">false</visible>
+			<onleft>9905</onleft>
+			<onback>Dialog.Close(1111)</onback>
+			<onfocus>Dialog.Close(1111)</onfocus>
+		</control>
+	</controls>
+</window>

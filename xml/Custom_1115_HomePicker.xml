@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Selector de add-ons y favoritos para anadir un acceso directo al Inicio. Se abre con ActivateWindow(1115) desde la ventana 1114.
+     El boton con foco (HomePickerSrc) decide el origen de la lista (HomePickerPathVar); al elegir un item se guarda en el primer acceso libre
+     (HomeAddCustom, HomePlaceSlot en Includes_Home.xml). -->
+<window type="dialog" id="1115">
+	<defaultcontrol always="true">9201</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>1500</width>
+			<height>900</height>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="1500" />
+				<param name="height" value="900" />
+				<param name="header_label" value="Añadir acceso directo" />
+				<param name="header_id" value="2" />
+			</include>
+			<include content="PadButtonFace"><param name="id" value="9201" /><param name="left" value="30" /><param name="top" value="100" /><param name="width" value="440" /><param name="height" value="80" /></include>
+			<control type="button" id="9201">
+				<left>30</left>
+				<top>100</top>
+				<width>440</width>
+				<height>80</height>
+				<label>Add-ons de vídeo</label>
+				<include>PadButtonLook</include>
+				<onfocus>Skin.SetString(HomePickerSrc,video)</onfocus>
+				<onleft>9201</onleft>
+				<onright>9200</onright>
+				<onup>9206</onup>
+				<ondown>9202</ondown>
+			</control>
+			<include content="PadButtonFace"><param name="id" value="9202" /><param name="left" value="30" /><param name="top" value="196" /><param name="width" value="440" /><param name="height" value="80" /></include>
+			<control type="button" id="9202">
+				<left>30</left>
+				<top>196</top>
+				<width>440</width>
+				<height>80</height>
+				<label>Add-ons de música</label>
+				<include>PadButtonLook</include>
+				<onfocus>Skin.SetString(HomePickerSrc,music)</onfocus>
+				<onleft>9202</onleft>
+				<onright>9200</onright>
+				<onup>9201</onup>
+				<ondown>9203</ondown>
+			</control>
+			<include content="PadButtonFace"><param name="id" value="9203" /><param name="left" value="30" /><param name="top" value="292" /><param name="width" value="440" /><param name="height" value="80" /></include>
+			<control type="button" id="9203">
+				<left>30</left>
+				<top>292</top>
+				<width>440</width>
+				<height>80</height>
+				<label>Programas</label>
+				<include>PadButtonLook</include>
+				<onfocus>Skin.SetString(HomePickerSrc,programs)</onfocus>
+				<onleft>9203</onleft>
+				<onright>9200</onright>
+				<onup>9202</onup>
+				<ondown>9204</ondown>
+			</control>
+			<include content="PadButtonFace"><param name="id" value="9204" /><param name="left" value="30" /><param name="top" value="388" /><param name="width" value="440" /><param name="height" value="80" /></include>
+			<control type="button" id="9204">
+				<left>30</left>
+				<top>388</top>
+				<width>440</width>
+				<height>80</height>
+				<label>Add-ons de imágenes</label>
+				<include>PadButtonLook</include>
+				<onfocus>Skin.SetString(HomePickerSrc,pictures)</onfocus>
+				<onleft>9204</onleft>
+				<onright>9200</onright>
+				<onup>9203</onup>
+				<ondown>9205</ondown>
+			</control>
+			<include content="PadButtonFace"><param name="id" value="9205" /><param name="left" value="30" /><param name="top" value="484" /><param name="width" value="440" /><param name="height" value="80" /></include>
+			<control type="button" id="9205">
+				<left>30</left>
+				<top>484</top>
+				<width>440</width>
+				<height>80</height>
+				<label>Favoritos</label>
+				<include>PadButtonLook</include>
+				<onfocus>Skin.SetString(HomePickerSrc,fav)</onfocus>
+				<onleft>9205</onleft>
+				<onright>9200</onright>
+				<onup>9204</onup>
+				<ondown>9206</ondown>
+			</control>
+			<include content="PadButton">
+				<param name="id" value="9206" />
+				<param name="label" value="Cancelar" />
+				<param name="font" value="ThemeFont25_title" />
+				<param name="width" value="440" />
+				<param name="height" value="80" />
+				<param name="left" value="30" />
+				<param name="top" value="610" />
+				<param name="onclick" value="Dialog.Close(1115)" />
+				<param name="onup" value="9205" />
+				<param name="ondown" value="9201" />
+				<param name="onleft" value="9206" />
+				<param name="onright" value="9200" />
+			</include>
+			<!-- Caja de la lista: superficie de vista del tema. -->
+			<control type="image">
+				<left>500</left>
+				<top>100</top>
+				<width>970</width>
+				<height>780</height>
+				<texture border="8">$VAR[ThemeViewPathVar]</texture>
+			</control>
+			<control type="list" id="9200">
+				<left>510</left>
+				<top>110</top>
+				<width>930</width>
+				<height>760</height>
+				<onleft>9201</onleft>
+				<onright>9200</onright>
+				<onup>9200</onup>
+				<ondown>9200</ondown>
+				<pagecontrol>9207</pagecontrol>
+				<scrolltime>200</scrolltime>
+				<itemlayout height="76" width="930">
+					<control type="image">
+						<left>14</left>
+						<top>8</top>
+						<width>60</width>
+						<height>60</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>94</left>
+						<width>830</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<include>ThemeFont13</include>
+						<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout height="76" width="930">
+					<control type="image">
+						<width>930</width>
+						<height>76</height>
+						<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+						<animation effect="fade" start="100" end="45" time="40" condition="!Control.HasFocus(9200)">Conditional</animation>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>8</top>
+						<width>60</width>
+						<height>60</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>94</left>
+						<width>830</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<include>ThemeFont13</include>
+						<textcolor>$VAR[ThemeOnFocusTextHexVar]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</focusedlayout>
+				<content>$VAR[HomePickerPathVar]</content>
+				<!-- Para no repetir accesos se compara el nombre visible y no la accion guardada: una condicion no expande $INFO con el elemento pulsado.
+				     En add-ons el nombre es unico; en Favoritos, repetir nombre se toma como repetir acceso. -->
+				<include content="HomeAddCustom"><param name="k" value="1" /><param name="cond" value="String.IsEmpty(Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomeAddCustom"><param name="k" value="2" /><param name="cond" value="String.IsEmpty(Skin.String(HomeCustom_2_name)) + !String.IsEmpty(Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomeAddCustom"><param name="k" value="3" /><param name="cond" value="String.IsEmpty(Skin.String(HomeCustom_3_name)) + !String.IsEmpty(Skin.String(HomeCustom_1_name)) + !String.IsEmpty(Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomeAddCustom"><param name="k" value="4" /><param name="cond" value="String.IsEmpty(Skin.String(HomeCustom_4_name)) + !String.IsEmpty(Skin.String(HomeCustom_1_name)) + !String.IsEmpty(Skin.String(HomeCustom_2_name)) + !String.IsEmpty(Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomeAddCustom"><param name="k" value="5" /><param name="cond" value="String.IsEmpty(Skin.String(HomeCustom_5_name)) + !String.IsEmpty(Skin.String(HomeCustom_1_name)) + !String.IsEmpty(Skin.String(HomeCustom_2_name)) + !String.IsEmpty(Skin.String(HomeCustom_3_name)) + !String.IsEmpty(Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomeAddCustom"><param name="k" value="6" /><param name="cond" value="String.IsEmpty(Skin.String(HomeCustom_6_name)) + !String.IsEmpty(Skin.String(HomeCustom_1_name)) + !String.IsEmpty(Skin.String(HomeCustom_2_name)) + !String.IsEmpty(Skin.String(HomeCustom_3_name)) + !String.IsEmpty(Skin.String(HomeCustom_4_name)) + !String.IsEmpty(Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomeAddCustom"><param name="k" value="7" /><param name="cond" value="String.IsEmpty(Skin.String(HomeCustom_7_name)) + !String.IsEmpty(Skin.String(HomeCustom_1_name)) + !String.IsEmpty(Skin.String(HomeCustom_2_name)) + !String.IsEmpty(Skin.String(HomeCustom_3_name)) + !String.IsEmpty(Skin.String(HomeCustom_4_name)) + !String.IsEmpty(Skin.String(HomeCustom_5_name)) + !String.IsEmpty(Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomeAddCustom"><param name="k" value="8" /><param name="cond" value="String.IsEmpty(Skin.String(HomeCustom_8_name)) + !String.IsEmpty(Skin.String(HomeCustom_1_name)) + !String.IsEmpty(Skin.String(HomeCustom_2_name)) + !String.IsEmpty(Skin.String(HomeCustom_3_name)) + !String.IsEmpty(Skin.String(HomeCustom_4_name)) + !String.IsEmpty(Skin.String(HomeCustom_5_name)) + !String.IsEmpty(Skin.String(HomeCustom_6_name)) + !String.IsEmpty(Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomePlaceSlot"><param name="s" value="13" /><param name="cond" value="String.IsEmpty(Skin.String(HomeOrder_13)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomePlaceSlot"><param name="s" value="14" /><param name="cond" value="String.IsEmpty(Skin.String(HomeOrder_14)) + !String.IsEmpty(Skin.String(HomeOrder_13)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomePlaceSlot"><param name="s" value="15" /><param name="cond" value="String.IsEmpty(Skin.String(HomeOrder_15)) + !String.IsEmpty(Skin.String(HomeOrder_13)) + !String.IsEmpty(Skin.String(HomeOrder_14)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomePlaceSlot"><param name="s" value="16" /><param name="cond" value="String.IsEmpty(Skin.String(HomeOrder_16)) + !String.IsEmpty(Skin.String(HomeOrder_13)) + !String.IsEmpty(Skin.String(HomeOrder_14)) + !String.IsEmpty(Skin.String(HomeOrder_15)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomePlaceSlot"><param name="s" value="17" /><param name="cond" value="String.IsEmpty(Skin.String(HomeOrder_17)) + !String.IsEmpty(Skin.String(HomeOrder_13)) + !String.IsEmpty(Skin.String(HomeOrder_14)) + !String.IsEmpty(Skin.String(HomeOrder_15)) + !String.IsEmpty(Skin.String(HomeOrder_16)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomePlaceSlot"><param name="s" value="18" /><param name="cond" value="String.IsEmpty(Skin.String(HomeOrder_18)) + !String.IsEmpty(Skin.String(HomeOrder_13)) + !String.IsEmpty(Skin.String(HomeOrder_14)) + !String.IsEmpty(Skin.String(HomeOrder_15)) + !String.IsEmpty(Skin.String(HomeOrder_16)) + !String.IsEmpty(Skin.String(HomeOrder_17)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomePlaceSlot"><param name="s" value="19" /><param name="cond" value="String.IsEmpty(Skin.String(HomeOrder_19)) + !String.IsEmpty(Skin.String(HomeOrder_13)) + !String.IsEmpty(Skin.String(HomeOrder_14)) + !String.IsEmpty(Skin.String(HomeOrder_15)) + !String.IsEmpty(Skin.String(HomeOrder_16)) + !String.IsEmpty(Skin.String(HomeOrder_17)) + !String.IsEmpty(Skin.String(HomeOrder_18)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<include content="HomePlaceSlot"><param name="s" value="20" /><param name="cond" value="String.IsEmpty(Skin.String(HomeOrder_20)) + !String.IsEmpty(Skin.String(HomeOrder_13)) + !String.IsEmpty(Skin.String(HomeOrder_14)) + !String.IsEmpty(Skin.String(HomeOrder_15)) + !String.IsEmpty(Skin.String(HomeOrder_16)) + !String.IsEmpty(Skin.String(HomeOrder_17)) + !String.IsEmpty(Skin.String(HomeOrder_18)) + !String.IsEmpty(Skin.String(HomeOrder_19)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))" /></include>
+				<onclick condition="[String.IsEmpty(Skin.String(HomeCustom_1_name)) | String.IsEmpty(Skin.String(HomeCustom_2_name)) | String.IsEmpty(Skin.String(HomeCustom_3_name)) | String.IsEmpty(Skin.String(HomeCustom_4_name)) | String.IsEmpty(Skin.String(HomeCustom_5_name)) | String.IsEmpty(Skin.String(HomeCustom_6_name)) | String.IsEmpty(Skin.String(HomeCustom_7_name)) | String.IsEmpty(Skin.String(HomeCustom_8_name))] + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))">Skin.SetBool(home_order_custom)</onclick>
+				<onclick condition="[String.IsEmpty(Skin.String(HomeCustom_1_name)) | String.IsEmpty(Skin.String(HomeCustom_2_name)) | String.IsEmpty(Skin.String(HomeCustom_3_name)) | String.IsEmpty(Skin.String(HomeCustom_4_name)) | String.IsEmpty(Skin.String(HomeCustom_5_name)) | String.IsEmpty(Skin.String(HomeCustom_6_name)) | String.IsEmpty(Skin.String(HomeCustom_7_name)) | String.IsEmpty(Skin.String(HomeCustom_8_name))] + [String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) | String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) | String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) | String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) | String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) | String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) | String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) | String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))]">Notification($LOCALIZE[31682],$LOCALIZE[31681])</onclick>
+				<onclick condition="!String.IsEmpty(Skin.String(HomeCustom_1_name)) + !String.IsEmpty(Skin.String(HomeCustom_2_name)) + !String.IsEmpty(Skin.String(HomeCustom_3_name)) + !String.IsEmpty(Skin.String(HomeCustom_4_name)) + !String.IsEmpty(Skin.String(HomeCustom_5_name)) + !String.IsEmpty(Skin.String(HomeCustom_6_name)) + !String.IsEmpty(Skin.String(HomeCustom_7_name)) + !String.IsEmpty(Skin.String(HomeCustom_8_name))">Notification($LOCALIZE[31682],$LOCALIZE[31680])</onclick>
+				<onclick condition="[String.IsEmpty(Skin.String(HomeCustom_1_name)) | String.IsEmpty(Skin.String(HomeCustom_2_name)) | String.IsEmpty(Skin.String(HomeCustom_3_name)) | String.IsEmpty(Skin.String(HomeCustom_4_name)) | String.IsEmpty(Skin.String(HomeCustom_5_name)) | String.IsEmpty(Skin.String(HomeCustom_6_name)) | String.IsEmpty(Skin.String(HomeCustom_7_name)) | String.IsEmpty(Skin.String(HomeCustom_8_name))] + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_1_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_2_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_3_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_4_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_5_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_6_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_7_name)) + !String.IsEqual(Container(9200).ListItem.Label,Skin.String(HomeCustom_8_name))">Dialog.Close(1115,true)</onclick>
+			</control>
+			<control type="scrollbar" id="9207">
+				<left>1446</left>
+				<top>110</top>
+				<width>12</width>
+				<height>760</height>
+				<onleft>9200</onleft>
+				<onright>9201</onright>
+				<orientation>vertical</orientation>
+			</control>
+		</control>
+	</controls>
+</window>

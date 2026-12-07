@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1112">
+	<defaultcontrol>9010</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>720</width>
+			<height>400</height>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="720" />
+				<param name="height" value="400" />
+				<param name="header_label" value="Acerca de" />
+				<param name="header_id" value="2" />
+			</include>
+			<control type="image">
+				<left>46</left>
+				<top>104</top>
+				<width>52</width>
+				<height>52</height>
+				<texture>icons/info-52.png</texture>
+			</control>
+			<control type="label">
+				<description>skin name</description>
+				<left>118</left>
+				<top>98</top>
+				<width>400</width>
+				<height>46</height>
+				<include>ThemeFont30_title</include>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<label>loioskin</label>
+			</control>
+			<control type="label">
+				<description>version</description>
+				<left>118</left>
+				<top>144</top>
+				<width>400</width>
+				<height>34</height>
+				<include>ThemeFont12</include>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<label>Versión $VAR[SkinVersion]</label>
+			</control>
+			<control type="image">
+				<left>46</left>
+				<top>206</top>
+				<width>628</width>
+				<height>2</height>
+				<texture>colors/black.png</texture>
+			</control>
+			<control type="image">
+				<left>46</left>
+				<top>208</top>
+				<width>628</width>
+				<height>1</height>
+				<texture>colors/white.png</texture>
+			</control>
+			<control type="label">
+				<description>author caption</description>
+				<left>46</left>
+				<top>236</top>
+				<width>160</width>
+				<height>48</height>
+				<include>ThemeFont13</include>
+				<align>right</align>
+				<aligny>center</aligny>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<label>Creado por</label>
+			</control>
+			<control type="label">
+				<description>author</description>
+				<left>226</left>
+				<top>236</top>
+				<width>470</width>
+				<height>48</height>
+				<include>ThemeFont13</include>
+				<aligny>center</aligny>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<label>RubénSDFA1laberot</label>
+			</control>
+			<control type="group">
+				<visible>true</visible>
+				<include content="PadButton">
+					<param name="id" value="9010" />
+					<param name="onclick" value="Dialog.Close(1112)" />
+					<param name="label" value="$LOCALIZE[20177]" />
+					<param name="font" value="ThemeFont25_title" />
+					<param name="shape" value="$VAR[ThemeDlgBtnPrimaryShapeVar]" />
+					<param name="face" value="$VAR[ThemeDlgBtnPrimaryFaceHexVar]" />
+					<param name="textcolor" value="$VAR[ThemeDlgBtnPrimaryTextHexVar]" />
+					<param name="width" value="260" />
+					<param name="height" value="64" />
+					<param name="left" value="230" />
+					<param name="top" value="310" />
+					<param name="onup" value="9010" />
+					<param name="ondown" value="9010" />
+					<param name="onleft" value="9010" />
+					<param name="onright" value="9010" />
+				</include>
+			</control>
+		</control>
+	</controls>
+</window>

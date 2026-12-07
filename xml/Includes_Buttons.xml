@@ -1,0 +1,1240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="OSDButton">
+		<textureradioonfocus colordiffuse="$VAR[ThemeOSDIconVar]">$PARAM[texture]</textureradioonfocus>
+		<textureradioonnofocus>$PARAM[texture]</textureradioonnofocus>
+		<textureradioofffocus colordiffuse="$VAR[ThemeOSDIconVar]">$PARAM[texture]</textureradioofffocus>
+		<textureradiooffnofocus>$PARAM[texture]</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">$PARAM[texture]</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">$PARAM[texture]</textureradiooffdisabled>
+		<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">osd/fullscreen/buttons/button-fo.png</texturefocus>
+		<width>76</width>
+		<animation center="38,38" effect="zoom" end="100" reversible="false" start="95" time="480" tween="back">Focus</animation>
+		<height>76</height>
+		<!-- Iconos ampliados: el glifo ocupa una parte pequena de la textura de 74 px, asi que se pinta mas grande y centrado en la celda de 76. -->
+		<radiowidth>98</radiowidth>
+		<radioheight>98</radioheight>
+		<font></font>
+		<texturenofocus />
+		<radioposx>-11</radioposx>
+		<radioposy>-11</radioposy>
+	</include>
+	<!-- En Kodi 21 el boton de pistas lleva a los ajustes de subtitulos, como Estuary 21; en 22 abre el selector de pistas. -->
+	<include name="OSDStreamsButtonKodi21">
+		<include content="OSDButton">
+			<param name="texture" value="osd/fullscreen/buttons/settings-subtitle.png"/>
+		</include>
+		<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+		<visible>!VideoPlayer.Content(LiveTV) | VideoPlayer.HasSubtitles</visible>
+	</include>
+	<include name="OSDStreamsButtonKodi22">
+		<include content="OSDButton">
+			<param name="texture" value="osd/fullscreen/buttons/streams.png"/>
+		</include>
+		<onclick>SetProperty(settingsdialog_content,streamselection,home)</onclick>
+		<onclick>SetProperty(settingsdialog_header,$LOCALIZE[13392],home)</onclick>
+		<onclick>ActivateWindow(1101)</onclick>
+	</include>
+	<include name="InfoDialogMetadata">
+		<param name="onclick_condition">false</param>
+		<param name="onclick">noop</param>
+		<param name="altclick_condition">false</param>
+		<param name="altclick">noop</param>
+		<definition>
+			<control type="togglebutton" id="$PARAM[control_id]">
+				<width>469</width>
+				<height>49</height>
+				<textoffsetx>16</textoffsetx>
+				<aligny>center</aligny>
+				<include>ThemeFont12</include>
+				<textcolor>white</textcolor>
+				<focusedcolor>$VAR[ThemeAccentTextHexVar]</focusedcolor>
+				<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texturefocus>
+				<alttexturefocus colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</alttexturefocus>
+				<texturenofocus />
+				<alttexturenofocus />
+				<onclick>noop</onclick>
+				<onclick condition="$PARAM[onclick_condition]">$PARAM[onclick]</onclick>
+				<altclick>noop</altclick>
+				<altclick condition="$PARAM[altclick_condition]">$PARAM[altclick]</altclick>
+				<label>$PARAM[label]</label>
+				<altlabel>$PARAM[altlabel]</altlabel>
+				<usealttexture>Control.HasFocus($PARAM[control_id])</usealttexture>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="InfoViewerButton">
+		<param name="onclick_condition">false</param>
+		<param name="onclick">noop</param>
+		<param name="altclick_condition">false</param>
+		<param name="altclick">noop</param>
+		<definition>
+			<control type="togglebutton" id="$PARAM[control_id]">
+				<width>1480</width>
+				<height>50</height>
+				<textoffsetx>10</textoffsetx>
+				<aligny>center</aligny>
+				<include>ThemeFont13</include>
+				<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texturefocus>
+				<alttexturefocus colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</alttexturefocus>
+				<texturenofocus />
+				<alttexturenofocus />
+				<onclick>noop</onclick>
+				<onclick condition="$PARAM[onclick_condition]">$PARAM[onclick]</onclick>
+				<altclick>noop</altclick>
+				<altclick condition="$PARAM[altclick_condition]">$PARAM[altclick]</altclick>
+				<onback>ClearProperty(InfoViewer_Visible,Home)</onback>
+				<onback>5000</onback>
+				<label>$PARAM[label]</label>
+				<altlabel>$PARAM[altlabel]</altlabel>
+				<focusedcolor>$VAR[ThemeAccentTextHexVar]</focusedcolor>
+				<usealttexture>Control.HasFocus($PARAM[control_id])</usealttexture>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="DefaultSettingButton">
+		<param name="height">70</param>
+		<param name="textoffsetx">40</param>
+		<param name="textcolor">$VAR[ThemeOnPanelTextHexVar]</param>
+		<param name="disabledcolor">$VAR[ThemeDisabledTextHexVar]</param>
+		<param name="focusedcolor">$VAR[ThemeOnFocusTextHexVar]</param>
+		<param name="focuscolor">$VAR[ThemeFocusHexVar]</param>
+		<definition>
+			<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
+			<top>0</top>
+			<height>$PARAM[height]</height>
+			<aligny>center</aligny>
+			<textcolor>$PARAM[textcolor]</textcolor>
+			<focusedcolor>$PARAM[focusedcolor]</focusedcolor>
+			<disabledcolor>$PARAM[disabledcolor]</disabledcolor>
+			<invalidcolor>invalid</invalidcolor>
+			<selectedcolor>selected</selectedcolor>
+			<texturefocus colordiffuse="$PARAM[focuscolor]">lists/focus.png</texturefocus>
+			<texturenofocus />
+			<include>CheckboxTextures</include>
+		</definition>
+	</include>
+	<!-- Igual que DefaultSettingButton, con el anillo de foco de los laterales (togglebutton). Las texturas alt no pueden ir en DefaultSettingButton: en un radiobutton del nucleo (interruptores de Ajustes) impiden que se dibuje el estado on. -->
+	<include name="DefaultSettingButtonRing">
+		<param name="height">70</param>
+		<param name="textoffsetx">40</param>
+		<param name="textcolor">$VAR[ThemeOnPanelTextHexVar]</param>
+		<param name="disabledcolor">$VAR[ThemeDisabledTextHexVar]</param>
+		<param name="focusedcolor">$VAR[ThemeOnFocusTextHexVar]</param>
+		<param name="focuscolor">$VAR[ThemeSideFocusHexVar]</param>
+		<param name="ring">false</param>
+		<definition>
+			<include content="DefaultSettingButton">
+				<param name="height" value="$PARAM[height]" />
+				<param name="textoffsetx" value="$PARAM[textoffsetx]" />
+				<param name="textcolor" value="$PARAM[textcolor]" />
+				<param name="disabledcolor" value="$PARAM[disabledcolor]" />
+				<param name="focusedcolor" value="$PARAM[focusedcolor]" />
+				<param name="focuscolor" value="$PARAM[focuscolor]" />
+			</include>
+			<alttexturefocus border="8" colordiffuse="$VAR[ThemeRingTintVar]">windows/rowfocus-ring.png</alttexturefocus>
+			<alttexturenofocus />
+			<usealttexture>$PARAM[ring]</usealttexture>
+		</definition>
+	</include>
+	<!-- Casillas del tema (95 usa las de Defaults). Las texturas de radio no admiten $VAR, asi que cada tema es un include que se activa por condicion al cargar. -->
+	<include name="CheckboxTextures_mac">
+		<textureradioonfocus>buttons/mac-switch-on-fo.png</textureradioonfocus>
+		<textureradioonnofocus>buttons/mac-switch-on.png</textureradioonnofocus>
+		<textureradioofffocus>buttons/mac-switch-off-fo.png</textureradioofffocus>
+		<textureradiooffnofocus>buttons/mac-switch-off.png</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">buttons/mac-switch-on.png</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">buttons/mac-switch-off.png</textureradiooffdisabled>
+	</include>
+	<include name="CheckboxTextures_linux">
+		<textureradioonfocus>buttons/linux-switch-on-fo.png</textureradioonfocus>
+		<textureradioonnofocus>buttons/linux-switch-on.png</textureradioonnofocus>
+		<textureradioofffocus>buttons/linux-switch-off-fo.png</textureradioofffocus>
+		<textureradiooffnofocus>buttons/linux-switch-off.png</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">buttons/linux-switch-on.png</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">buttons/linux-switch-off.png</textureradiooffdisabled>
+	</include>
+	<include name="CheckboxTextures_win11">
+		<textureradioonfocus>buttons/win11-switch-on-fo.png</textureradioonfocus>
+		<textureradioonnofocus>buttons/win11-switch-on.png</textureradioonnofocus>
+		<textureradioofffocus>buttons/win11-switch-off-fo.png</textureradioofffocus>
+		<textureradiooffnofocus>buttons/win11-switch-off.png</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">buttons/win11-switch-on.png</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">buttons/win11-switch-off.png</textureradiooffdisabled>
+	</include>
+	<include name="CheckboxTextures_win11_dark">
+		<textureradioonfocus>buttons/win11-switch-on-fo-dark.png</textureradioonfocus>
+		<textureradioonnofocus>buttons/win11-switch-on-dark.png</textureradioonnofocus>
+		<textureradioofffocus>buttons/win11-switch-off-fo-dark.png</textureradioofffocus>
+		<textureradiooffnofocus>buttons/win11-switch-off-dark.png</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">buttons/win11-switch-on-dark.png</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">buttons/win11-switch-off-dark.png</textureradiooffdisabled>
+	</include>
+	<include name="CheckboxTextures_win10">
+		<textureradioonfocus>buttons/win10-chk-on.png</textureradioonfocus>
+		<textureradioonnofocus>buttons/win10-chk-on.png</textureradioonnofocus>
+		<textureradioofffocus>buttons/win10-chk-off.png</textureradioofffocus>
+		<textureradiooffnofocus>buttons/win10-chk-off.png</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">buttons/win10-chk-on.png</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">buttons/win10-chk-off.png</textureradiooffdisabled>
+	</include>
+	<include name="CheckboxTextures_win7">
+		<textureradioonfocus>buttons/win7-chk-on.png</textureradioonfocus>
+		<textureradioonnofocus>buttons/win7-chk-on.png</textureradioonnofocus>
+		<textureradioofffocus>buttons/win7-chk-off.png</textureradioofffocus>
+		<textureradiooffnofocus>buttons/win7-chk-off.png</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">buttons/win7-chk-on.png</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">buttons/win7-chk-off.png</textureradiooffdisabled>
+	</include>
+	<include name="CheckboxTextures_xp">
+		<textureradioonfocus>buttons/xp-chk-on.png</textureradioonfocus>
+		<textureradioonnofocus>buttons/xp-chk-on.png</textureradioonnofocus>
+		<textureradioofffocus>buttons/xp-chk-off.png</textureradioofffocus>
+		<textureradiooffnofocus>buttons/xp-chk-off.png</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">buttons/xp-chk-on.png</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">buttons/xp-chk-off.png</textureradiooffdisabled>
+	</include>
+	<include name="CheckboxTextures">
+		<include condition="Skin.HasSetting(mac_theme)">CheckboxTextures_mac</include>
+		<include condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">CheckboxTextures_linux</include>
+		<include condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !$EXP[win11_dark]">CheckboxTextures_win11</include>
+		<include condition="$EXP[win11_dark]">CheckboxTextures_win11_dark</include>
+		<include condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">CheckboxTextures_win10</include>
+		<include condition="Skin.HasSetting(win7_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">CheckboxTextures_win7</include>
+		<include condition="Skin.HasSetting(xp_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win7_theme)">CheckboxTextures_xp</include>
+	</include>
+	<!-- Engranaje de los botones de ajustes (Avanzado, lanzador de add-ons): icons/settings.png es el de Ventanitas 95 y solo debe verse en 95. -->
+	<include name="SettingsGearTex">
+		<param name="icon">icons/settings.png</param>
+		<param name="tint_focus">FFFFFFFF</param>
+		<definition>
+			<textureradioonfocus colordiffuse="$PARAM[tint_focus]">$PARAM[icon]</textureradioonfocus>
+			<textureradioonnofocus>$PARAM[icon]</textureradioonnofocus>
+			<textureradioofffocus colordiffuse="$PARAM[tint_focus]">$PARAM[icon]</textureradioofffocus>
+			<textureradiooffnofocus>$PARAM[icon]</textureradiooffnofocus>
+		</definition>
+	</include>
+	<include name="SettingsGearTextures">
+		<include content="SettingsGearTex" condition="Skin.HasSetting(mac_theme)">
+			<param name="icon" value="icons/mac/settings.png" />
+		</include>
+		<include content="SettingsGearTex" condition="Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">
+			<param name="icon" value="icons/linux/settings.png" />
+		</include>
+		<include content="SettingsGearTex" condition="Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)">
+			<param name="icon" value="icons/win11/settings.png" />
+			<param name="tint_focus" value="$VAR[ThemeGearFocusTintVar]" />
+		</include>
+		<include content="SettingsGearTex" condition="Skin.HasSetting(win10_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme)">
+			<param name="icon" value="icons/win10/settings.png" />
+		</include>
+		<include content="SettingsGearTex" condition="Skin.HasSetting(win7_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme)">
+			<param name="icon" value="icons/win7/settings.png" />
+		</include>
+		<include content="SettingsGearTex" condition="Skin.HasSetting(xp_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win7_theme)">
+			<param name="icon" value="icons/xp/settings.png" />
+		</include>
+		<include content="SettingsGearTex" condition="!Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(xp_theme)" />
+	</include>
+	<!-- Barras de desplazamiento por tema: 95 con bisel y trama, 11/Manzana/Linux con pildora y sin pista, el resto plana. -->
+	<include name="ScrollbarTextures_flat">
+		<texturesliderbackground colordiffuse="29FFFFFF">colors/white.png</texturesliderbackground>
+		<texturesliderbar colordiffuse="$VAR[ThemeScrollHexVar]">colors/white.png</texturesliderbar>
+		<texturesliderbarfocus colordiffuse="$VAR[ThemeFocusHexVar]">colors/white.png</texturesliderbarfocus>
+	</include>
+	<!-- 95 vertical: la pista lleva los botones con flecha y el pulgar deja 12 px transparentes arriba y abajo para no tapar las flechas. -->
+	<include name="ScrollbarBg_95">
+		<texturesliderbackground border="0,12,0,12">windows/scroll95v-track.png</texturesliderbackground>
+	</include>
+	<include name="ScrollbarTextures_95">
+		<texturesliderbackground border="0,12,0,12">windows/scroll95v-track.png</texturesliderbackground>
+		<texturesliderbar border="0,14,0,14">windows/scroll95v-thumb.png</texturesliderbar>
+		<texturesliderbarfocus border="0,14,0,14">windows/scroll95v-thumb.png</texturesliderbarfocus>
+	</include>
+	<!-- 95 horizontal: sin flechas, las texturas de siempre (los 9-slice verticales no valen en una barra de 12 px de alto). -->
+	<include name="ScrollbarTextures_95h">
+		<texturesliderbackground>windows/scroll95-track.png</texturesliderbackground>
+		<texturesliderbar border="3">windows/scroll95-thumb.png</texturesliderbar>
+		<texturesliderbarfocus border="3">windows/scroll95-thumb.png</texturesliderbarfocus>
+	</include>
+	<include name="ScrollbarTextures_round">
+		<texturesliderbackground />
+		<texturesliderbar border="12" colordiffuse="$VAR[ThemeScrollHexVar]">windows/scroll-pill.png</texturesliderbar>
+		<texturesliderbarfocus border="12" colordiffuse="$VAR[ThemeFocusHexVar]">windows/scroll-pill.png</texturesliderbarfocus>
+	</include>
+	<include name="ScrollbarTextures">
+		<include condition="!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">ScrollbarTextures_95</include>
+		<include condition="[Skin.HasSetting(xp_theme) | Skin.HasSetting(win7_theme) | Skin.HasSetting(win10_theme)] + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">ScrollbarTextures_flat</include>
+		<include condition="Skin.HasSetting(win11_theme) | Skin.HasSetting(linux_theme) | Skin.HasSetting(mac_theme)">ScrollbarTextures_round</include>
+	</include>
+	<include name="DialogSettingButton">
+		<param name="width">700</param>
+		<param name="height">70</param>
+		<param name="textoffsetx">40</param>
+		<definition>
+			<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
+			<top>0</top>
+			<width>$PARAM[width]</width>
+			<height>$PARAM[height]</height>
+			<aligny>center</aligny>
+			<include>CheckboxTextures</include>
+			<invalidcolor>invalid</invalidcolor>
+			<!-- Filas sin foco con la superficie y el texto del tema (antes C0C0C0 con texto blanco en todos). -->
+			<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+			<selectedcolor>$VAR[ThemeOnPanelTextHexVar]</selectedcolor>
+			<focusedcolor>$VAR[ThemeOnFocusTextHexVar]</focusedcolor>
+			<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texturefocus>
+			<texturenofocus colordiffuse="$VAR[ThemeDialogHexVar]">colors/white.png</texturenofocus>
+		</definition>
+	</include>
+	<include name="DefaultSettingLabel">
+		<left>0</left>
+		<top>0</top>
+		<height>75</height>
+		<label></label>
+		<align>center</align>
+		<aligny>center</aligny>
+		<include>ThemeFont25_title</include>
+		<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+	</include>
+	<include name="SettingsItemCommon">
+		<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/dialogbutton-nofo.png</texturenofocus>
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/dialogbutton-fo.png</texturefocus>
+		<height>100</height>
+		<aligny>center</aligny>
+		<textoffsetx>40</textoffsetx>
+		<alttexturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/dialogbutton-fo.png</alttexturefocus>
+		<alttexturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/dialogbutton-nofo.png</alttexturenofocus>
+	</include>
+	<include name="SettingsLabelCommon">
+		<height>50</height>
+		<include>ThemeFont12</include>
+		<textoffsetx>30</textoffsetx>
+		<textoffsety>10</textoffsety>
+		<textcolor>$VAR[ThemePanelLabelHexVar]</textcolor>
+	</include>
+	<!-- Boton de dialogo estandar: el boton principal no lleva textura y delega el aspecto
+	     en imagenes segun visibilidad (Control.IsVisible) para evitar solapes de textura por tema. -->
+	<include name="DefaultDialogButton">
+		<param name="left">0</param>
+		<param name="width">262</param>
+		<param name="height">68</param>
+		<param name="wrapmultiline">false</param>
+		<param name="font">font25_title</param>
+		<param name="onclick"></param>
+		<!-- Navegacion interior vacia por defecto para permitir desplazamiento en grouplist. -->
+		<param name="onup"></param>
+		<param name="ondown"></param>
+		<param name="onleft"></param>
+		<param name="onright"></param>
+		<param name="visible">true</param>
+		<param name="enable">true</param>
+		<!-- Forma, cara y borde del boton del tema (los mismos que Si/No); primario: pasar los ThemeDlgBtnPrimary*. -->
+		<param name="shape">$VAR[ThemeDlgBtnShapeVar]</param>
+		<param name="face">$VAR[ThemeDlgBtnFaceHexVar]</param>
+		<param name="textcolor">$VAR[ThemeDefBtnTextHexVar]</param>
+		<param name="focusedcolor">$VAR[ThemeDefBtnFocusTextHexVar]</param>
+		<!-- Luna: arte xp-btn con texto negro. -->
+		<param name="luna">Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</param>
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<visible>$PARAM[visible]</visible>
+				<visible>Control.IsVisible($PARAM[id])</visible>
+				<control type="group">
+					<visible>![$PARAM[luna]]</visible>
+					<!-- Anillo de foco de 2 px y separacion de 1 px con el borde, solo con foco. -->
+					<control type="image">
+						<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+						<visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+					</control>
+					<control type="image">
+						<left>2</left>
+						<top>2</top>
+						<right>2</right>
+						<bottom>2</bottom>
+						<texture border="16" colordiffuse="$VAR[ThemeDialogHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+						<visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+					</control>
+					<!-- Win11: anillo fino de 1 px por fuera, a 1 px del borde. -->
+					<control type="image">
+						<left>1</left>
+						<top>1</top>
+						<right>1</right>
+						<bottom>1</bottom>
+						<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+						<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win11_theme)</visible>
+					</control>
+					<control type="image">
+						<left>2</left>
+						<top>2</top>
+						<right>2</right>
+						<bottom>2</bottom>
+						<texture border="16" colordiffuse="$VAR[ThemeDialogHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+						<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win11_theme)</visible>
+					</control>
+					<control type="image">
+						<left>3</left>
+						<top>3</top>
+						<right>3</right>
+						<bottom>3</bottom>
+						<texture border="16" colordiffuse="$VAR[ThemeDlgBtnBorderHexVar]">$PARAM[shape]</texture>
+					</control>
+					<control type="image">
+						<left>4</left>
+						<top>4</top>
+						<right>4</right>
+						<bottom>4</bottom>
+						<texture border="16" colordiffuse="$PARAM[face]">$PARAM[shape]</texture>
+						<visible>!Control.HasFocus($PARAM[id]) | [!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme)] | Skin.HasSetting(win10_theme) | Skin.HasSetting(win11_theme) | Skin.HasSetting(linux_theme) | Skin.HasSetting(mac_theme)</visible>
+					</control>
+					<!-- Win10: el foco es un borde de 2 px por dentro, sin cambiar el tamano del boton. -->
+					<control type="image">
+						<left>4</left>
+						<top>4</top>
+						<right>4</right>
+						<bottom>4</bottom>
+						<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$PARAM[shape]</texture>
+						<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+					</control>
+					<control type="image">
+						<left>6</left>
+						<top>6</top>
+						<right>6</right>
+						<bottom>6</bottom>
+						<texture border="16" colordiffuse="$PARAM[face]">$PARAM[shape]</texture>
+						<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+					</control>
+					<!-- XP: con foco, el arte Luna azul del boton (xp-btn-fo.png). -->
+					<control type="image">
+						<left>4</left>
+						<top>4</top>
+						<right>4</right>
+						<bottom>4</bottom>
+						<texture border="8">buttons/xp-btn-fo.png</texture>
+						<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+					</control>
+					<!-- Win7: con foco, el boton Aero con halo azul (win7-btn-fo.png). -->
+					<control type="image">
+						<left>4</left>
+						<top>4</top>
+						<right>4</right>
+						<bottom>4</bottom>
+						<texture border="16">buttons/win7-btn-fo.png</texture>
+						<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+					</control>
+				</control>
+				<control type="image">
+					<texture border="6">buttons/xp-btn-nofo.png</texture>
+					<visible>[$PARAM[luna]] + !Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="image">
+					<texture border="8">buttons/xp-btn-fo.png</texture>
+					<visible>[$PARAM[luna]] + Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="button" id="$PARAM[id]">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<label>$PARAM[label]</label>
+					<font>$PARAM[font]</font>
+					<textoffsetx>20</textoffsetx>
+					<onclick>$PARAM[onclick]</onclick>
+					<onup>$PARAM[onup]</onup>
+					<ondown>$PARAM[ondown]</ondown>
+					<onleft>$PARAM[onleft]</onleft>
+					<onright>$PARAM[onright]</onright>
+					<wrapmultiline>$PARAM[wrapmultiline]</wrapmultiline>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>$PARAM[textcolor]</textcolor>
+					<focusedcolor>$PARAM[focusedcolor]</focusedcolor>
+					<texturefocus />
+					<texturenofocus />
+					<enable>$PARAM[enable]</enable>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="ConfirmButton">
+		<param name="width">300</param>
+		<param name="height">100</param>
+		<param name="shape">$VAR[ThemeDlgBtnShapeVar]</param>
+		<param name="face">$VAR[ThemeDlgBtnFaceHexVar]</param>
+		<param name="textcolor">$VAR[ThemeDlgBtnTextHexVar]</param>
+		<!-- Navegacion horizontal explicita entre grupos de botones independientes. -->
+		<param name="onleft">11</param>
+		<param name="onright">10</param>
+		<definition>
+			<!-- El nucleo oculta el boton si no tiene texto; el grupo hace lo mismo para que no quede un hueco ni un marco vacio. -->
+			<control type="group">
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<visible>!String.IsEmpty(Control.GetLabel($PARAM[id]))</visible>
+				<!-- Anillo de foco de 2 px y separacion de 1 px con el borde, solo con foco. -->
+				<control type="image">
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>2</left>
+					<top>2</top>
+					<right>2</right>
+					<bottom>2</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDialogHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<!-- Win11: anillo fino de 1 px por fuera, a 1 px del borde. -->
+				<control type="image">
+					<left>1</left>
+					<top>1</top>
+					<right>1</right>
+					<bottom>1</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>2</left>
+					<top>2</top>
+					<right>2</right>
+					<bottom>2</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDialogHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<right>3</right>
+					<bottom>3</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnBorderHexVar]">$PARAM[shape]</texture>
+				</control>
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<right>4</right>
+					<bottom>4</bottom>
+					<texture border="16" colordiffuse="$PARAM[face]">$PARAM[shape]</texture>
+					<visible>!Control.HasFocus($PARAM[id]) | [!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme)] | Skin.HasSetting(win10_theme) | Skin.HasSetting(win11_theme) | Skin.HasSetting(linux_theme) | Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<!-- Con foco, el boton se rellena con el acento del tema en Manzana, Ventanitas 11 y Linux; Ventanitas 10 lo hace en su cara interior. -->
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<right>4</right>
+					<bottom>4</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnPrimaryFaceHexVar]">$PARAM[shape]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + [Skin.HasSetting(win11_theme) | Skin.HasSetting(linux_theme) | Skin.HasSetting(mac_theme)]</visible>
+				</control>
+				<!-- Win10: el foco es un borde de 2 px por dentro, sin cambiar el tamano del boton. -->
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<right>4</right>
+					<bottom>4</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$PARAM[shape]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>6</left>
+					<top>6</top>
+					<right>6</right>
+					<bottom>6</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnPrimaryFaceHexVar]">$PARAM[shape]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<!-- XP: con foco, el arte Luna azul del boton (xp-btn-fo.png). -->
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<right>4</right>
+					<bottom>4</bottom>
+					<texture border="8">buttons/xp-btn-fo.png</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<!-- Win7: con foco, el boton Aero con halo azul (win7-btn-fo.png). -->
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<right>4</right>
+					<bottom>4</bottom>
+					<texture border="16">buttons/win7-btn-fo.png</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<control type="button" id="$PARAM[id]">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<label>$PARAM[label]</label>
+					<font>font25_title</font>
+					<textoffsetx>20</textoffsetx>
+					<align>center</align>
+					<aligny>center</aligny>
+					<onleft>$PARAM[onleft]</onleft>
+					<onright>$PARAM[onright]</onright>
+					<textcolor>$PARAM[textcolor]</textcolor>
+					<focusedcolor>$VAR[ThemeDlgBtnPrimaryTextHexVar]</focusedcolor>
+					<texturefocus />
+					<texturenofocus />
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- Campo de texto de los dialogos: superficie de vista con el borde del tema (igual que el teclado). Win11 y Manzana llevan el borde de 1 px por superposicion de la misma forma tintada y 1 px mas pequena. -->
+	<include name="DialogTextField">
+		<param name="ring">false</param>
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<!-- Anillo de foco de 2 px por fuera, solo si el campo es enfocable (param ring). -->
+				<control type="image">
+					<left>-2</left>
+					<top>-2</top>
+					<right>-2</right>
+					<bottom>-2</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$VAR[ThemeEditNoFocusPathVar]</texture>
+					<visible>$PARAM[ring]</visible>
+				</control>
+				<control type="image">
+					<texture border="16">$VAR[ThemeEditNoFocusPathVar]</texture>
+					<visible>!Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<control type="group">
+					<visible>Skin.HasSetting(win11_theme) | Skin.HasSetting(mac_theme)</visible>
+					<control type="image">
+						<texture border="16" colordiffuse="$VAR[ThemeKbFieldEdgeHexVar]">$VAR[ThemeEditNoFocusPathVar]</texture>
+					</control>
+					<control type="image">
+						<left>1</left>
+						<top>1</top>
+						<right>1</right>
+						<bottom>1</bottom>
+						<texture border="16">$VAR[ThemeEditNoFocusPathVar]</texture>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- Tecla del teclado numerico (DialogNumeric): mismo boton que Si/No (forma, cara, borde y foco del tema), colocado con left/top y con navegacion propia. -->
+	<include name="PadButtonFace">
+		<param name="width">145</param>
+		<param name="height">84</param>
+		<param name="shape">$VAR[ThemeDlgBtnShapeVar]</param>
+		<param name="face">$VAR[ThemeDlgBtnFaceHexVar]</param>
+		<param name="textcolor">$VAR[ThemeDlgBtnTextHexVar]</param>
+		<param name="icon"></param>
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<control type="image">
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>2</left>
+					<top>2</top>
+					<right>2</right>
+					<bottom>2</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDialogHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<!-- Win11: anillo fino de 1 px por fuera, a 1 px del borde. -->
+				<control type="image">
+					<left>1</left>
+					<top>1</top>
+					<right>1</right>
+					<bottom>1</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>2</left>
+					<top>2</top>
+					<right>2</right>
+					<bottom>2</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDialogHexVar]">$VAR[ThemeDlgBtnPrimaryShapeVar]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>2</left>
+					<top>2</top>
+					<right>2</right>
+					<!-- Margen de 2 unidades para evitar artefactos de redondeo al escalar la ventana. -->
+					<bottom>2</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnBorderHexVar]">$PARAM[shape]</texture>
+				</control>
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<right>4</right>
+					<bottom>4</bottom>
+					<texture border="16" colordiffuse="$PARAM[face]">$PARAM[shape]</texture>
+					<visible>!Control.HasFocus($PARAM[id]) | [!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme)] | Skin.HasSetting(win10_theme) | Skin.HasSetting(win11_theme) | Skin.HasSetting(linux_theme) | Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<!-- Win10: el foco es un borde de 2 px por dentro, sin cambiar el tamano del boton. -->
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<right>4</right>
+					<bottom>4</bottom>
+					<texture border="16" colordiffuse="$VAR[ThemeDlgBtnRingHexVar]">$PARAM[shape]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>6</left>
+					<top>6</top>
+					<right>6</right>
+					<bottom>6</bottom>
+					<texture border="16" colordiffuse="$PARAM[face]">$PARAM[shape]</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<right>4</right>
+					<bottom>4</bottom>
+					<texture border="8">buttons/xp-btn-fo.png</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<right>4</right>
+					<bottom>4</bottom>
+					<texture border="16">buttons/win7-btn-fo.png</texture>
+					<visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<control type="image">
+					<centerleft>50%</centerleft>
+					<centertop>50%</centertop>
+					<width>36</width>
+					<height>36</height>
+					<texture colordiffuse="$PARAM[textcolor]">$PARAM[icon]</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- Boton completo sobre PadButtonFace: la cara y, encima, el control con la navegacion y hasta dos clics. Los botones con mas acciones usan PadButtonFace y su propio control. -->
+	<include name="PadButton">
+		<param name="width">145</param>
+		<param name="height">84</param>
+		<param name="shape">$VAR[ThemeDlgBtnShapeVar]</param>
+		<param name="face">$VAR[ThemeDlgBtnFaceHexVar]</param>
+		<param name="textcolor">$VAR[ThemeDlgBtnTextHexVar]</param>
+		<param name="font">ThemeFont37</param>
+		<param name="icon"></param>
+		<param name="onclick">noop</param>
+		<param name="onclick_2">noop</param>
+		<definition>
+			<include content="PadButtonFace">
+				<param name="id" value="$PARAM[id]" />
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="$PARAM[height]" />
+				<param name="shape" value="$PARAM[shape]" />
+				<param name="face" value="$PARAM[face]" />
+				<param name="textcolor" value="$PARAM[textcolor]" />
+				<param name="icon" value="$PARAM[icon]" />
+			</include>
+			<control type="button" id="$PARAM[id]">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<label>$PARAM[label]</label>
+				<include>$PARAM[font]</include>
+				<align>center</align>
+				<aligny>center</aligny>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>$PARAM[onclick_2]</onclick>
+				<onup>$PARAM[onup]</onup>
+				<ondown>$PARAM[ondown]</ondown>
+				<onleft>$PARAM[onleft]</onleft>
+				<onright>$PARAM[onright]</onright>
+				<textcolor>$PARAM[textcolor]</textcolor>
+				<focusedcolor>$PARAM[textcolor]</focusedcolor>
+				<texturefocus />
+				<texturenofocus />
+			</control>
+		</definition>
+	</include>
+	<!-- Etiqueta y texturas del control que va encima de PadButtonFace (la cara ya dibuja el fondo y el foco). -->
+	<include name="PadButtonLook">
+		<param name="font">ThemeFont25_title</param>
+		<param name="textcolor">$VAR[ThemeDlgBtnTextHexVar]</param>
+		<definition>
+			<include>$PARAM[font]</include>
+			<align>center</align>
+			<aligny>center</aligny>
+			<textcolor>$PARAM[textcolor]</textcolor>
+			<focusedcolor>$PARAM[textcolor]</focusedcolor>
+			<texturefocus />
+			<texturenofocus />
+		</definition>
+	</include>
+	<include name="KeyboardKey">
+		<!-- Tecla del teclado de texto: el fondo lo dibujan las imagenes de DialogKeyboard (forma del tema), aqui solo el foco. -->
+		<width>100</width>
+		<height>84</height>
+		<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+		<texturenofocus />
+		<textcolor>$VAR[ThemeKbKeyTextHexVar]</textcolor>
+		<focusedcolor>$VAR[ThemeOnFocusTextHexVar]</focusedcolor>
+		<align>center</align>
+		<textoffsetx>0</textoffsetx>
+		<aligny>center</aligny>
+		<include>ThemeFont32</include>
+	</include>
+	<include name="PlaylistWindowButton">
+		<param name="width">100%</param>
+		<definition>
+			<control type="button" id="$PARAM[control_id]">
+				<width>$PARAM[width]</width>
+				<height>110</height>
+				<align>left</align>
+				<aligny>top</aligny>
+				<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texturefocus>
+				<texturenofocus />
+				<textoffsetx>40</textoffsetx>
+				<textoffsety>35</textoffsety>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick]</onclick>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<focusedcolor>$VAR[ThemeOnFocusTextHexVar]</focusedcolor>
+				<selectedcolor>$VAR[ThemeOnPanelTextHexVar]</selectedcolor>
+			</control>
+		</definition>
+	</include>
+	<include name="IconButton">
+		<param name="height">120</param>
+		<param name="visible">true</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[control_id]">
+				<width>120</width>
+				<height>$PARAM[height]</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>$PARAM[onclick_2]</onclick>
+				<font></font>
+				<label>$PARAM[label]</label>
+				<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+				<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+				<radioposx>40</radioposx>
+				<radioposy>0</radioposy>
+				<radiowidth>40</radiowidth>
+				<radioheight>40</radioheight>
+				<textureradioonfocus>$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="FF000000">$PARAM[icon]</textureradioonnofocus>
+				<textureradioofffocus>$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="FF000000">$PARAM[icon]</textureradiooffnofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="BottomMainMenuToggleItem">
+		<param name="height">120</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[control_id]">
+				<width>120</width>
+				<height>$PARAM[height]</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<onclick>$PARAM[onclick]</onclick>
+				<font></font>
+				<label>$PARAM[label]</label>
+				<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+				<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+				<radioposx>40</radioposx>
+				<radioposy>0</radioposy>
+				<radiowidth>40</radiowidth>
+				<radioheight>40</radioheight>
+				<textureradioonfocus>$PARAM[icon_on]</textureradioonfocus>
+				<textureradioonnofocus>$PARAM[icon_on]</textureradioonnofocus>
+				<textureradioofffocus>$PARAM[icon_off]</textureradioofffocus>
+				<textureradiooffnofocus>$PARAM[icon_off]</textureradiooffnofocus>
+				<selected>$PARAM[selected]</selected>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoInfoButtonsCommon">
+		<param name="width">264</param>
+		<definition>
+			<width>$PARAM[width]</width>
+			<height>142</height>
+			<align>center</align>
+			<aligny>top</aligny>
+			<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+			<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/button-nofo.png</texturenofocus>
+			<textoffsetx>22</textoffsetx>
+			<textoffsety>78</textoffsety>
+			<radioposx>108</radioposx>
+			<radioposy>13</radioposy>
+			<radiowidth>48</radiowidth>
+			<include>ThemeFont12</include>
+			<textcolor>black</textcolor>
+			<focusedcolor>white</focusedcolor>
+			<hitrect x="21" y="21" w="245" h="100" />
+			<textureradioonfocus>$PARAM[icon]</textureradioonfocus>
+			<textureradioonnofocus colordiffuse="FF000000">$PARAM[icon]</textureradioonnofocus>
+			<textureradioofffocus>$PARAM[icon]</textureradioofffocus>
+			<textureradiooffnofocus colordiffuse="FF000000">$PARAM[icon]</textureradiooffnofocus>
+			<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon]</textureradiooffdisabled>
+			<textureradioondisabled colordiffuse="disabled">$PARAM[icon]</textureradioondisabled>
+		</definition>
+	</include>
+	<include name="InfoDialogButton">
+		<param name="width">264</param>
+		<param name="fo_tex">buttons/button-fo.png</param>
+		<param name="nofo_tex">buttons/button-nofo.png</param>
+		<param name="nofo_tint">$VAR[ThemeBtnTintVar]</param>
+		<param name="text_color">FF000000</param>
+		<param name="icon_nofo_color">FF000000</param>
+		<param name="onclick_1_condition">true</param>
+		<param name="onclick_2_condition">true</param>
+		<param name="onclick_3_condition">true</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<height>142</height>
+				<align>center</align>
+				<aligny>top</aligny>
+				<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">$PARAM[fo_tex]</texturefocus>
+				<texturenofocus border="6" colordiffuse="$PARAM[nofo_tint]">$PARAM[nofo_tex]</texturenofocus>
+				<textoffsetx>22</textoffsetx>
+				<textoffsety>78</textoffsety>
+				<radioposx>108</radioposx>
+				<radioposy>16</radioposy>
+				<radiowidth>48</radiowidth>
+				<include>ThemeFont12</include>
+				<hitrect x="21" y="21" w="245" h="100" />
+				<textcolor>$PARAM[text_color]</textcolor>
+				<focusedcolor>white</focusedcolor>
+				<textureradioonfocus>$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$PARAM[icon_nofo_color]">$PARAM[icon]</textureradioonnofocus>
+				<textureradioofffocus>$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$PARAM[icon_nofo_color]">$PARAM[icon]</textureradiooffnofocus>
+				<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon]</textureradiooffdisabled>
+				<textureradioondisabled colordiffuse="disabled">$PARAM[icon]</textureradioondisabled>
+				<label>$PARAM[label]</label>
+				<onclick condition="$PARAM[onclick_1_condition]">$PARAM[onclick_1]</onclick>
+				<onclick condition="$PARAM[onclick_2_condition]">$PARAM[onclick_2]</onclick>
+				<onclick condition="$PARAM[onclick_3_condition]">$PARAM[onclick_3]</onclick>
+				<visible>$PARAM[visible]</visible>
+				<animation effect="fade" start="100" end="0" time="300" delay="300">Hidden</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="InfoDialogToggleButton">
+		<param name="width">264</param>
+		<param name="fo_tex">buttons/button-fo.png</param>
+		<param name="nofo_tex">buttons/button-nofo.png</param>
+		<param name="nofo_tint">$VAR[ThemeBtnTintVar]</param>
+		<param name="text_color">FF000000</param>
+		<param name="icon_nofo_color">FF000000</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<height>142</height>
+				<align>center</align>
+				<aligny>top</aligny>
+				<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">$PARAM[fo_tex]</texturefocus>
+				<texturenofocus border="6" colordiffuse="$PARAM[nofo_tint]">$PARAM[nofo_tex]</texturenofocus>
+				<textoffsetx>35</textoffsetx>
+				<textoffsety>78</textoffsety>
+				<radioposx>108</radioposx>
+				<radioposy>16</radioposy>
+				<radiowidth>48</radiowidth>
+				<include>ThemeFont12</include>
+				<hitrect x="21" y="21" w="245" h="100" />
+				<textcolor>$PARAM[text_color]</textcolor>
+				<focusedcolor>white</focusedcolor>
+				<textureradioonfocus>$PARAM[icon_on]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$PARAM[icon_nofo_color]">$PARAM[icon_on]</textureradioonnofocus>
+				<textureradioofffocus>$PARAM[icon_off]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$PARAM[icon_nofo_color]">$PARAM[icon_off]</textureradiooffnofocus>
+				<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon_off]</textureradiooffdisabled>
+				<textureradioondisabled colordiffuse="disabled">$PARAM[icon_on]</textureradioondisabled>
+				<selected>$PARAM[selected]</selected>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick_1]</onclick>
+				<onclick>$PARAM[onclick_2]</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Botones de add-on en Manzana: include propio porque las texturas de cristal no admiten border escalado. -->
+	<include name="InfoDialogButtonMac">
+		<param name="width">264</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<height>142</height>
+				<align>center</align>
+				<aligny>top</aligny>
+				<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">windows/mac-info-btn-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[MacControlTintVar]">windows/mac-info-btn-nofo.png</texturenofocus>
+				<textoffsetx>22</textoffsetx>
+				<textoffsety>78</textoffsety>
+				<radioposx>108</radioposx>
+				<radioposy>16</radioposy>
+				<radiowidth>48</radiowidth>
+				<include>ThemeFont12</include>
+				<hitrect x="21" y="21" w="245" h="100" />
+				<textcolor>FFF2F2F7</textcolor>
+				<focusedcolor>white</focusedcolor>
+				<textureradioonfocus>$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus>$PARAM[icon]</textureradioonnofocus>
+				<textureradioofffocus>$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus>$PARAM[icon]</textureradiooffnofocus>
+				<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon]</textureradiooffdisabled>
+				<textureradioondisabled colordiffuse="disabled">$PARAM[icon]</textureradioondisabled>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick_1]</onclick>
+				<visible>Skin.HasSetting(mac_theme)</visible>
+				<animation effect="fade" start="100" end="0" time="300" delay="300">Hidden</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="InfoDialogToggleButtonMac">
+		<param name="width">264</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<height>142</height>
+				<align>center</align>
+				<aligny>top</aligny>
+				<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">windows/mac-info-btn-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[MacControlTintVar]">windows/mac-info-btn-nofo.png</texturenofocus>
+				<textoffsetx>35</textoffsetx>
+				<textoffsety>78</textoffsety>
+				<radioposx>108</radioposx>
+				<radioposy>16</radioposy>
+				<radiowidth>48</radiowidth>
+				<include>ThemeFont12</include>
+				<hitrect x="21" y="21" w="245" h="100" />
+				<textcolor>FFF2F2F7</textcolor>
+				<focusedcolor>white</focusedcolor>
+				<textureradioonfocus>$PARAM[icon_on]</textureradioonfocus>
+				<textureradioonnofocus>$PARAM[icon_on]</textureradioonnofocus>
+				<textureradioofffocus>$PARAM[icon_off]</textureradioofffocus>
+				<textureradiooffnofocus>$PARAM[icon_off]</textureradiooffnofocus>
+				<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon_off]</textureradiooffdisabled>
+				<textureradioondisabled colordiffuse="disabled">$PARAM[icon_on]</textureradioondisabled>
+				<selected>$PARAM[selected]</selected>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick_1]</onclick>
+				<visible>Skin.HasSetting(mac_theme)</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Botones de la ficha de add-on en temas de Ventanitas y Linux: estilo baldosa con color segun el tema activo. -->
+	<include name="InfoDialogButtonTile">
+		<param name="width">264</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<height>142</height>
+				<align>center</align>
+				<aligny>top</aligny>
+				<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">windows/info-tile-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[ThemeInfoTileFillVar]">windows/info-tile-nofo.png</texturenofocus>
+				<textoffsetx>22</textoffsetx>
+				<textoffsety>78</textoffsety>
+				<radioposx>108</radioposx>
+				<radioposy>16</radioposy>
+				<radiowidth>48</radiowidth>
+				<include>ThemeFont12</include>
+				<hitrect x="21" y="21" w="245" h="100" />
+				<textcolor>$VAR[ThemeInfoTileTextVar]</textcolor>
+				<focusedcolor>$VAR[ThemeInfoTileFocusTextVar]</focusedcolor>
+				<textureradioonfocus colordiffuse="$VAR[ThemeInfoTileFocusTextVar]">$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[ThemeInfoTileTextVar]">$PARAM[icon]</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ThemeInfoTileFocusTextVar]">$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ThemeInfoTileTextVar]">$PARAM[icon]</textureradiooffnofocus>
+				<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon]</textureradiooffdisabled>
+				<textureradioondisabled colordiffuse="disabled">$PARAM[icon]</textureradioondisabled>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick_1]</onclick>
+				<visible>$PARAM[visible]</visible>
+				<animation effect="fade" start="100" end="0" time="300" delay="300">Hidden</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="InfoDialogToggleButtonTile">
+		<param name="width">264</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<height>142</height>
+				<align>center</align>
+				<aligny>top</aligny>
+				<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">windows/info-tile-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[ThemeInfoTileFillVar]">windows/info-tile-nofo.png</texturenofocus>
+				<textoffsetx>35</textoffsetx>
+				<textoffsety>78</textoffsety>
+				<radioposx>108</radioposx>
+				<radioposy>16</radioposy>
+				<radiowidth>48</radiowidth>
+				<include>ThemeFont12</include>
+				<hitrect x="21" y="21" w="245" h="100" />
+				<textcolor>$VAR[ThemeInfoTileTextVar]</textcolor>
+				<focusedcolor>$VAR[ThemeInfoTileFocusTextVar]</focusedcolor>
+				<textureradioonfocus colordiffuse="$VAR[ThemeInfoTileFocusTextVar]">$PARAM[icon_on]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[ThemeInfoTileTextVar]">$PARAM[icon_on]</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ThemeInfoTileFocusTextVar]">$PARAM[icon_off]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ThemeInfoTileTextVar]">$PARAM[icon_off]</textureradiooffnofocus>
+				<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon_off]</textureradiooffdisabled>
+				<textureradioondisabled colordiffuse="disabled">$PARAM[icon_on]</textureradioondisabled>
+				<selected>$PARAM[selected]</selected>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick_1]</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Menu contextual (DialogContextMenu): fondo y entrada con valores fijos por tema, metidos por parametro.
+	     Con $VAR, si el menu se habia abierto antes de cambiar de tema, seguia con el fondo y los colores del tema anterior. -->
+	<include name="ContextMenuBg">
+		<param name="bg">windows/win95-raised-80.png</param>
+		<definition>
+			<control type="image" id="999">
+				<description>background image</description>
+				<left>0</left>
+				<top>0</top>
+				<width>450</width>
+				<height>780</height>
+				<texture border="16">$PARAM[bg]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ContextMenuButton">
+		<param name="fo">buttons/ctx-fo-95.png</param>
+		<param name="tint">FF000080</param>
+		<param name="txt">FF000000</param>
+		<param name="txtfo">FFFFFFFF</param>
+		<definition>
+			<control type="button" id="1000">
+				<description>button template</description>
+				<left>4</left>
+				<top></top>
+				<width>442</width>
+				<height>65</height>
+				<align>left</align>
+				<aligny>center</aligny>
+				<textoffsetx>24</textoffsetx>
+				<texturefocus border="16" colordiffuse="$PARAM[tint]">$PARAM[fo]</texturefocus>
+				<texturenofocus />
+				<textcolor>$PARAM[txt]</textcolor>
+				<focusedcolor>$PARAM[txtfo]</focusedcolor>
+			</control>
+		</definition>
+	</include>
+	<include name="ButtonMenuList">
+		<left>0</left>
+		<top>80</top>
+		<width>600</width>
+		<height>$PARAM[height]</height>
+		<onleft>9000</onleft>
+		<onright>9000</onright>
+		<onup>9000</onup>
+		<ondown>9000</ondown>
+		<orientation>vertical</orientation>
+		<!-- Filas sin fondo propio: el cuerpo del dialogo de cada tema se ve entero (antes una banda gris C0C0C0 no llegaba al borde). -->
+		<itemlayout height="70" width="600">
+			<control type="label">
+				<left>0</left>
+				<textoffsetx>20</textoffsetx>
+				<top>0</top>
+				<width>600</width>
+				<height>70</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+		</itemlayout>
+		<focusedlayout height="70" width="600">
+			<!-- La barra no llega al marco: el margen es el grosor del borde de cada tema (Win11 y Mac a 5 por su esquina redondeada). -->
+			<control type="image">
+				<left>3</left>
+				<top>0</top>
+				<width>594</width>
+				<height>70</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+				<visible>$EXP[theme_95]</visible>
+			</control>
+			<control type="image">
+				<left>4</left>
+				<top>0</top>
+				<width>592</width>
+				<height>70</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+				<visible>$EXP[theme_xp]</visible>
+			</control>
+			<control type="image">
+				<left>5</left>
+				<top>0</top>
+				<width>590</width>
+				<height>70</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+				<visible>$EXP[theme_win7]</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>600</width>
+				<height>70</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+				<visible>$EXP[theme_win10]</visible>
+			</control>
+			<control type="image">
+				<left>5</left>
+				<top>0</top>
+				<width>590</width>
+				<height>70</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+				<visible>$EXP[theme_win11]</visible>
+			</control>
+			<control type="image">
+				<left>2</left>
+				<top>0</top>
+				<width>596</width>
+				<height>70</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+				<visible>$EXP[theme_linux]</visible>
+			</control>
+			<control type="image">
+				<left>5</left>
+				<top>0</top>
+				<width>590</width>
+				<height>70</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+				<visible>$EXP[theme_mac]</visible>
+			</control>
+			<control type="label">
+				<left>0</left>
+				<textoffsetx>20</textoffsetx>
+				<top>0</top>
+				<width>600</width>
+				<height>70</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textcolor>$VAR[ThemeOnFocusTextHexVar]</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+		</focusedlayout>
+	</include>
+</includes>

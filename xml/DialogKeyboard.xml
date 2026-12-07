@@ -1,0 +1,1104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">300</defaultcontrol>
+	<include>Keyboard_Slide_Up</include>
+	<depth>DepthDialog+</depth>
+	<controls>
+		<control type="group">
+			<bottom>0</bottom>
+			<centerleft>50%</centerleft>
+			<width>100%</width>
+			<visible>!Window.IsVisible(numericinput)</visible>
+			<include>Animation_DialogPopupVisible</include>
+			<!-- Ventana de aplicacion del tema (barra de titulo + superficie de ventana), como el resto de dialogos; el titulo es el control 311. -->
+			<!-- Alto fijo y anclado abajo: asi el campo, las sugerencias y las teclas quedan juntos en cualquier resolucion, sin banda muerta entre ellos. -->
+			<control type="group">
+				<left>0</left>
+				<right>0</right>
+				<bottom>0</bottom>
+				<height>912</height>
+				<include content="DialogBackground">
+					<param name="width" value="100%" />
+					<param name="height" value="100%" />
+					<param name="header_label" value="" />
+					<param name="header_id" value="311" />
+				</include>
+			</control>
+			<!-- Campo de texto: superficie de vista con el borde del tema. -->
+			<control type="image">
+				<centerleft>50%</centerleft>
+				<bottom>714</bottom>
+				<width>1542</width>
+				<height>100</height>
+				<texture border="16">$VAR[ThemeEditNoFocusPathVar]</texture>
+				<visible>!Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<!-- Win11 y Manzana: el borde de 1 px sale de superponer la misma forma tintada y la misma forma 1 px mas pequena; el acento de Win11 es la linea inferior de 2 px. -->
+			<control type="group">
+				<visible>Skin.HasSetting(win11_theme) | Skin.HasSetting(mac_theme)</visible>
+				<control type="image">
+					<centerleft>50%</centerleft>
+					<bottom>714</bottom>
+					<width>1542</width>
+					<height>100</height>
+					<texture border="16" colordiffuse="$VAR[ThemeKbFieldEdgeHexVar]">$VAR[ThemeEditNoFocusPathVar]</texture>
+				</control>
+				<control type="image">
+					<centerleft>50%</centerleft>
+					<bottom>715</bottom>
+					<width>1540</width>
+					<height>98</height>
+					<texture border="16">$VAR[ThemeEditNoFocusPathVar]</texture>
+				</control>
+				<control type="image">
+					<centerleft>50%</centerleft>
+					<bottom>714</bottom>
+					<width>1520</width>
+					<height>2</height>
+					<texture colordiffuse="$VAR[ThemeFocusHexVar]">colors/white.png</texture>
+					<visible>Skin.HasSetting(win11_theme)</visible>
+				</control>
+			</control>
+			<control type="edit" id="312">
+				<centerleft>50%</centerleft>
+				<bottom>714</bottom>
+				<width>1510</width>
+				<height>100</height>
+				<include>ThemeFont37</include>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textcolor>$VAR[ThemeKbKeyTextHexVar]</textcolor>
+				<focusedcolor>$VAR[ThemeKbKeyTextHexVar]</focusedcolor>
+				<texturefocus />
+				<texturenofocus />
+			</control>
+			<!-- Win11: zona de teclas en gris claro para que las teclas blancas se distingan del dialogo. -->
+			<control type="image">
+				<left>12</left>
+				<right>12</right>
+				<bottom>12</bottom>
+				<height>480</height>
+				<texture colordiffuse="FFEDEDED">colors/white.png</texture>
+				<visible>Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)</visible>
+			</control>
+			<control type="group" id="78500">
+				<centerleft>50%</centerleft>
+				<bottom>0</bottom>
+				<height>488</height>
+				<width>1920</width>
+				<!-- Fondo de cada tecla con la forma del boton del tema; el boton solo pinta el foco. -->
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<top>0</top>
+					<itemgap>6</itemgap>
+					<orientation>horizontal</orientation>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(100))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(101))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(102))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(103))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(104))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(105))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(106))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(107))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(108))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(109))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(110))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(111))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(112))</visible>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<top>90</top>
+					<itemgap>6</itemgap>
+					<orientation>horizontal</orientation>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(120))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(121))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(122))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(123))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(124))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(125))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(126))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(127))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(128))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(129))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(130))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(131))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(132))</visible>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<top>180</top>
+					<itemgap>6</itemgap>
+					<orientation>horizontal</orientation>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(140))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(141))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(142))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(143))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(144))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(145))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(146))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(147))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(148))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(149))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(150))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(151))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(152))</visible>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<top>270</top>
+					<itemgap>6</itemgap>
+					<orientation>horizontal</orientation>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(160))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(161))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(162))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(163))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(164))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(165))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(166))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(167))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(168))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(169))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(170))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(171))</visible>
+					</control>
+					<control type="image">
+						<width>100</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+						<visible>!String.IsEmpty(Control.GetLabel(172))</visible>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<top>378</top>
+					<itemgap>6</itemgap>
+					<orientation>horizontal</orientation>
+					<control type="image">
+						<width>120</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+					</control>
+					<control type="image">
+						<width>120</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+					</control>
+					<control type="image">
+						<width>120</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+					</control>
+					<control type="image">
+						<width>616</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+					</control>
+					<control type="image">
+						<width>120</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+					</control>
+					<control type="image">
+						<width>120</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+					</control>
+					<control type="image">
+						<width>120</width>
+						<height>84</height>
+						<texture border="16" colordiffuse="$VAR[ThemeKbKeyShapeTintVar]">$VAR[ThemeDlgBtnShapeVar]</texture>
+					</control>
+				</control>
+				<!-- 1st row -->
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<itemgap>6</itemgap>
+					<orientation>horizontal</orientation>
+					<onright>95200</onright>
+					<control type="button" id="100">
+						<description>(0,0) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">304</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>120</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="101">
+						<description>(0,1) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">303</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>121</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="102">
+						<description>(0,2) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">302</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>122</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="103">
+						<description>(0,3) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">32</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>123</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="104">
+						<description>(0,4) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">32</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>124</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="105">
+						<description>(0,5) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">32</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>125</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="106">
+						<description>(0,6) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">32</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>126</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="107">
+						<description>(0,7) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">305</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>127</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="108">
+						<description>(0,8) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">306</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>128</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="109">
+						<description>(0,9) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">8</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>129</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="110">
+						<description>(0,10) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">170</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>130</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="111">
+						<description>(0,11) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">171</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>131</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="112">
+						<description>(0,12) key button</description>
+						<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">172</onup>
+						<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+						<ondown>132</ondown>
+						<include>KeyboardKey</include>
+					</control>
+				</control>
+				<!-- 2nd row -->
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<top>90</top>
+					<itemgap>6</itemgap>
+					<orientation>horizontal</orientation>
+					<onright>95200</onright>
+					<control type="button" id="120">
+						<description>(1,0) key button</description>
+						<onup>100</onup>
+						<ondown>140</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="121">
+						<description>(1,1) key button</description>
+						<onup>101</onup>
+						<ondown>141</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="122">
+						<description>(1,2) key button</description>
+						<onup>102</onup>
+						<ondown>142</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="123">
+						<description>(1,3) key button</description>
+						<onup>103</onup>
+						<ondown>143</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="124">
+						<description>(1,4) key button</description>
+						<onup>104</onup>
+						<ondown>144</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="125">
+						<description>(1,5) key button</description>
+						<onup>105</onup>
+						<ondown>145</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="126">
+						<description>(1,6) key button</description>
+						<onup>106</onup>
+						<ondown>146</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="127">
+						<description>(1,7) key button</description>
+						<onup>107</onup>
+						<ondown>147</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="128">
+						<description>(1,8) key button</description>
+						<onup>108</onup>
+						<ondown>148</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="129">
+						<description>(1,9) key button</description>
+						<onup>109</onup>
+						<ondown>149</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="130">
+						<description>(1,10) key button</description>
+						<onup>110</onup>
+						<ondown>150</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="131">
+						<description>(1,11) key button</description>
+						<onup>111</onup>
+						<ondown>151</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="132">
+						<description>(1,12) key button</description>
+						<onup>112</onup>
+						<ondown>152</ondown>
+						<include>KeyboardKey</include>
+					</control>
+				</control>
+				<!-- 3rd row -->
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<top>180</top>
+					<orientation>horizontal</orientation>
+					<onright>95200</onright>
+					<itemgap>6</itemgap>
+					<control type="button" id="140">
+						<description>(2,0) key button</description>
+						<onup>120</onup>
+						<ondown>160</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="141">
+						<description>(2,1) key button</description>
+						<onup>121</onup>
+						<ondown>161</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="142">
+						<description>(2,2) key button</description>
+						<onup>122</onup>
+						<ondown>162</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="143">
+						<description>(2,3) key button</description>
+						<onup>123</onup>
+						<ondown>163</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="144">
+						<description>(2,4) key button</description>
+						<onup>124</onup>
+						<ondown>164</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="145">
+						<description>(2,5) key button</description>
+						<onup>125</onup>
+						<ondown>165</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="146">
+						<description>(2,6) key button</description>
+						<onup>126</onup>
+						<ondown>166</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="147">
+						<description>(2,7) key button</description>
+						<onup>127</onup>
+						<ondown>167</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="148">
+						<description>(2,8) key button</description>
+						<onup>128</onup>
+						<ondown>168</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="149">
+						<description>(2,9) key button</description>
+						<onup>129</onup>
+						<ondown>169</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="150">
+						<description>(2,10) key button</description>
+						<onup>130</onup>
+						<ondown>170</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="151">
+						<description>(2,11) key button</description>
+						<onup>131</onup>
+						<ondown>171</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="152">
+						<description>(2,12) key button</description>
+						<onup>132</onup>
+						<ondown>172</ondown>
+						<include>KeyboardKey</include>
+					</control>
+				</control>
+				<!-- 4th row -->
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<top>270</top>
+					<itemgap>6</itemgap>
+					<orientation>horizontal</orientation>
+					<onright>95200</onright>
+					<control type="button" id="160">
+						<description>(3,0) key button</description>
+						<onup>140</onup>
+						<ondown>304</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="161">
+						<description>(3,1) key button</description>
+						<onup>141</onup>
+						<ondown>303</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="162">
+						<description>(3,2) key button</description>
+						<onup>142</onup>
+						<ondown>302</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="163">
+						<description>(3,3) key button</description>
+						<onup>143</onup>
+						<ondown>32</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="164">
+						<description>(3,4) key button</description>
+						<onup>144</onup>
+						<ondown>32</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="165">
+						<description>(3,5) key button</description>
+						<onup>145</onup>
+						<ondown>32</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="166">
+						<description>(3,6) key button</description>
+						<onup>146</onup>
+						<ondown>32</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="167">
+						<description>(3,7) key button</description>
+						<onup>147</onup>
+						<ondown>305</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="168">
+						<description>(3,8) key button</description>
+						<onup>148</onup>
+						<ondown>306</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="169">
+						<description>(3,9) key button</description>
+						<onup>149</onup>
+						<ondown>8</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="170">
+						<description>(3,10) key button</description>
+						<onup>150</onup>
+						<ondown>110</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="171">
+						<description>(3,11) key button</description>
+						<onup>151</onup>
+						<ondown>111</ondown>
+						<include>KeyboardKey</include>
+					</control>
+					<control type="button" id="172">
+						<description>(3,12) key button</description>
+						<onup>152</onup>
+						<ondown>112</ondown>
+						<include>KeyboardKey</include>
+					</control>
+				</control>
+				<!-- 5th row -->
+				<control type="grouplist">
+					<left>71</left>
+					<width>1372</width>
+					<top>378</top>
+					<itemgap>6</itemgap>
+					<orientation>horizontal</orientation>
+					<onright>95200</onright>
+					<control type="radiobutton" id="304">
+						<description>Symbols button</description>
+						<width>120</width>
+						<height>84</height>
+						<onup>160</onup>
+						<ondown>100</ondown>
+						<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+						<texturenofocus />
+						<textureradioonfocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/letters.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/letters.png</textureradioonnofocus>
+						<textureradioofffocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/accents.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/accents.png</textureradiooffnofocus>
+						<radioposx>32l</radioposx>
+						<radiowidth>56</radiowidth>
+						<radioheight>36</radioheight>
+					</control>
+					<control type="radiobutton" id="303">
+						<description>CAPS LOCK button</description>
+						<width>120</width>
+						<height>84</height>
+						<onup>161</onup>
+						<ondown>101</ondown>
+						<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+						<texturenofocus />
+						<textureradioonfocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/capslock.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="$VAR[ThemeFocusHexVar]">icons/keyboard/capslock.png</textureradioonnofocus>
+						<textureradioofffocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/capslock.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/capslock.png</textureradiooffnofocus>
+						<radioposx>40</radioposx>
+						<radioposy>18</radioposy>
+						<radiowidth>42</radiowidth>
+						<radioheight>47</radioheight>
+					</control>
+					<control type="radiobutton" id="302">
+						<description>SHIFT button</description>
+						<width>120</width>
+						<height>84</height>
+						<onup>162</onup>
+						<ondown>102</ondown>
+						<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+						<texturenofocus />
+						<textureradioonfocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/shift.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="$VAR[ThemeFocusHexVar]">icons/keyboard/shift.png</textureradioonnofocus>
+						<textureradioofffocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/shift.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/shift.png</textureradiooffnofocus>
+						<radioposx>42</radioposx>
+						<radiowidth>36</radiowidth>
+						<radioheight>36</radioheight>
+					</control>
+					<control type="radiobutton" id="32">
+						<description>SPACE button</description>
+						<width>616</width>
+						<height>84</height>
+						<onup>164</onup>
+						<ondown>104</ondown>
+						<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+						<texturenofocus />
+						<textureradioonfocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/spacebar.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/spacebar.png</textureradioonnofocus>
+						<textureradioofffocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/spacebar.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/spacebar.png</textureradiooffnofocus>
+						<radioposx>144</radioposx>
+						<radiowidth>328</radiowidth>
+						<radioheight>8</radioheight>
+					</control>
+					<control type="radiobutton" id="305">
+						<description>previous button</description>
+						<width>120</width>
+						<height>84</height>
+						<ondown>107</ondown>
+						<onup>167</onup>
+						<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+						<texturenofocus />
+						<textureradioonfocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/arrowleft.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/arrowleft.png</textureradioonnofocus>
+						<textureradioofffocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/arrowleft.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/arrowleft.png</textureradiooffnofocus>
+						<radioposx>38</radioposx>
+						<radiowidth>36</radiowidth>
+						<radioheight>36</radioheight>
+					</control>
+					<control type="radiobutton" id="306">
+						<description>next button</description>
+						<width>120</width>
+						<height>84</height>
+						<ondown>108</ondown>
+						<onup>168</onup>
+						<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+						<texturenofocus />
+						<textureradioonfocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/arrowright.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/arrowright.png</textureradioonnofocus>
+						<textureradioofffocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/arrowright.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/arrowright.png</textureradiooffnofocus>
+						<radioposx>45</radioposx>
+						<radiowidth>36</radiowidth>
+						<radioheight>36</radioheight>
+					</control>
+					<control type="radiobutton" id="8">
+						<description>BACKSPACE button</description>
+						<width>120</width>
+						<height>84</height>
+						<onup>169</onup>
+						<ondown>109</ondown>
+						<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/button-fo.png</texturefocus>
+						<texturenofocus />
+						<textureradioonfocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/backspace.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/backspace.png</textureradioonnofocus>
+						<textureradioofffocus colordiffuse="$VAR[ThemeOnFocusTextHexVar]">icons/keyboard/backspace.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="$VAR[ThemeKbKeyTextHexVar]">icons/keyboard/backspace.png</textureradiooffnofocus>
+						<radioposx>31</radioposx>
+						<radiowidth>51</radiowidth>
+						<radioheight>36</radioheight>
+					</control>
+				</control>
+			</control>
+			<control type="grouplist" id="95200">
+				<bottom>0</bottom>
+				<height>460</height>
+				<centerleft>88%</centerleft>
+				<itemgap>dialogbuttons_itemgap</itemgap>
+				<onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">95200</onup>
+				<onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+				<ondown>95200</ondown>
+				<onleft>78500</onleft>
+				<onright>140</onright>
+				<width>350</width>
+				<orientation>vertical</orientation>
+				<include content="ConfirmButton">
+					<param name="id" value="300" />
+					<param name="width" value="350" />
+					<param name="onleft" value="78500" />
+					<param name="onright" value="140" />
+					<param name="label" value="$LOCALIZE[12321]" />
+					<param name="shape" value="$VAR[ThemeDlgBtnPrimaryShapeVar]" />
+					<param name="face" value="$VAR[ThemeDlgBtnPrimaryFaceHexVar]" />
+					<param name="textcolor" value="$VAR[ThemeDlgBtnPrimaryTextHexVar]" />
+				</include>
+				<include content="ConfirmButton">
+					<param name="id" value="301" />
+					<param name="width" value="350" />
+					<param name="onleft" value="78500" />
+					<param name="onright" value="140" />
+					<param name="label" value="$LOCALIZE[222]" />
+				</include>
+				<include content="ConfirmButton">
+					<param name="id" value="310" />
+					<param name="width" value="350" />
+					<param name="onleft" value="78500" />
+					<param name="onright" value="140" />
+					<param name="label" value="" />
+				</include>
+				<include content="ConfirmButton">
+					<param name="id" value="309" />
+					<param name="width" value="350" />
+					<param name="onleft" value="78500" />
+					<param name="onright" value="140" />
+					<param name="label" value="" />
+				</include>
+				<include content="ConfirmButton">
+					<param name="id" value="307" />
+					<param name="width" value="350" />
+					<param name="onleft" value="78500" />
+					<param name="onright" value="140" />
+					<param name="label" value="$LOCALIZE[1006]" />
+				</include>
+			</control>
+			<control type="panel" id="9010">
+				<centerleft>50%</centerleft>
+				<bottom>490</bottom>
+				<width>1500</width>
+				<height>200</height>
+				<scrolltime tween="cubic" easing="out">500</scrolltime>
+				<orientation>vertical</orientation>
+				<onleft>9010</onleft>
+				<onright>9010</onright>
+				<onup>noop</onup>
+				<ondown>105</ondown>
+				<visible>!Control.IsVisible(313)</visible>
+				<itemlayout width="500" height="60">
+					<control type="image">
+						<left>10</left>
+						<top>0</top>
+						<width>480</width>
+						<height>50</height>
+						<texture colordiffuse="$VAR[ThemeKbKeyHexVar]">colors/white.png</texture>
+					</control>
+					<control type="label">
+						<textoffsetx>30</textoffsetx>
+						<top>0</top>
+						<width>500</width>
+						<height>50</height>
+						<label>$INFO[ListItem.Label]</label>
+						<include>ThemeFont12</include>
+						<textcolor>$VAR[ThemeKbKeyTextHexVar]</textcolor>
+						<aligny>center</aligny>
+					</control>
+				</itemlayout>
+				<focusedlayout width="500" height="60">
+					<control type="group">
+						<control type="image">
+							<left>10</left>
+							<top>0</top>
+							<width>480</width>
+							<height>50</height>
+							<texture colordiffuse="$VAR[ThemeKbKeyHexVar]">colors/white.png</texture>
+						</control>
+						<control type="image">
+							<left>10</left>
+							<width>480</width>
+							<height>50</height>
+							<texture colordiffuse="$VAR[ThemeFocusHexVar]">colors/grey.png</texture>
+							<include>Animation_FocusTextureFade</include>
+						</control>
+						<control type="label">
+							<textoffsetx>30</textoffsetx>
+							<top>0</top>
+							<width>500</width>
+							<height>50</height>
+							<label>$INFO[ListItem.Label]</label>
+							<include>ThemeFont12</include>
+							<textcolor>$VAR[ThemeOnFocusTextHexVar]</textcolor>
+							<aligny>center</aligny>
+						</control>
+					</control>
+				</focusedlayout>
+				<content>$VAR[AutoCompletionContentVar]</content>
+			</control>
+			<control type="label" id="313">
+				<centerleft>50%</centerleft>
+				<bottom>590</bottom>
+				<width>1480</width>
+				<height>90</height>
+				<include>ThemeFont37</include>
+				<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+				<aligny>center</aligny>
+			</control>
+			<control type="group">
+				<visible>Control.IsVisible(313)</visible>
+				<control type="image">
+					<centerleft>50%</centerleft>
+					<bottom>590</bottom>
+					<width>1560</width>
+					<height>90</height>
+					<texture border="40">$VAR[ThemeEditNoFocusPathVar]</texture>
+				</control>
+				<control type="image">
+					<centerleft>50%</centerleft>
+					<bottom>510</bottom>
+					<width>1560</width>
+					<height>90</height>
+					<texture border="40">$VAR[ThemeEditNoFocusPathVar]</texture>
+				</control>
+				<control type="label" id="314">
+					<centerleft>50%</centerleft>
+					<bottom>510</bottom>
+					<width>1480</width>
+					<height>90</height>
+					<include>ThemeFont37</include>
+					<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					<aligny>center</aligny>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

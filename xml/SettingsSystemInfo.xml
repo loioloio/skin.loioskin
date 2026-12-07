@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">105</defaultcontrol>
+	<controls>
+		<include>DefaultBackground</include>
+		<control type="multiimage">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<fadetime>600</fadetime>
+			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
+			<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+			<animation effect="fade" time="400">VisibleChange</animation>
+			<imagepath background="true" colordiffuse="bg_overlay">$INFO[Skin.String(HomeFanart.path)]settings$INFO[Skin.String(HomeFanart.ext)]</imagepath>
+			<visible>!Player.HasMedia + !String.IsEmpty(Skin.String(HomeFanart.path))</visible>
+		</control>
+		<control type="group">
+			<left>40</left>
+			<top>133</top>
+			<include>OpenClose_Right</include>
+			<control type="grouplist">
+				<visible>!Control.HasFocus(105)</visible>
+				<left>420</left>
+				<top>30</top>
+				<height>550</height>
+				<orientation>vertical</orientation>
+				<control type="label" id="2">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="3">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="4">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="5">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="6">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="7">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="8">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="9">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="10">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="11">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="12">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+				<control type="label" id="13">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>47</height>
+					<width>1400</width>
+					<font>Mono26</font>
+				</control>
+			</control>
+			<control type="textbox" id="30">
+				<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+				<left>420</left>
+				<right>50</right>
+				<top>30</top>
+				<bottom>347</bottom>
+				<pagecontrol>60</pagecontrol>
+				<autoscroll delay="5000" repeat="7500" time="5000">!Control.HasFocus(60)</autoscroll>
+			
+				<visible>!Control.HasFocus(105)</visible></control>
+			<control type="scrollbar" id="60">
+				<right>0</right>
+				<top>0</top>
+				<width>12</width>
+				<bottom>340</bottom>
+				<orientation>vertical</orientation>
+				<include condition="$EXP[theme_95]">ScrollbarBg_95</include>
+				<texturesliderbackground />
+				<animation effect="slide" end="6,0" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(60) + !$EXP[theme_95]">conditional</animation>
+				<onleft>9000</onleft>
+				<onright>9000</onright>
+				<visible>Control.IsVisible(30)</visible>
+				<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+				<animation effect="fade" start="0" end="100" delay="300" time="320">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+			</control>
+			<control type="image">
+				<left>380</left>
+				<top>-3</top>
+				<right>0</right>
+				<height>3</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]" border="2">dialogs/separator-grey.png</texture>
+			</control>
+			<control type="group" id="102">
+				<visible>!Control.HasFocus(105)</visible>
+				<description>System Info page that shows a QR code linking to https://kodi.tv/donate/</description>
+				<left>420</left>
+				<right>50</right>
+				<top>30</top>
+				<bottom>30</bottom>
+				<control type="textbox">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<height>110</height>
+					<label>$LOCALIZE[12397]</label>
+				</control>
+				<control type="multiimage" id="103">
+					<top>110</top>
+					<height>620</height>
+					<imagepath>special://xbmc/media/qr/kodilove/</imagepath>
+					<aspectratio>keep</aspectratio>
+					<timeperimage>5000</timeperimage>
+					<fadetime>1000</fadetime>
+					<randomize>false</randomize>
+				</control>
+				<control type="label">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<top>748</top>
+					<align>center</align>
+					<label>$LOCALIZE[12398]</label>
+				</control>
+			</control>						<control type="group" id="106">
+				<description>About loioskin, shown when the About button has focus</description>
+				<visible>Control.HasFocus(105)</visible>
+				<left>420</left>
+				<right>50</right>
+				<top>30</top>
+				<bottom>30</bottom>
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>900</width>
+					<height>60</height>
+					<include>ThemeFont30_title</include>
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<aligny>center</aligny>
+					<label>loioskin</label>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>100</top>
+					<width>160</width>
+					<height>46</height>
+					<include>ThemeFont12</include>
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<label>Versión</label>
+				</control>
+				<control type="label">
+					<left>226</left>
+					<top>100</top>
+					<width>1100</width>
+					<height>46</height>
+					<include>ThemeFont12</include>
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[SkinVersion]</label>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>156</top>
+					<width>160</width>
+					<height>46</height>
+					<include>ThemeFont12</include>
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<label>Creado por</label>
+				</control>
+				<control type="label">
+					<left>226</left>
+					<top>156</top>
+					<width>1100</width>
+					<height>46</height>
+					<include>ThemeFont12</include>
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<aligny>center</aligny>
+					<label>RubénSDFA1laberot</label>
+				</control>
+			</control>
+			
+		</control>
+		<control type="group">
+			<left>0</left>
+			<top>0</top>
+			<depth>DepthContentPanel</depth>
+			<include>OpenClose_Left</include>
+			<include content="ContentPanel">
+				<param name="width" value="480" />
+			</include>
+			<control type="grouplist" id="9000">
+				<left>0</left>
+				<top>130</top>
+				<width>420</width>
+				<height>100%</height>
+<control type="togglebutton" id="105">
+					<description>Button About loioskin</description>
+					<include content="DefaultSettingButtonRing">
+						<param name="height" value="85" />
+						<param name="textcolor" value="$VAR[ThemeNavTextHexVar]" />
+						<param name="disabledcolor" value="$VAR[ThemeSideDisabledTextHexVar]" />
+						<param name="focusedcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						<param name="ring" value="$EXP[ring_theme]" />
+					</include>
+					<width>420</width>
+					<label>Acerca de</label>
+					<altlabel>Acerca de</altlabel>
+					<onclick>ActivateWindow(1112)</onclick>
+				<altclick>ActivateWindow(1112)</altclick>
+				</control>				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<onright>60</onright>
+				<control type="togglebutton" id="95">
+					<description>Button Summary Values</description>
+					<include content="DefaultSettingButtonRing">
+						<param name="height" value="85" />
+						<param name="textcolor" value="$VAR[ThemeNavTextHexVar]" />
+						<param name="disabledcolor" value="$VAR[ThemeSideDisabledTextHexVar]" />
+						<param name="focusedcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						<param name="ring" value="$EXP[ring_theme]" />
+					</include>
+					<width>420</width>
+					<label>$LOCALIZE[20037]</label>
+				<altlabel>$LOCALIZE[20037]</altlabel>
+				</control>
+				<control type="togglebutton" id="94">
+					<description>Button Storage</description>
+					<include content="DefaultSettingButtonRing">
+						<param name="height" value="85" />
+						<param name="textcolor" value="$VAR[ThemeNavTextHexVar]" />
+						<param name="disabledcolor" value="$VAR[ThemeSideDisabledTextHexVar]" />
+						<param name="focusedcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						<param name="ring" value="$EXP[ring_theme]" />
+					</include>
+					<width>420</width>
+					<label>$LOCALIZE[13277]</label>
+				<altlabel>$LOCALIZE[13277]</altlabel>
+				</control>
+				<control type="togglebutton" id="96">
+					<description>Button Network</description>
+					<include content="DefaultSettingButtonRing">
+						<param name="height" value="85" />
+						<param name="textcolor" value="$VAR[ThemeNavTextHexVar]" />
+						<param name="disabledcolor" value="$VAR[ThemeSideDisabledTextHexVar]" />
+						<param name="focusedcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						<param name="ring" value="$EXP[ring_theme]" />
+					</include>
+					<width>420</width>
+					<label>$LOCALIZE[13279]</label>
+				<altlabel>$LOCALIZE[13279]</altlabel>
+				</control>
+				<control type="togglebutton" id="97">
+					<description>Button Video</description>
+					<include content="DefaultSettingButtonRing">
+						<param name="height" value="85" />
+						<param name="textcolor" value="$VAR[ThemeNavTextHexVar]" />
+						<param name="disabledcolor" value="$VAR[ThemeSideDisabledTextHexVar]" />
+						<param name="focusedcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						<param name="ring" value="$EXP[ring_theme]" />
+					</include>
+					<width>420</width>
+					<label>$LOCALIZE[13280]</label>
+				<altlabel>$LOCALIZE[13280]</altlabel>
+				</control>
+				<control type="togglebutton" id="98">
+					<description>Button Hardware</description>
+					<include content="DefaultSettingButtonRing">
+						<param name="height" value="85" />
+						<param name="textcolor" value="$VAR[ThemeNavTextHexVar]" />
+						<param name="disabledcolor" value="$VAR[ThemeSideDisabledTextHexVar]" />
+						<param name="focusedcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						<param name="ring" value="$EXP[ring_theme]" />
+					</include>
+					<width>420</width>
+					<label>$LOCALIZE[13281]</label>
+				<altlabel>$LOCALIZE[13281]</altlabel>
+				</control>
+				<control type="togglebutton" id="99">
+					<description>Button PVR</description>
+					<include content="DefaultSettingButtonRing">
+						<param name="height" value="85" />
+						<param name="textcolor" value="$VAR[ThemeNavTextHexVar]" />
+						<param name="disabledcolor" value="$VAR[ThemeSideDisabledTextHexVar]" />
+						<param name="focusedcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						<param name="ring" value="$EXP[ring_theme]" />
+					</include>
+					<width>420</width>
+					<label>$LOCALIZE[19191]</label>
+				<altlabel>$LOCALIZE[19191]</altlabel>
+				</control>
+				<control type="togglebutton" id="100">
+					<description>Button Privacy policy</description>
+					<include content="DefaultSettingButtonRing">
+						<param name="height" value="85" />
+						<param name="textcolor" value="$VAR[ThemeNavTextHexVar]" />
+						<param name="disabledcolor" value="$VAR[ThemeSideDisabledTextHexVar]" />
+						<param name="focusedcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						<param name="ring" value="$EXP[ring_theme]" />
+					</include>
+					<width>420</width>
+					<label>$LOCALIZE[12389]</label>
+				<altlabel>$LOCALIZE[12389]</altlabel>
+				</control>
+				<control type="togglebutton" id="101">
+					<description>Button "Thank you!"</description>
+					<include content="DefaultSettingButtonRing">
+						<param name="height" value="85" />
+						<param name="textcolor" value="$VAR[ThemeNavTextHexVar]" />
+						<param name="disabledcolor" value="$VAR[ThemeSideDisabledTextHexVar]" />
+						<param name="focusedcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						<param name="ring" value="$EXP[ring_theme]" />
+					</include>
+					<width>420</width>
+					<label>$LOCALIZE[12396]</label>
+				<altlabel>$LOCALIZE[12396]</altlabel>
+				</control>
+				
+			</control>
+		</control>
+		<include content="TopBar">
+			<param name="breadcrumbs_label" value="$LOCALIZE[130]" />
+			<param name="breadcrumbs_color" value="white" />
+			<param name="breadcrumbs_shadow" value="" />
+			<param name="breadcrumbs_font" value="ThemeFont30_title" />
+		</include>
+		<include>BottomBar</include>
+		<control type="group" id="104">
+			<bottom>0</bottom>
+			<left>40</left>
+			<height>370</height>
+			<include>OpenClose_Right</include>
+			<control type="image">
+				<left>380</left>
+				<top>30</top>
+				<right>0</right>
+				<height>3</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]" border="2">dialogs/separator-grey.png</texture>
+			</control>
+			<control type="grouplist">
+				<left>420</left>
+				<orientation>vertical</orientation>
+				<control type="label">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<description>Memory Text</description>
+					<width>auto</width>
+					<height>80</height>
+					<label>$LOCALIZE[31030]: $INFO[system.memory(used)] [B]/[/B] $INFO[system.memory(total)] [B]-[/B] $INFO[system.memory(used.percent)]</label>
+					<aligny>top</aligny>
+					<textoffsety>40</textoffsety>
+					<shadowcolor>$VAR[ThemeInfoBodyShadowVar]</shadowcolor>
+					<include>ThemeFont12</include>
+				</control>
+				<control type="progress">
+					<description>Memory BAR</description>
+					<width>730</width>
+					<height>16</height>
+					<info>system.memory(used)</info>
+				</control>
+				<control type="label">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<description>CPU Text</description>
+					<width>auto</width>
+					<height>40</height>
+					<label>$LOCALIZE[13271] $INFO[System.CPUUsage]</label>
+					<aligny>center</aligny>
+					<shadowcolor>$VAR[ThemeInfoBodyShadowVar]</shadowcolor>
+					<include>ThemeFont12</include>
+					<visible>System.SupportsCPUUsage</visible>
+				</control>
+				<control type="progress">
+					<description>CPU BAR</description>
+					<width>730</width>
+					<height>16</height>
+					<info>System.CPUUsage</info>
+					<visible>System.SupportsCPUUsage</visible>
+				</control>
+			</control>
+			<control type="group">
+				<animation effect="slide" end="0,-55" time="0" condition="!System.SupportsCPUUsage">Conditional</animation>
+				<control type="label">
+					<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+					<top>155</top>
+					<left>420</left>
+					<width>auto</width>
+					<height>50</height>
+					<aligny>bottom</aligny>
+					<textoffsety>10</textoffsety>
+					<label>$LOCALIZE[31031]:</label>
+					<shadowcolor>$VAR[ThemeInfoBodyShadowVar]</shadowcolor>
+					<include>ThemeFont25_title</include>
+				</control>
+				<control type="grouplist">
+					<description>Kodi build version</description>
+					<itemgap>10</itemgap>
+					<top>200</top>
+					<left>420</left>
+					<width>820</width>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+						<description>Build label</description>
+						<width>auto</width>
+						<height>40</height>
+						<include>ThemeFont12</include>
+						<label>$LOCALIZE[144]</label>
+						<shadowcolor>$VAR[ThemeInfoBodyShadowVar]</shadowcolor>
+					</control>
+					<control type="label">
+						<description>Kodi Build Version</description>
+						<width>auto</width>
+						<height>40</height>
+						<include>ThemeFont12</include>
+						<label>$INFO[System.BuildVersionShort]$INFO[System.BuildVersionCode, (,)]</label>
+						<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+						<shadowcolor>$VAR[ThemeInfoBodyShadowVar]</shadowcolor>
+					</control>
+				</control>
+				<control type="grouplist">
+					<description>Git version</description>
+					<itemgap>10</itemgap>
+					<top>235</top>
+					<left>420</left>
+					<width>820</width>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+						<description>Git label</description>
+						<width>auto</width>
+						<height>40</height>
+						<include>ThemeFont12</include>
+						<label>Git:</label>
+						<shadowcolor>$VAR[ThemeInfoBodyShadowVar]</shadowcolor>
+					</control>
+					<control type="label">
+						<description>Git version</description>
+						<width>auto</width>
+						<height>40</height>
+						<include>ThemeFont12</include>
+						<label>$INFO[System.BuildVersionGit]</label>
+						<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+						<shadowcolor>$VAR[ThemeInfoBodyShadowVar]</shadowcolor>
+					</control>
+				</control>
+				<control type="grouplist">
+					<description>Build date</description>
+					<itemgap>10</itemgap>
+					<top>270</top>
+					<left>420</left>
+					<width>820</width>
+					<orientation>horizontal</orientation>
+					<control type="label">
+						<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+						<description>kodi Compiled Text</description>
+						<width>auto</width>
+						<height>40</height>
+						<include>ThemeFont12</include>
+						<label>$LOCALIZE[174]</label>
+						<shadowcolor>$VAR[ThemeInfoBodyShadowVar]</shadowcolor>
+					</control>
+					<control type="label" id="53">
+						<description>Kodi Build Date</description>
+						<width>auto</width>
+						<height>40</height>
+						<include>ThemeFont12</include>
+						<textcolor>$VAR[ThemeInfoBodyTextHexVar]</textcolor>
+						<shadowcolor>$VAR[ThemeInfoBodyShadowVar]</shadowcolor>
+					</control>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

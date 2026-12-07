@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Bloques por tema de las plantillas de lista. Cada elemento llevaba una copia de los controles de los
+	     siete temas y la ocultaba con <visible>. El include condicional se resuelve al cargar la ventana y el
+	     tema solo cambia con ReloadSkin, asi que solo se crean los controles del tema activo. -->
+	<include name="ViewThemeListFocusBar">
+		<param name="visible">true</param>
+		<param name="left">0</param>
+		<param name="right">0</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<bottom>0</bottom>
+				<texture border="8" colordiffuse="$VAR[ThemeListFocusTintVar]">$VAR[ThemeViewFocusPathVar]</texture>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewThemeListFocusBarMac">
+		<param name="visible">true</param>
+		<param name="left">32</param>
+		<param name="right">12</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<bottom>0</bottom>
+				<texture border="8" colordiffuse="$VAR[ThemeListFocusTintVar]">$VAR[ThemeViewFocusPathVar]</texture>
+				<visible>!$EXP[mac_addons_dark] + $PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewThemeListFocusBarMacDark">
+		<param name="visible">true</param>
+		<param name="left">12</param>
+		<param name="right">24</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>4</top>
+				<bottom>4</bottom>
+				<texture border="22">windows/mac-glass-focus-r.png</texture>
+				<visible>$EXP[mac_addons_dark] + $PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Indicador de acento de la fila con foco: version por tema de ListFocusPill, que ahora es un alias
+	     a este include. -->
+	<include name="ViewThemeListFocusPill">
+		<param name="visible">true</param>
+		<param name="fade">false</param>
+		<definition>
+			<include content="ViewThemeListFocusPillLinux" condition="$EXP[theme_linux]">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="fade" value="$PARAM[fade]" />
+			</include>
+			<include content="ViewThemeListFocusPillWin11" condition="$EXP[theme_win11]">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="fade" value="$PARAM[fade]" />
+			</include>
+		</definition>
+	</include>
+	<include name="ViewThemeListFocusPillLinux">
+		<param name="visible">true</param>
+		<param name="fade">false</param>
+		<definition>
+			<!-- Linux: la fila de foco es transparente (ThemeListFocusPathVar) y el hover es esta pastilla con margen y más curva. -->
+			<control type="image">
+				<left>10</left>
+				<right>10</right>
+				<top>4</top>
+				<bottom>4</bottom>
+				<texture border="14">windows/linux-row-pill.png</texture>
+				<animation effect="fade" start="100" end="50" time="40" condition="$PARAM[fade]">Conditional</animation>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewThemeListFocusPillWin11">
+		<param name="visible">true</param>
+		<param name="fade">false</param>
+		<definition>
+			<!-- Win11: igual que Linux pero con el marco blanco de la fila; el acento de abajo queda dentro de la pastilla (left 14). -->
+			<control type="image">
+				<left>6</left>
+				<right>6</right>
+				<top>3</top>
+				<bottom>3</bottom>
+				<texture border="8" colordiffuse="$VAR[Win11ControlTintVar]">windows/win11-row-pill.png</texture>
+				<animation effect="fade" start="100" end="50" time="40" condition="$PARAM[fade]">Conditional</animation>
+				<visible>!$EXP[addons_dark] + $PARAM[visible]</visible>
+			</control>
+			<control type="image">
+				<left>14</left>
+				<centertop>50%</centertop>
+				<width>3</width>
+				<height>16</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">colors/white.png</texture>
+				<visible>!$EXP[addons_dark] + $PARAM[visible]</visible>
+			</control>
+			<!-- Win11 sobre la caja oscura de add-ons: pastilla clara al 10 % y el acento del modo oscuro de Ventanitas (60CDFF). -->
+			<control type="image">
+				<left>6</left>
+				<right>6</right>
+				<top>3</top>
+				<bottom>3</bottom>
+				<texture border="8">windows/win11-row-pill-dark.png</texture>
+				<animation effect="fade" start="100" end="50" time="40" condition="$PARAM[fade]">Conditional</animation>
+				<visible>$EXP[addons_dark] + $PARAM[visible]</visible>
+			</control>
+			<control type="image">
+				<left>14</left>
+				<centertop>50%</centertop>
+				<width>3</width>
+				<height>16</height>
+				<texture colordiffuse="FF60CDFF">colors/white.png</texture>
+				<visible>$EXP[addons_dark] + $PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Ficha musical de las vistas 500 y 54. La original (InfoWallMusicLayout) no se toca porque tambien la usan
+	     Home, Includes_Home y View_51_Poster; esta es la misma con los bloques por tema. -->
+	<include name="ViewThemeInfoWallMusicMac">
+		<param name="fallback_image">$VAR[ThemeDefaultDefaultFolderVar]</param>
+		<param name="focused">false</param>
+		<param name="tcolor">$VAR[ThemeFichaTextHexVar]</param>
+		<param name="main_label">$INFO[ListItem.Artist]</param>
+		<param name="sub_label">$INFO[ListItem.Title]</param>
+		<param name="single_label">$VAR[AddonLabelPlainVar]</param>
+		<definition>
+			<!-- Manzana: tarjetas de vidrio translucido, redondeadas y separadas (14 px de margen en cada lado),
+			     casi cuadradas (288x318); la seleccionada en azul de vidrio. En la zona de add-ons, humo oscuro. -->
+			<control type="image">
+				<left>14</left>
+				<top>8</top>
+				<width>288</width>
+				<height>318</height>
+				<texture border="22" colordiffuse="$VAR[MacSurfaceTintVar]">windows/mac-glass-r.png</texture>
+				<visible>!$EXP[mac_addons_dark]</visible>
+			</control>
+			<control type="image">
+				<left>14</left>
+				<top>8</top>
+				<width>288</width>
+				<height>318</height>
+				<texture border="22">windows/mac-glass-dark-r.png</texture>
+				<visible>$EXP[mac_addons_dark]</visible>
+			</control>
+			<control type="image">
+				<left>14</left>
+				<top>8</top>
+				<width>288</width>
+				<height>318</height>
+				<texture border="22">windows/mac-glass-focus-r.png</texture>
+				<visible>$PARAM[focused]</visible>
+			</control>
+			<control type="group">
+				<left>38</left>
+				<top>24</top>
+				<width>240</width>
+				<height>230</height>
+				<visible>$EXP[iconos_fondo_claro] + !String.StartsWith(ListItem.Icon,Default)</visible>
+				<control type="image">
+					<left>-2</left>
+					<top>-2</top>
+					<right>-2</right>
+					<bottom>-2</bottom>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="50000000">$VAR[InfoWallThumbVar]</texture>
+				</control>
+			</control>
+			<control type="image">
+				<left>38</left>
+				<top>24</top>
+				<width>240</width>
+				<height>230</height>
+				<texture fallback="$PARAM[fallback_image]" background="true">$VAR[InfoWallThumbVar]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<!-- Fuente fija: en textbox $VAR desalinea el centrado vertical -->
+			<control type="textbox">
+				<left>28</left>
+				<top>254</top>
+				<width>262</width>
+				<height>68</height>
+				<font>font12_mac</font>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textcolor>$PARAM[tcolor]</textcolor>
+				<label>$PARAM[single_label]</label>
+				<visible>!String.IsEqual(ListItem.DBType,album)</visible>
+			</control>
+			<!-- Manzana: la tarjeta es 54 px mas corta, las dos lineas del album suben con ella. -->
+			<control type="group">
+				<visible>String.IsEqual(ListItem.DBType,album)</visible>
+				<top>-48</top>
+				<control type="label">
+					<left>29</left>
+					<top>306</top>
+					<width>260</width>
+					<label>$PARAM[sub_label]</label>
+					<include>ThemeFont10</include>
+					<textcolor>$PARAM[tcolor]</textcolor>
+					<scroll>$PARAM[focused]</scroll>
+					<align>center</align>
+				</control>
+				<control type="label">
+					<left>29</left>
+					<top>338</top>
+					<width>260</width>
+					<label>$PARAM[main_label]</label>
+					<include>ThemeFont12</include>
+					<textcolor>$PARAM[tcolor]</textcolor>
+					<scroll>$PARAM[focused]</scroll>
+					<align>center</align>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewThemeInfoWallMusicCard">
+		<param name="fallback_image">$VAR[ThemeDefaultDefaultFolderVar]</param>
+		<param name="focused">false</param>
+		<param name="card_h">378</param>
+		<param name="img_h">270</param>
+		<definition>
+			<control type="image">
+				<left>6</left>
+				<top>4</top>
+				<width>304</width>
+				<height>$PARAM[card_h]</height>
+				<texture border="8">$VAR[ThemeViewPathVar]</texture>
+			</control>
+			<control type="image">
+				<left>6</left>
+				<top>4</top>
+				<width>304</width>
+				<height>$PARAM[card_h]</height>
+				<texture border="8" colordiffuse="$VAR[ThemeListFocusTintVar]">$VAR[ThemeCardFocusPathVar]</texture>
+				<visible>$PARAM[focused]</visible>
+			</control>
+			<control type="group">
+				<left>28</left>
+				<top>20</top>
+				<width>260</width>
+				<height>$PARAM[img_h]</height>
+				<visible>$EXP[iconos_fondo_claro] + !String.StartsWith(ListItem.Icon,Default)</visible>
+				<control type="image">
+					<left>-2</left>
+					<top>-2</top>
+					<right>-2</right>
+					<bottom>-2</bottom>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="50000000">$VAR[InfoWallThumbVar]</texture>
+				</control>
+			</control>
+			<control type="image">
+				<left>28</left>
+				<top>20</top>
+				<width>260</width>
+				<height>$PARAM[img_h]</height>
+				<texture fallback="$PARAM[fallback_image]" background="true">$VAR[InfoWallThumbVar]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewThemeInfoWallMusicWin10">
+		<param name="fallback_image">$VAR[ThemeDefaultDefaultFolderVar]</param>
+		<param name="focused">false</param>
+		<param name="card_h">378</param>
+		<param name="img_h">270</param>
+		<definition>
+			<!-- Ventanitas 10: baldosa plana de Inicio (sin marco), con el borde blanco de 2 px al enfocar como las baldosas reales; el icono ocupa casi todo el ancho. -->
+			<control type="image">
+				<left>6</left>
+				<top>4</top>
+				<width>304</width>
+				<height>$PARAM[card_h]</height>
+				<texture border="4">windows/win10-ficha.png</texture>
+			</control>
+			<control type="image">
+				<left>6</left>
+				<top>4</top>
+				<width>304</width>
+				<height>$PARAM[card_h]</height>
+				<texture border="4">windows/win10-ficha-fo.png</texture>
+				<visible>$PARAM[focused]</visible>
+			</control>
+			<control type="image">
+				<left>14</left>
+				<top>12</top>
+				<width>288</width>
+				<height>$PARAM[img_h]</height>
+				<texture fallback="$PARAM[fallback_image]" background="true">$VAR[InfoWallThumbVar]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewThemeInfoWallMusicWin11">
+		<param name="fallback_image">$VAR[ThemeDefaultDefaultFolderVar]</param>
+		<param name="focused">false</param>
+		<param name="tcolor">$VAR[ThemeFichaTextHexVar]</param>
+		<param name="single_label">$VAR[AddonLabelPlainVar]</param>
+		<param name="card_h">378</param>
+		<param name="txt_top">306</param>
+		<definition>
+			<!-- Ventanitas 11: tarjeta con sombra suave y mascara de redondeo segun dimensiones de miniatura (270 px en vistas, 230 px en Home). -->
+			<control type="image">
+				<left>0</left>
+				<top>-4</top>
+				<width>300</width>
+				<height>$PARAM[card_h]</height>
+				<texture border="24" colordiffuse="$VAR[Win11CardTintVar]">windows/win11-ficha.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>-4</top>
+				<width>300</width>
+				<height>$PARAM[card_h]</height>
+				<texture border="24">windows/win11-ficha-fo$VAR[Win11DarkSfxVar].png</texture>
+				<visible>$PARAM[focused]</visible>
+			</control>
+			<control type="group">
+				<left>30</left>
+				<top>26</top>
+				<width>240</width>
+				<height>240</height>
+				<visible>!Window.IsActive(home) + $EXP[iconos_fondo_claro] + !String.StartsWith(ListItem.Icon,Default)</visible>
+				<control type="image">
+					<left>-2</left>
+					<top>-2</top>
+					<right>-2</right>
+					<bottom>-2</bottom>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="50000000" diffuse="windows/win11-ficha-mask-270.png">$VAR[InfoWallThumbVar]</texture>
+				</control>
+			</control>
+			<control type="image">
+				<left>30</left>
+				<top>26</top>
+				<width>240</width>
+				<height>240</height>
+				<texture fallback="$PARAM[fallback_image]" background="true" diffuse="windows/win11-ficha-mask-270.png">$VAR[InfoWallThumbVar]</texture>
+				<aspectratio>keep</aspectratio>
+				<visible>!Window.IsActive(home)</visible>
+			</control>
+			<control type="group">
+				<left>50</left>
+				<top>26</top>
+				<width>200</width>
+				<height>200</height>
+				<visible>Window.IsActive(home) + $EXP[iconos_fondo_claro] + !String.StartsWith(ListItem.Icon,Default)</visible>
+				<control type="image">
+					<left>-2</left>
+					<top>-2</top>
+					<right>-2</right>
+					<bottom>-2</bottom>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="50000000" diffuse="windows/win11-ficha-mask-230.png">$VAR[InfoWallThumbVar]</texture>
+				</control>
+			</control>
+			<control type="image">
+				<left>50</left>
+				<top>26</top>
+				<width>200</width>
+				<height>200</height>
+				<texture fallback="$PARAM[fallback_image]" background="true" diffuse="windows/win11-ficha-mask-230.png">$VAR[InfoWallThumbVar]</texture>
+				<aspectratio>keep</aspectratio>
+				<visible>Window.IsActive(home)</visible>
+			</control>
+			<control type="group">
+				<top>-28</top>
+				<control type="textbox">
+					<left>30</left>
+					<top>$PARAM[txt_top]</top>
+					<width>240</width>
+					<height>72</height>
+					<font>font12_win11_n</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>$PARAM[tcolor]</textcolor>
+					<label>$PARAM[single_label]</label>
+					<visible>!String.IsEqual(ListItem.DBType,album)</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewThemeInfoWallMusicText">
+		<param name="tcolor">$VAR[ThemeFichaTextHexVar]</param>
+		<param name="single_label">$VAR[AddonLabelPlainVar]</param>
+		<param name="txt_top">306</param>
+		<param name="font">font12</param>
+		<definition>
+			<control type="textbox">
+				<left>28</left>
+				<top>$PARAM[txt_top]</top>
+				<width>262</width>
+				<height>72</height>
+				<font>$PARAM[font]</font>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textcolor>$PARAM[tcolor]</textcolor>
+				<label>$PARAM[single_label]</label>
+				<visible>!String.IsEqual(ListItem.DBType,album)</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewThemeInfoWallMusicAlbum">
+		<param name="focused">false</param>
+		<param name="tcolor">$VAR[ThemeFichaTextHexVar]</param>
+		<param name="main_label">$INFO[ListItem.Artist]</param>
+		<param name="sub_label">$INFO[ListItem.Title]</param>
+		<definition>
+			<control type="group">
+				<visible>String.IsEqual(ListItem.DBType,album)</visible>
+				<control type="label">
+					<left>29</left>
+					<top>306</top>
+					<width>260</width>
+					<label>$PARAM[sub_label]</label>
+					<include>ThemeFont10</include>
+					<textcolor>$PARAM[tcolor]</textcolor>
+					<scroll>$PARAM[focused]</scroll>
+					<align>center</align>
+				</control>
+				<control type="label">
+					<left>29</left>
+					<top>338</top>
+					<width>260</width>
+					<label>$PARAM[main_label]</label>
+					<include>ThemeFont12</include>
+					<textcolor>$PARAM[tcolor]</textcolor>
+					<scroll>$PARAM[focused]</scroll>
+					<align>center</align>
+				</control>
+			</control>
+		</definition>
+	</include>
+</includes>

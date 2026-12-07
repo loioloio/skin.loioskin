@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dialogo 1114: reordenacion del Inicio (slots HomeOrder_0..20 para botones base y accesos custom). -->
+<window type="dialog" id="1114">
+	<defaultcontrol always="true">9100</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_0,movies)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_1,tvshows)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_2,music)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_3,video)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_4,weather)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_5,addons)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_6,favorites)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_7,disc)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_8,musicvideos)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_9,livetv)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_10,radio)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_11,games)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + !Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_12,pictures)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_0,tvshows)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_1,music)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_2,video)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_3,weather)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_4,disc)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_5,musicvideos)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_6,livetv)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_7,radio)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_8,pictures)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_9,games)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_10,movies)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_11,addons)</onload>
+	<onload condition="!Skin.HasSetting(home_order_custom) + Skin.HasSetting(home_list_mode)">Skin.SetString(HomeOrder_12,favorites)</onload>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>1560</width>
+			<height>940</height>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="1560" />
+				<param name="height" value="940" />
+				<param name="header_label" value="Reordenar botones del Inicio" />
+				<param name="header_id" value="2" />
+			</include>
+			<!-- Caja de la lista: superficie de vista del tema, como la de Añadir fuente. 14 filas de 60 px, que son los botones de fabrica. -->
+			<control type="image">
+				<left>30</left>
+				<top>100</top>
+				<width>800</width>
+				<height>800</height>
+				<texture border="8">$VAR[ThemeViewPathVar]</texture>
+			</control>
+			<control type="list" id="9100">
+				<left>40</left>
+				<top>110</top>
+				<width>760</width>
+				<height>780</height>
+				<onleft>9100</onleft>
+				<onright>9101</onright>
+				<onup>9100</onup>
+				<ondown>9100</ondown>
+				<pagecontrol>9107</pagecontrol>
+				<scrolltime>200</scrolltime>
+				<itemlayout height="60" width="760">
+					<control type="image">
+						<left>14</left>
+						<top>8</top>
+						<width>44</width>
+						<height>44</height>
+						<texture>$VAR[HomeThumbVar]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>78</left>
+						<width>670</width>
+						<height>60</height>
+						<aligny>center</aligny>
+						<include>ThemeFont13</include>
+						<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+						<label>$VAR[HomeLabelVar]$VAR[HomeHiddenVar]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout height="60" width="760">
+					<control type="image">
+						<width>760</width>
+						<height>60</height>
+						<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+						<animation effect="fade" start="100" end="45" time="40" condition="!Control.HasFocus(9100)">Conditional</animation>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>8</top>
+						<width>44</width>
+						<height>44</height>
+						<texture>$VAR[HomeThumbVar]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>78</left>
+						<width>670</width>
+						<height>60</height>
+						<aligny>center</aligny>
+						<include>ThemeFont13</include>
+						<textcolor>$VAR[ThemeOnFocusTextHexVar]</textcolor>
+						<label>$VAR[HomeLabelVar]$VAR[HomeHiddenVar]</label>
+					</control>
+				</focusedlayout>
+				<content>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_0)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_0))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_1)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_1))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_2)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_2))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_3)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_3))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_4)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_4))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_5)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_5))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_6)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_6))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_7)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_7))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_8)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_8))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_9)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_9))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_10)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_10))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_11)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_11))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_12)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_12))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_13)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_13))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_14)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_14))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_15)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_15))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_16)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_16))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_17)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_17))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_18)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_18))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_19)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_19))</visible></item>
+					<item><property name="id">$INFO[Skin.String(HomeOrder_20)]</property><visible>!String.IsEmpty(Skin.String(HomeOrder_20))</visible></item>
+				</content>
+			</control>
+			<include content="PadButtonFace"><param name="id" value="9101" /><param name="left" value="870" /><param name="top" value="100" /><param name="width" value="660" /><param name="height" value="80" /></include>
+			<control type="button" id="9101">
+				<left>870</left>
+				<top>100</top>
+				<width>660</width>
+				<height>80</height>
+				<label>Subir</label>
+				<include>PadButtonLook</include>
+				<onleft>9100</onleft>
+				<onright>9101</onright>
+				<onup>9104</onup>
+				<ondown>9102</ondown>
+				<onclick condition="Integer.IsGreater(Container(9100).CurrentItem,1)">Skin.SetBool(home_order_custom)</onclick>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,2)" /><param name="a" value="1" /><param name="b" value="0" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,3)" /><param name="a" value="2" /><param name="b" value="1" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,4)" /><param name="a" value="3" /><param name="b" value="2" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,5)" /><param name="a" value="4" /><param name="b" value="3" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,6)" /><param name="a" value="5" /><param name="b" value="4" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,7)" /><param name="a" value="6" /><param name="b" value="5" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,8)" /><param name="a" value="7" /><param name="b" value="6" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,9)" /><param name="a" value="8" /><param name="b" value="7" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,10)" /><param name="a" value="9" /><param name="b" value="8" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,11)" /><param name="a" value="10" /><param name="b" value="9" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,12)" /><param name="a" value="11" /><param name="b" value="10" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,13)" /><param name="a" value="12" /><param name="b" value="11" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,14)" /><param name="a" value="13" /><param name="b" value="12" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,15)" /><param name="a" value="14" /><param name="b" value="13" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,16)" /><param name="a" value="15" /><param name="b" value="14" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,17)" /><param name="a" value="16" /><param name="b" value="15" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,18)" /><param name="a" value="17" /><param name="b" value="16" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,19)" /><param name="a" value="18" /><param name="b" value="17" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,20)" /><param name="a" value="19" /><param name="b" value="18" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,21)" /><param name="a" value="20" /><param name="b" value="19" /></include>
+				<onclick condition="Integer.IsGreater(Container(9100).CurrentItem,1)">Control.Move(9100,-1)</onclick>
+			</control>
+			<include content="PadButtonFace"><param name="id" value="9102" /><param name="left" value="870" /><param name="top" value="194" /><param name="width" value="660" /><param name="height" value="80" /></include>
+			<control type="button" id="9102">
+				<left>870</left>
+				<top>194</top>
+				<width>660</width>
+				<height>80</height>
+				<label>Bajar</label>
+				<include>PadButtonLook</include>
+				<onleft>9100</onleft>
+				<onright>9102</onright>
+				<onup>9101</onup>
+				<ondown>9105</ondown>
+				<onclick condition="Integer.IsLess(Container(9100).CurrentItem,Container(9100).NumItems)">Skin.SetBool(home_order_custom)</onclick>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,1) + !String.IsEmpty(Skin.String(HomeOrder_1))" /><param name="a" value="0" /><param name="b" value="1" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,2) + !String.IsEmpty(Skin.String(HomeOrder_2))" /><param name="a" value="1" /><param name="b" value="2" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,3) + !String.IsEmpty(Skin.String(HomeOrder_3))" /><param name="a" value="2" /><param name="b" value="3" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,4) + !String.IsEmpty(Skin.String(HomeOrder_4))" /><param name="a" value="3" /><param name="b" value="4" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,5) + !String.IsEmpty(Skin.String(HomeOrder_5))" /><param name="a" value="4" /><param name="b" value="5" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,6) + !String.IsEmpty(Skin.String(HomeOrder_6))" /><param name="a" value="5" /><param name="b" value="6" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,7) + !String.IsEmpty(Skin.String(HomeOrder_7))" /><param name="a" value="6" /><param name="b" value="7" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,8) + !String.IsEmpty(Skin.String(HomeOrder_8))" /><param name="a" value="7" /><param name="b" value="8" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,9) + !String.IsEmpty(Skin.String(HomeOrder_9))" /><param name="a" value="8" /><param name="b" value="9" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,10) + !String.IsEmpty(Skin.String(HomeOrder_10))" /><param name="a" value="9" /><param name="b" value="10" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,11) + !String.IsEmpty(Skin.String(HomeOrder_11))" /><param name="a" value="10" /><param name="b" value="11" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,12) + !String.IsEmpty(Skin.String(HomeOrder_12))" /><param name="a" value="11" /><param name="b" value="12" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,13) + !String.IsEmpty(Skin.String(HomeOrder_13))" /><param name="a" value="12" /><param name="b" value="13" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,14) + !String.IsEmpty(Skin.String(HomeOrder_14))" /><param name="a" value="13" /><param name="b" value="14" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,15) + !String.IsEmpty(Skin.String(HomeOrder_15))" /><param name="a" value="14" /><param name="b" value="15" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,16) + !String.IsEmpty(Skin.String(HomeOrder_16))" /><param name="a" value="15" /><param name="b" value="16" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,17) + !String.IsEmpty(Skin.String(HomeOrder_17))" /><param name="a" value="16" /><param name="b" value="17" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,18) + !String.IsEmpty(Skin.String(HomeOrder_18))" /><param name="a" value="17" /><param name="b" value="18" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,19) + !String.IsEmpty(Skin.String(HomeOrder_19))" /><param name="a" value="18" /><param name="b" value="19" /></include>
+				<include content="HomeOrderSwap"><param name="cond" value="Integer.IsEqual(Container(9100).CurrentItem,20) + !String.IsEmpty(Skin.String(HomeOrder_20))" /><param name="a" value="19" /><param name="b" value="20" /></include>
+				<onclick condition="Integer.IsLess(Container(9100).CurrentItem,Container(9100).NumItems)">Control.Move(9100,1)</onclick>
+			</control>
+			<include content="PadButton">
+				<param name="id" value="9105" />
+				<param name="label" value="Añadir add-on o favorito" />
+				<param name="font" value="ThemeFont25_title" />
+				<param name="width" value="660" />
+				<param name="height" value="80" />
+				<param name="left" value="870" />
+				<param name="top" value="310" />
+				<param name="onclick" value="ActivateWindow(1115)" />
+				<param name="onup" value="9102" />
+				<param name="ondown" value="9106" />
+				<param name="onleft" value="9100" />
+				<param name="onright" value="9105" />
+			</include>
+			<!-- Reasigna ranuras hacia la izquierda para compactar accesos custom -->
+			<include content="PadButtonFace"><param name="id" value="9106" /><param name="left" value="870" /><param name="top" value="404" /><param name="width" value="660" /><param name="height" value="80" /></include>
+			<control type="button" id="9106">
+				<left>870</left>
+				<top>404</top>
+				<width>660</width>
+				<height>80</height>
+				<label>$VAR[HomeRemoveLabelVar]</label>
+				<include>PadButtonLook</include>
+				<onleft>9100</onleft>
+				<onright>9106</onright>
+				<onup>9105</onup>
+				<ondown>9103</ondown>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,2)">Skin.SetString(HomeOrder_0,$INFO[Skin.String(HomeOrder_1)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,3)">Skin.SetString(HomeOrder_1,$INFO[Skin.String(HomeOrder_2)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,4)">Skin.SetString(HomeOrder_2,$INFO[Skin.String(HomeOrder_3)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,5)">Skin.SetString(HomeOrder_3,$INFO[Skin.String(HomeOrder_4)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,6)">Skin.SetString(HomeOrder_4,$INFO[Skin.String(HomeOrder_5)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,7)">Skin.SetString(HomeOrder_5,$INFO[Skin.String(HomeOrder_6)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,8)">Skin.SetString(HomeOrder_6,$INFO[Skin.String(HomeOrder_7)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,9)">Skin.SetString(HomeOrder_7,$INFO[Skin.String(HomeOrder_8)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,10)">Skin.SetString(HomeOrder_8,$INFO[Skin.String(HomeOrder_9)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,11)">Skin.SetString(HomeOrder_9,$INFO[Skin.String(HomeOrder_10)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,12)">Skin.SetString(HomeOrder_10,$INFO[Skin.String(HomeOrder_11)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,13)">Skin.SetString(HomeOrder_11,$INFO[Skin.String(HomeOrder_12)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,14)">Skin.SetString(HomeOrder_12,$INFO[Skin.String(HomeOrder_13)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,15)">Skin.SetString(HomeOrder_13,$INFO[Skin.String(HomeOrder_14)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,16)">Skin.SetString(HomeOrder_14,$INFO[Skin.String(HomeOrder_15)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,17)">Skin.SetString(HomeOrder_15,$INFO[Skin.String(HomeOrder_16)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,18)">Skin.SetString(HomeOrder_16,$INFO[Skin.String(HomeOrder_17)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,19)">Skin.SetString(HomeOrder_17,$INFO[Skin.String(HomeOrder_18)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,20)">Skin.SetString(HomeOrder_18,$INFO[Skin.String(HomeOrder_19)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom) + Integer.IsLess(Container(9100).CurrentItem,21)">Skin.SetString(HomeOrder_19,$INFO[Skin.String(HomeOrder_20)])</onclick>
+				<onclick condition="String.StartsWith(Container(9100).ListItem.Property(id),custom)">Skin.Reset(HomeOrder_20)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),custom1)">Skin.Reset(HomeCustom_1_name)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),custom2)">Skin.Reset(HomeCustom_2_name)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),custom3)">Skin.Reset(HomeCustom_3_name)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),custom4)">Skin.Reset(HomeCustom_4_name)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),custom5)">Skin.Reset(HomeCustom_5_name)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),custom6)">Skin.Reset(HomeCustom_6_name)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),custom7)">Skin.Reset(HomeCustom_7_name)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),custom8)">Skin.Reset(HomeCustom_8_name)</onclick>
+				<!-- Los accesos base no se extraen del array: se conmuta su visibilidad en el nucleo -->
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),movies)">Skin.ToggleSetting(HomeMenuNoMovieButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),tvshows)">Skin.ToggleSetting(HomeMenuNoTVShowButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),music)">Skin.ToggleSetting(HomeMenuNoMusicButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),video)">Skin.ToggleSetting(HomeMenuNoVideosButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),weather)">Skin.ToggleSetting(HomeMenuNoWeatherButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),addons)">Skin.ToggleSetting(HomeMenuNoProgramsButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),favorites)">Skin.ToggleSetting(HomeMenuNoFavButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),musicvideos)">Skin.ToggleSetting(HomeMenuNoMusicVideoButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),livetv)">Skin.ToggleSetting(HomeMenuNoTVButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),radio)">Skin.ToggleSetting(HomeMenuNoRadioButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),games)">Skin.ToggleSetting(HomeMenuNoGamesButton)</onclick>
+				<onclick condition="String.IsEqual(Container(9100).ListItem.Property(id),pictures)">Skin.ToggleSetting(HomeMenuNoPicturesButton)</onclick>
+			</control>
+			<include content="PadButtonFace"><param name="id" value="9103" /><param name="left" value="870" /><param name="top" value="520" /><param name="width" value="660" /><param name="height" value="80" /></include>
+			<control type="button" id="9103">
+				<left>870</left>
+				<top>520</top>
+				<width>660</width>
+				<height>80</height>
+				<label>Restablecer</label>
+				<include>PadButtonLook</include>
+				<onleft>9100</onleft>
+				<onright>9103</onright>
+				<onup>9106</onup>
+				<ondown>9104</ondown>
+				<onclick>Skin.Reset(home_order_custom)</onclick>
+				<onclick>Skin.Reset(HomeOrder_13)</onclick>
+				<onclick>Skin.Reset(HomeOrder_14)</onclick>
+				<onclick>Skin.Reset(HomeOrder_15)</onclick>
+				<onclick>Skin.Reset(HomeOrder_16)</onclick>
+				<onclick>Skin.Reset(HomeOrder_17)</onclick>
+				<onclick>Skin.Reset(HomeOrder_18)</onclick>
+				<onclick>Skin.Reset(HomeOrder_19)</onclick>
+				<onclick>Skin.Reset(HomeOrder_20)</onclick>
+				<onclick>Skin.Reset(HomeCustom_1_name)</onclick>
+				<onclick>Skin.Reset(HomeCustom_2_name)</onclick>
+				<onclick>Skin.Reset(HomeCustom_3_name)</onclick>
+				<onclick>Skin.Reset(HomeCustom_4_name)</onclick>
+				<onclick>Skin.Reset(HomeCustom_5_name)</onclick>
+				<onclick>Skin.Reset(HomeCustom_6_name)</onclick>
+				<onclick>Skin.Reset(HomeCustom_7_name)</onclick>
+				<onclick>Skin.Reset(HomeCustom_8_name)</onclick>
+				<onclick>Skin.Reset(HomeCustom_1_icon)</onclick>
+				<onclick>Skin.Reset(HomeCustom_2_icon)</onclick>
+				<onclick>Skin.Reset(HomeCustom_3_icon)</onclick>
+				<onclick>Skin.Reset(HomeCustom_4_icon)</onclick>
+				<onclick>Skin.Reset(HomeCustom_5_icon)</onclick>
+				<onclick>Skin.Reset(HomeCustom_6_icon)</onclick>
+				<onclick>Skin.Reset(HomeCustom_7_icon)</onclick>
+				<onclick>Skin.Reset(HomeCustom_8_icon)</onclick>
+				<onclick>Skin.Reset(HomeCustom_1_action)</onclick>
+				<onclick>Skin.Reset(HomeCustom_2_action)</onclick>
+				<onclick>Skin.Reset(HomeCustom_3_action)</onclick>
+				<onclick>Skin.Reset(HomeCustom_4_action)</onclick>
+				<onclick>Skin.Reset(HomeCustom_5_action)</onclick>
+				<onclick>Skin.Reset(HomeCustom_6_action)</onclick>
+				<onclick>Skin.Reset(HomeCustom_7_action)</onclick>
+				<onclick>Skin.Reset(HomeCustom_8_action)</onclick>
+				<onclick>Skin.Reset(HomeCustom_1_idx)</onclick>
+				<onclick>Skin.Reset(HomeCustom_2_idx)</onclick>
+				<onclick>Skin.Reset(HomeCustom_3_idx)</onclick>
+				<onclick>Skin.Reset(HomeCustom_4_idx)</onclick>
+				<onclick>Skin.Reset(HomeCustom_5_idx)</onclick>
+				<onclick>Skin.Reset(HomeCustom_6_idx)</onclick>
+				<onclick>Skin.Reset(HomeCustom_7_idx)</onclick>
+				<onclick>Skin.Reset(HomeCustom_8_idx)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoMovieButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoTVShowButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoMusicButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoVideosButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoWeatherButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoProgramsButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoFavButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoMusicVideoButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoTVButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoRadioButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoGamesButton)</onclick>
+				<onclick>Skin.Reset(HomeMenuNoPicturesButton)</onclick>
+				<onclick>Dialog.Close(1114,true)</onclick>
+			</control>
+			<include content="PadButton">
+				<param name="id" value="9104" />
+				<param name="label" value="Cerrar" />
+				<param name="font" value="ThemeFont25_title" />
+				<param name="shape" value="$VAR[ThemeDlgBtnPrimaryShapeVar]" />
+				<param name="face" value="$VAR[ThemeDoneFaceHexVar]" />
+				<param name="textcolor" value="$VAR[ThemeDoneTextHexVar]" />
+				<param name="width" value="660" />
+				<param name="height" value="80" />
+				<param name="left" value="870" />
+				<param name="top" value="614" />
+				<param name="onclick" value="Dialog.Close(1114)" />
+				<param name="onup" value="9103" />
+				<param name="ondown" value="9101" />
+				<param name="onleft" value="9100" />
+				<param name="onright" value="9104" />
+			</include>
+			<control type="textbox">
+				<left>870</left>
+				<top>728</top>
+				<width>660</width>
+				<height>172</height>
+				<include>ThemeFont12</include>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<label>Elige un botón y muévelo con Subir y Bajar (vale para iconos y lista). Ocultar quita un botón de fábrica del Inicio. Restablecer lo deja todo como venía.</label>
+			</control>
+			<control type="scrollbar" id="9107">
+				<left>806</left>
+				<top>110</top>
+				<width>12</width>
+				<height>780</height>
+				<onleft>9100</onleft>
+				<onright>9101</onright>
+				<orientation>vertical</orientation>
+			</control>
+		</control>
+	</controls>
+</window>

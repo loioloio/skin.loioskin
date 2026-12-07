@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<!-- Inicializacion de tema Manzana previo a Home durante la confirmacion de cambio de skin. -->
+	<onload condition="!Skin.HasSetting(primer_arranque) + !Skin.HasSetting(95_theme) + !Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">Skin.SetBool(tema_por_defecto)</onload>
+	<onload condition="!Skin.HasSetting(primer_arranque) + !Skin.HasSetting(95_theme) + !Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)">Skin.SetBool(mac_theme)</onload>
+	<include>Animation_DialogPopupOpenClose</include>
+	<depth>DepthDialog+</depth>
+	<controls>
+		<control type="group">
+			<height>416</height>
+			<centertop>50%</centertop>
+			<centerleft>50%</centerleft>
+			<width>915</width>
+			<!-- Alto segun el contenido: sin barra de progreso (Si/No, OK) y con ella (dialogo de progreso). El titulo del segundo fondo lee el del primero. -->
+			<control type="group">
+				<visible>!Window.IsActive(progressdialog)</visible>
+				<include content="DialogBackgroundCommons">
+					<param name="width" value="915" />
+					<param name="height" value="392" />
+					<param name="header_label" value="" />
+					<param name="header_id" value="1" />
+				</include>
+			</control>
+			<control type="group">
+				<visible>Window.IsActive(progressdialog)</visible>
+				<include content="DialogBackgroundCommons">
+					<param name="width" value="915" />
+					<param name="height" value="416" />
+					<param name="header_label" value="$INFO[Control.GetLabel(1)]" />
+					<param name="header_id" value="" />
+				</include>
+			</control>
+			<control type="textbox" id="9">
+				<left>30</left>
+				<top>82</top>
+				<width>855</width>
+				<height>168</height>
+				<aligny>center</aligny>
+				<label></label>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+			</control>
+			<!-- El control 20 lo maneja el nucleo (visible o no); no dibuja. La barra de verdad va debajo: 10 px de alto, cuadrada o con puntas redondeadas segun el tema. -->
+			<control type="progress" id="20">
+				<left>30</left>
+				<top>262</top>
+				<width>855</width>
+				<height>10</height>
+				<texturebg />
+				<midtexture />
+				<info>System.Progressbar</info>
+			</control>
+			<control type="group">
+				<left>30</left>
+				<top>262</top>
+				<width>855</width>
+				<height>10</height>
+				<visible>Control.IsVisible(20) + Window.IsActive(progressdialog)</visible>
+				<control type="progress">
+					<width>855</width>
+					<height>10</height>
+					<texturebg colordiffuse="$VAR[ThemeProgressTrackHexVar]">colors/white.png</texturebg>
+					<midtexture colordiffuse="$VAR[ThemeProgressHexVar]">colors/white.png</midtexture>
+					<info>System.Progressbar</info>
+					<visible>!Skin.HasSetting(win11_theme) + !Skin.HasSetting(mac_theme) + !Skin.HasSetting(linux_theme)</visible>
+				</control>
+				<control type="progress">
+					<width>855</width>
+					<height>10</height>
+					<texturebg border="5" colordiffuse="$VAR[ThemeProgressTrackHexVar]">progress/pill-10.png</texturebg>
+					<midtexture border="5" colordiffuse="$VAR[ThemeProgressHexVar]">progress/pill-10.png</midtexture>
+					<info>System.Progressbar</info>
+					<visible>Skin.HasSetting(win11_theme) | Skin.HasSetting(mac_theme) | Skin.HasSetting(linux_theme)</visible>
+				</control>
+			</control>
+			<control type="grouplist" id="9000">
+				<orientation>horizontal</orientation>
+				<left>0</left>
+				<top>268</top>
+				<width>915</width>
+				<align>center</align>
+				<animation effect="slide" end="0,24" time="0" condition="Window.IsActive(progressdialog)">Conditional</animation>
+				<include content="ConfirmButton">
+					<param name="id" value="11" />
+					<param name="onleft" value="12" />
+					<param name="onright" value="10" />
+					<param name="label" value="" />
+				</include>
+				<include content="ConfirmButton">
+					<param name="id" value="10" />
+					<param name="onleft" value="11" />
+					<param name="onright" value="12" />
+					<param name="label" value="" />
+				</include>
+				<include content="ConfirmButton">
+					<param name="id" value="12" />
+					<param name="onleft" value="10" />
+					<param name="onright" value="11" />
+					<param name="label" value="" />
+				</include>
+			</control>
+		</control>
+	</controls>
+</window>
+

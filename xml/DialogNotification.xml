@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<zorder>3</zorder>
+	<controls>
+		<control type="group">
+			<depth>DepthMax</depth>
+			<top>85</top>
+			<right>0</right>
+			<width>640</width>
+			<include>OpenClose_Right</include>
+			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>640</width>
+				<height>160</height>
+				<texture colordiffuse="$VAR[ThemeDialogHexVar]">colors/white.png</texture>
+				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+				<bordersize>20</bordersize>
+			</control>
+			<!-- Win10: filo de 1 px del borde y franja del acento en el lado izquierdo, como el aviso del sistema. -->
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>600</width>
+				<height>1</height>
+				<texture colordiffuse="FF4D4D4D">colors/white.png</texture>
+				<visible>Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>6</width>
+				<height>120</height>
+				<texture colordiffuse="FF0078D7">colors/white.png</texture>
+				<visible>Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<!-- El icono por defecto es un disco blanco con la "i" transparente: sobre superficies claras no se veia. El acento detras deja la "i" a color. -->
+			<control type="image">
+				<left>25</left>
+				<top>25</top>
+				<width>110</width>
+				<height>110</height>
+				<texture colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/roundbutton-fo.png</texture>
+				<visible>!Skin.HasSetting(linux_theme)</visible>
+			</control>
+			<control type="image" id="400">
+				<description>avatar</description>
+				<left>25</left>
+				<top>25</top>
+				<width>110</width>
+				<height>110</height>
+				<aspectratio>stretch</aspectratio>
+			</control>
+			<control type="fadelabel" id="401">
+				<description>Line 1 Label</description>
+				<left>150</left>
+				<top>40</top>
+				<width>450</width>
+				<height>18</height>
+				<include>ThemeFont37</include>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<aligny>center</aligny>
+				<scrollout>false</scrollout>
+				<pauseatend>2000</pauseatend>
+			</control>
+			<control type="fadelabel" id="402">
+				<description>Line 2 Label</description>
+				<left>151</left>
+				<top>68</top>
+				<width>480</width>
+				<height>60</height>
+				<include>ThemeFont27_narrow</include>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<aligny>center</aligny>
+				<scrollout>false</scrollout>
+				<pauseatend>2000</pauseatend>
+			</control>
+		</control>
+	</controls>
+</window>

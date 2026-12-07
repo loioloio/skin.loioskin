@@ -1,0 +1,2600 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include file="Defaults.xml" />
+	<include file="Includes_Home.xml" />
+	<include file="Includes_Animations.xml" />
+	<include file="Includes_Games.xml" />
+	<include file="Includes_MediaMenu.xml" />
+	<include file="Includes_StartMenu.xml" />
+	<include file="Includes_Buttons.xml" />
+	<include file="Includes_DialogSelect.xml" />
+	<include file="Includes_InfoViewer.xml" />
+	<include file="Includes_Maps.xml" />
+	<include file="Includes_MusicInfo.xml" />
+	<include file="Includes_PVR.xml" />
+	<include file="Includes_SettingsDialog.xml" />
+	<include file="View_50_List.xml" />
+	<include file="View_51_Poster.xml" />
+	<include file="View_52_IconWall.xml" />
+	<include file="View_53_Shift.xml" />
+	<include file="View_54_InfoWall.xml" />
+	<include file="View_55_WideList.xml" />
+	<include file="View_503_NowPlaying.xml" />
+	<include file="View_500_Wall.xml" />
+	<include file="View_501_Banner.xml" />
+	<include file="View_502_FanArt.xml" />
+	<include file="View_504_MediaList.xml" />
+	<include file="Variables.xml" />
+	<include file="Includes_ThemeFonts.xml" />
+	<include file="Includes_ViewThemes.xml" />
+	<include file="Includes_ThemeBlocks.xml" />
+	<include file="Includes_ThemeBlocksHome.xml" />
+	<include file="Includes_ThemeBlocksWindows.xml" />
+	<include file="Includes_ThemeBlocksDesk.xml" />
+	<include condition="Integer.IsLessOrEqual(System.ScreenHeight,720)" file="Constants_720.xml" />
+	<include condition="Integer.IsGreater(System.ScreenHeight,720)" file="Constants_1080.xml" />
+	<expression name="infodialog_active">Window.IsActive(musicinformation) | Window.IsActive(songinformation) | Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(pvrguideinfo) | Window.IsActive(pvrrecordinginfo) | Window.IsActive(pictureinfo) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml) | Window.IsVisible(script-embuary-image.xml)</expression>
+	<!-- Ventanas de aplicacion maximizadas fuera del Home: usan la superficie del tema activo. -->
+	<expression name="win_surface">Window.IsActive(MyVideoNav.xml) | Window.IsActive(MyMusicNav.xml) | Window.IsActive(FileManager.xml) | Window.IsActive(Settings.xml) | Window.IsActive(SettingsCategory.xml) | Window.IsActive(SkinSettings.xml) | Window.IsActive(SettingsProfile.xml) | Window.IsActive(SettingsSystemInfo.xml) | Window.IsActive(EventLog.xml) | Window.IsActive(AddonBrowser.xml) | Window.IsActive(MyPrograms.xml) | Window.IsActive(MyGames.xml) | Window.IsActive(MyFavourites.xml) | Window.IsActive(MyPlaylist.xml) | Window.IsActive(MyMusicPlaylistEditor.xml)</expression>
+	<!-- Zona de contenido de add-ons en Manzana: oscura, porque los iconos y carteles de los add-ons vienen pensados para fondo oscuro (blanco sobre blanco no se leia). -->
+	<expression name="mac_addons_dark">Skin.HasSetting(mac_theme) + [Window.IsActive(addonbrowser) | String.StartsWith(Container.FolderPath,plugin://) | String.StartsWith(Container.FolderPath,addons://)]</expression>
+	<!-- Lo mismo que mac_addons_dark para los otros seis temas: fondo oscuro del color de cada tema con el fanart visible, sin caja opaca en la lista de la derecha. Solo en la zona de add-ons: ni el Inicio ni el resto de ventanas. Sin gestor de archivos, que muestra rutas addons:// en sus paneles claros. -->
+	<expression name="addons_dark">!Skin.HasSetting(mac_theme) + !Window.IsActive(home) + !Window.IsActive(FileManager.xml) + [Window.IsActive(addonbrowser) | String.StartsWith(Container.FolderPath,plugin://) | String.StartsWith(Container.FolderPath,addons://)]</expression>
+	<!-- El elemento o la carpeta tienen fanart propio (misma fuente que MediaFanartVar). -->
+	<expression name="addons_fanart_hay">!Skin.HasSetting(no_fanart) + [!String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(Container.Art(fanart))]</expression>
+	<expression name="ring_theme">!Skin.HasSetting(mac_theme) + [Skin.HasSetting(win7_theme) | Skin.HasSetting(win10_theme) | Skin.HasSetting(win11_theme) | Skin.HasSetting(linux_theme)]</expression>
+	<expression name="theme_95">!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)+ !Skin.HasSetting(linux_theme)+ !Skin.HasSetting(mac_theme)</expression>
+	<!-- Un tema por expresion, con la misma precedencia que el resto del skin (manzana > linux > win11 > win10 > win7 > xp > 95). -->
+	<expression name="theme_xp">Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</expression>
+	<expression name="theme_win7">Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</expression>
+	<expression name="theme_win10">Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</expression>
+	<expression name="theme_win11">Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</expression>
+	<expression name="theme_linux">Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</expression>
+	<expression name="theme_mac">Skin.HasSetting(mac_theme)</expression>
+	<!-- Variante oscura de Manzana y, cuando la use su baldosa, de Ventanitas 11. theme_dark agrupa las dos. -->
+	<expression name="mac_dark">Skin.HasSetting(mac_theme) + Skin.HasSetting(mac_dark)</expression>
+	<expression name="win11_dark">$EXP[theme_win11] + Skin.HasSetting(win11_dark)</expression>
+	<expression name="theme_dark">$EXP[mac_dark] | $EXP[win11_dark]</expression>
+	<expression name="sidebar_visible">ControlGroup(9000).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6131) | ControlGroup(9200).HasFocus | String.IsEqual(Window(home).Property(inicio_arriba),true)</expression>
+	<expression name="videoasset_true">Container.Content(videoassets) | Container.Content(videoversions) | Container.Content(videoextras)</expression>
+	<!-- Superficie clara detras del icono: los cinco temas claros, fuera de la zona de add-ons (que ya pinta fondo oscuro) y nunca en Linux ni Win10, de superficie oscura. -->
+	<expression name="iconos_fondo_claro">[$EXP[theme_95] | $EXP[theme_xp] | $EXP[theme_win7] | $EXP[theme_win11] | $EXP[theme_mac]] + !$EXP[theme_dark] + !$EXP[addons_dark] + !$EXP[mac_addons_dark]</expression>
+	<include name="CommonScrollbars">
+		<param name="bottom_offset">list_bottom_offset</param>
+		<definition>
+			<control type="group">
+				<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+				<animation effect="fade" start="100" end="0" time="200" tween="sine" condition="System.HasActiveModalDialog">Conditional</animation>
+				<animation effect="fade" start="0" end="100" delay="300" time="320">WindowOpen</animation>
+				<control type="group">
+					<right>0</right>
+					<top>list_top_offset</top>
+					<width>60</width>
+					<bottom>$PARAM[bottom_offset]</bottom>
+					<control type="scrollbar" id="531">
+						<right>0</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<width>13</width>
+						<onleft condition="![Window.IsVisible(musicplaylist) | Window.IsVisible(videoplaylist)]">50</onleft>
+						<onleft condition="Window.IsVisible(musicplaylist) | Window.IsVisible(videoplaylist)">55</onleft>
+						<onright condition="![Window.IsVisible(musicplaylist) | Window.IsVisible(videoplaylist)]">50</onright>
+						<onright condition="Window.IsVisible(musicplaylist) | Window.IsVisible(videoplaylist)">55</onright>
+						<orientation>vertical</orientation>
+						<include condition="$EXP[theme_95]">ScrollbarBg_95</include>
+						<texturesliderbackground />
+						<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+						<animation effect="slide" end="6,0" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(531) + !$EXP[theme_95]">conditional</animation>
+						<visible>Control.IsVisible(52) | Control.IsVisible(500) | Control.IsVisible(55) | Control.IsVisible(501) | Control.IsVisible(54)</visible>
+					</control>
+				</control>
+				<control type="group">
+					<left>0</left>
+					<right>0</right>
+					<bottom>0</bottom>
+					<width>100%</width>
+					<height>60</height>
+					<control type="scrollbar" id="5199">
+						<left>0</left>
+						<bottom>0</bottom>
+						<width>100%</width>
+						<height>12</height>
+						<include condition="$EXP[theme_95]">ScrollbarTextures_95h</include>
+						<texturesliderbackground />
+						<onup>50</onup>
+						<ondown>50</ondown>
+						<orientation>horizontal</orientation>
+						<visible>Control.IsVisible(51) | Control.IsVisible(53)</visible>
+						<animation effect="slide" end="0,6" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(5199) + !$EXP[theme_95]">conditional</animation>
+						<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+						<animation effect="slide" end="0,90" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
+						<hitrect x="0" y="20" w="100%" h="40" />
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="HiddenObject">
+		<left>-3000</left>
+		<top>-3000</top>
+		<width>1</width>
+		<height>1</height>
+		<texturefocus />
+		<texturenofocus />
+		<label></label>
+		<font></font>
+	</include>
+	<include name="RatingCircle">
+		<param name="animation">false</param>
+		<definition>
+			<control type="group">
+				<animation effect="fade" time="0" condition="$PARAM[animation]">VisibleChange</animation>
+				<include content="UserRatingContent" condition="Skin.HasSetting(circle_userrating)">
+					<param name="infolabel" value="ListItem.UserRating" />
+				</include>
+				<include content="UserRatingContent" condition="Skin.HasSetting(circle_rating)">
+					<param name="infolabel" value="ListItem.Rating" />
+				</include>
+			</control>
+		</definition>
+	</include>
+	<include name="UserRatingContent">
+		<visible>!String.IsEmpty($PARAM[infolabel])</visible>
+		<control type="image">
+			<left>3</left>
+			<top>-3</top>
+			<width>44</width>
+			<height>44</height>
+			<aspectratio>keep</aspectratio>
+			<texture colordiffuse="$VAR[ThemeFocusHexVar]">overlays/badge.png</texture>
+		</control>
+		<control type="label">
+			<left>3</left>
+			<top>-3</top>
+			<align>center</align>
+			<aligny>center</aligny>
+			<width>44</width>
+			<height>44</height>
+			<include>ThemeFont20_title</include>
+			<label>$INFO[$PARAM[infolabel]]</label>
+		</control>
+	</include>
+	<include name="InfoList">
+		<param name="item_label">$VAR[InfoListYearLabelVar]</param>
+		<param name="path">$VAR[InfoListPathVar]</param>
+		<param name="textcolor" default="white" />
+		<param name="item_height">40</param>
+		<param name="bottom">100</param>
+		<param name="width">1152</param>
+		<param name="list_id">5000</param>
+		<param name="font">font13</param>
+		<param name="sortby"></param>
+		<param name="sortorder">ascending</param>
+		<param name="visible">true</param>
+		<definition>
+			<control type="panel" id="$PARAM[list_id]">
+				<top>0</top>
+				<width>$PARAM[width]</width>
+				<bottom>$PARAM[bottom]</bottom>
+				<orientation>vertical</orientation>
+				<visible>$PARAM[visible]</visible>
+				<focusedlayout height="$PARAM[item_height]" width="$PARAM[width]">
+					<control type="label">
+						<left>10</left>
+						<height>$PARAM[item_height]</height>
+						<width>$PARAM[width]</width>
+						<aligny>center</aligny>
+						<label>$PARAM[item_label]</label>
+						<textcolor>$PARAM[textcolor]</textcolor>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						<font>$PARAM[font]</font>
+					</control>
+				</focusedlayout>
+				<itemlayout height="$PARAM[item_height]" width="$PARAM[width]">
+					<control type="label">
+						<left>10</left>
+						<height>$PARAM[item_height]</height>
+						<width>$PARAM[width]</width>
+						<aligny>center</aligny>
+						<label>$PARAM[item_label]</label>
+						<textcolor>$PARAM[textcolor]</textcolor>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						<font>$PARAM[font]</font>
+					</control>
+				</itemlayout>
+				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]">$PARAM[path]</content>
+			</control>
+		</definition>
+	</include>
+	<include name="PicsInfoLine">
+		<control type="grouplist">
+			<visible>!String.IsEmpty($PARAM[value])</visible>
+			<height>45</height>
+			<orientation>horizontal</orientation>
+			<width>570</width>
+			<itemgap>10</itemgap>
+			<control type="label">
+				<width>auto</width>
+				<height>40</height>
+				<aligny>center</aligny>
+				<label>$PARAM[label]:</label>
+				<textcolor>$VAR[ThemePanelLabelHexVar]</textcolor>
+			</control>
+			<control type="label">
+				<width>auto</width>
+				<height>40</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<label>$INFO[$PARAM[value]]</label>
+				<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+			</control>
+		</control>
+	</include>
+	<include name="DefaultSimpleListLayout">
+		<param name="align">left</param>
+		<param name="height">70</param>
+		<param name="font">font13</param>
+		<param name="fontcolor">grey</param>
+		<param name="focusedcolor">white</param>
+		<definition>
+			<itemlayout width="$PARAM[width]" height="$PARAM[height]">
+				<control type="group">
+					<visible>ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)</visible>
+					<control type="image">
+						<left>20</left>
+						<width>40</width>
+						<aspectratio align="left">keep</aspectratio>
+						<aligny>center</aligny>
+						<texture>icons/pvr/timers/recording.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<width>40</width>
+						<aspectratio align="left">keep</aspectratio>
+						<aligny>center</aligny>
+						<texture>icons/pvr/timers/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+					</control>
+					<control type="label">
+						<left>80</left>
+						<top>0</top>
+						<right>20</right>
+						<bottom>0</bottom>
+						<align>$PARAM[align]</align>
+						<font>$PARAM[font]</font>
+						<aligny>center</aligny>
+						<textcolor>$PARAM[fontcolor]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
+					<control type="label">
+						<left>20</left>
+						<top>0</top>
+						<right>20</right>
+						<bottom>0</bottom>
+						<align>$PARAM[align]</align>
+						<font>$PARAM[font]</font>
+						<aligny>center</aligny>
+						<textcolor>$PARAM[fontcolor]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</control>
+			</itemlayout>
+			<focusedlayout width="$PARAM[width]" height="$PARAM[height]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<right>0</right>
+					<bottom>0</bottom>
+					<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+				</control>
+				<control type="group">
+					<visible>ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)</visible>
+					<control type="image">
+						<left>20</left>
+						<width>40</width>
+						<aspectratio align="left">keep</aspectratio>
+						<aligny>center</aligny>
+						<texture>icons/pvr/timers/recording.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<width>40</width>
+						<aspectratio align="left">keep</aspectratio>
+						<aligny>center</aligny>
+						<texture>icons/pvr/timers/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+					</control>
+					<control type="label">
+						<left>80</left>
+						<top>0</top>
+						<right>20</right>
+						<bottom>0</bottom>
+						<align>$PARAM[align]</align>
+						<font>$PARAM[font]</font>
+						<aligny>center</aligny>
+						<textcolor>$PARAM[focusedcolor]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>true</scroll>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
+					<control type="label">
+						<left>20</left>
+						<top>0</top>
+						<right>20</right>
+						<bottom>0</bottom>
+						<align>$PARAM[align]</align>
+						<font>$PARAM[font]</font>
+						<aligny>center</aligny>
+						<textcolor>$PARAM[focusedcolor]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>true</scroll>
+					</control>
+				</control>
+			</focusedlayout>
+		</definition>
+	</include>
+	<include name="MediaFlags">
+		<param name="visible">true</param>
+		<definition>
+			<control type="grouplist">
+				<visible>Window.IsActive(Home) | Window.IsActive(10025) | Window.IsActive(TVRecordings) | Window.IsActive(RadioRecordings)</visible>
+				<orientation>horizontal</orientation>
+				<right>20</right>
+				<height>40</height>
+				<align>right</align>
+				<itemgap>15</itemgap>
+				<width>1900</width>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="image">
+					<width>114</width>
+					<height>36</height>
+					<fadetime>0</fadetime>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture>$INFO[ListItem.Studio,resource://resource.images.studios.white/,.png]</texture>
+					<visible>System.AddonIsEnabled(resource.images.studios.white) + !String.IsEmpty($PARAM[infolabel_prefix]ListItem.Studio)</visible>
+				</control>
+				<control type="image">
+					<visible>![String.IsEmpty(ListItem.Premiered) + String.IsEmpty(ListItem.Year)]</visible>
+					<top>-2</top>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/year.png</texture>
+				</control>
+				<control type="label">
+					<visible>![String.IsEmpty(ListItem.Premiered) + String.IsEmpty(ListItem.Year)]</visible>
+					<left>-10</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label fallback="$INFO[ListItem.Year]">$INFO[ListItem.Premiered]</label>
+					<textcolor>white</textcolor>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(ListItem.Duration) + !Control.IsVisible(504)</visible>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/duration.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(ListItem.Duration) + !Control.IsVisible(504)</visible>
+					<left>-12</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$INFO[ListItem.Duration]</label>
+					<textcolor>white</textcolor>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(ListItem.VideoCodec) + !Control.IsVisible(504)</visible>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center"></aspectratio>
+					<texture colordiffuse="white">lists/video.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(ListItem.VideoCodec) + !Control.IsVisible(504)</visible>
+					<left>-15</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$VAR[MediaVideoPropVar]</label>
+					<textcolor>white</textcolor>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(ListItem.AudioCodec) + !Control.IsVisible(504)</visible>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/audio.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(ListItem.AudioCodec) + !Control.IsVisible(504)</visible>
+					<left>-15</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$VAR[MediaAudioPropVar]</label>
+					<textcolor>white</textcolor>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(ListItem.SubtitleLanguage) + !String.IsEqual(ListItem.SubtitleLanguage,und)</visible>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/subtitles.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(ListItem.SubtitleLanguage)</visible>
+					<left>-12</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$VAR[MediaSubtitlePropVar]</label>
+					<textcolor>white</textcolor>
+				</control>
+			</control>
+			<control type="grouplist">
+				<visible>[Player.ShowInfo | Window.IsActive(fullscreeninfo)] + !Player.ChannelPreviewActive + Window.IsActive(fullscreenvideo)</visible>
+				<orientation>horizontal</orientation>
+				<right>20</right>
+				<bottom>0</bottom>
+				<height>40</height>
+				<align>right</align>
+				<itemgap>15</itemgap>
+				<width>1900</width>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="image">
+					<visible>!String.IsEmpty(VideoPlayer.VideoCodec)</visible>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/video.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(VideoPlayer.VideoCodec)</visible>
+					<left>-15</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$VAR[MediaVideoPropVar]</label>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/audio.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+					<left>-15</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$VAR[MediaAudioPropVar]</label>
+				</control>
+				<control type="image">
+					<visible>VideoPlayer.SubtitlesEnabled + [!String.IsEmpty(VideoPlayer.SubtitleCodec) | !String.IsEmpty(VideoPlayer.SubtitlesLanguage)]</visible>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/subtitles.png</texture>
+				</control>
+				<control type="label">
+					<visible>VideoPlayer.SubtitlesEnabled + [!String.IsEmpty(VideoPlayer.SubtitleCodec) | !String.IsEmpty(VideoPlayer.SubtitlesLanguage)]</visible>
+					<left>-12</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$VAR[MediaSubtitlePropVar]</label>
+				</control>
+			</control>
+			<control type="grouplist">
+				<visible>!String.IsEqual(ListItem.DbType,musicvideo) + [Container.Content(albums) | Window.IsActive(music)]</visible>
+				<orientation>horizontal</orientation>
+				<right>20</right>
+				<bottom>10</bottom>
+				<height>40</height>
+				<align>right</align>
+				<itemgap>15</itemgap>
+				<width>1900</width>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="image">
+					<visible>!String.IsEmpty(ListItem.Duration) + Container.Content(albums) + ![Window.IsVisible(songinformation) | Window.IsVisible(musicinformation)]</visible>
+					<top>0</top>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/duration.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(ListItem.Duration) + Container.Content(albums) + ![Window.IsVisible(songinformation) | Window.IsVisible(musicinformation)]</visible>
+					<left>-12</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$INFO[ListItem.Duration]</label>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(ListItem.FileExtension)</visible>
+					<top>0</top>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/audio.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(ListItem.FileExtension)</visible>
+					<left>-15</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$VAR[MediaMusicPropVar]</label>
+				</control>
+			</control>
+			<control type="grouplist">
+				<visible>Player.ShowInfo + !Player.ChannelPreviewActive + Window.IsActive(visualisation)</visible>)
+				<orientation>horizontal</orientation>
+				<right>20</right>
+				<bottom>9</bottom>
+				<height>40</height>
+				<align>right</align>
+				<itemgap>15</itemgap>
+				<width>1900</width>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="image">
+					<top>0</top>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio align="right" aligny="center">keep</aspectratio>
+					<texture colordiffuse="white">lists/audio.png</texture>
+				</control>
+				<control type="label">
+					<left>-15</left>
+					<width>auto</width>
+					<height>32</height>
+					<aligny>center</aligny>
+					<include>ThemeFont_flag</include>
+					<label>$VAR[MediaMusicPropVar]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="WeatherIconHome">
+		<control type="group">
+			<width>268</width>
+			<visible>!String.IsEmpty($PARAM[label])</visible>
+			<control type="image">
+				<left>40</left>
+				<width>80</width>
+				<height>80</height>
+				<texture colordiffuse="D0FFFFFF">$PARAM[texture]</texture>
+			</control>
+			<control type="textbox">
+				<top>110</top>
+				<width>160</width>
+				<height>63</height>
+				<include>ThemeFont27_narrow</include>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>$INFO[$PARAM[label]]</label>
+			</control>
+		</control>
+	</include>
+	<include name="WeatherIconMyWeather">
+		<control type="group">
+			<width>268</width>
+			<visible>!String.IsEmpty($PARAM[label])</visible>
+			<control type="image">
+				<left>50</left>
+				<width>60</width>
+				<height>60</height>
+				<texture colordiffuse="$VAR[ThemeOnPanelTextHexVar]">$PARAM[texture]</texture>
+			</control>
+			<control type="textbox">
+				<top>68</top>
+				<width>160</width>
+				<height>63</height>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<include>ThemeFont27_narrow</include>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>$INFO[$PARAM[label]]</label>
+			</control>
+		</control>
+	</include>
+	<!-- Indicador de acento de la fila con foco en Win11 (3x16 a la izquierda). -->
+	<include name="ListFocusPill">
+		<param name="visible">true</param>
+		<param name="fade">false</param>
+		<definition>
+			<include content="ViewThemeListFocusPill">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="fade" value="$PARAM[fade]" />
+			</include>
+		</definition>
+	</include>
+	<!-- 95, zona de add-ons, vista 55: extension de 14 px para unir visualmente la fila enfocada con el panel izquierdo sin recortar por la lista. -->
+	<include name="Addons95BarGap">
+		<control type="image">
+			<left>580</left>
+			<width>14</width>
+			<top>list_top_offset</top>
+			<height>list_item_height</height>
+			<texture colordiffuse="FF000080">colors/white.png</texture>
+			<animation effect="slide" end="0,75" time="0" condition="String.IsEqual(Container(55).Position,1)">Conditional</animation>
+			<animation effect="slide" end="0,150" time="0" condition="String.IsEqual(Container(55).Position,2)">Conditional</animation>
+			<animation effect="slide" end="0,225" time="0" condition="String.IsEqual(Container(55).Position,3)">Conditional</animation>
+			<animation effect="slide" end="0,300" time="0" condition="String.IsEqual(Container(55).Position,4)">Conditional</animation>
+			<animation effect="slide" end="0,375" time="0" condition="String.IsEqual(Container(55).Position,5)">Conditional</animation>
+			<animation effect="slide" end="0,450" time="0" condition="String.IsEqual(Container(55).Position,6)">Conditional</animation>
+			<animation effect="slide" end="0,525" time="0" condition="String.IsEqual(Container(55).Position,7)">Conditional</animation>
+			<animation effect="slide" end="0,600" time="0" condition="String.IsEqual(Container(55).Position,8)">Conditional</animation>
+			<animation effect="slide" end="0,675" time="0" condition="String.IsEqual(Container(55).Position,9)">Conditional</animation>
+			<animation effect="slide" end="0,750" time="0" condition="String.IsEqual(Container(55).Position,10)">Conditional</animation>
+			<visible>$EXP[addons_dark] + $EXP[theme_95] + Control.HasFocus(55) + Integer.IsLess(Container(55).Position,11)</visible>
+		</control>
+	</include>
+	<include name="FileManagerPanel">
+		<param name="width"></param>
+		<param name="right"></param>
+		<param name="textcolor">$VAR[ThemeOnPanelTextHexVar]</param>
+		<definition>
+			<control type="fixedlist" id="$PARAM[list_id]">
+				<left>0</left>
+				<top>list_top_offset</top>
+				<bottom>list_bottom_offset</bottom>
+				<right>$PARAM[right]</right>
+				<width>$PARAM[width]</width>
+				<focusposition>4</focusposition>
+				<movement>3</movement>
+				<onleft>$PARAM[onleft_id]</onleft>
+				<onright>$PARAM[onright_id]</onright>
+				<onup>$PARAM[list_id]</onup>
+				<ondown>$PARAM[list_id]</ondown>
+				<pagecontrol>$PARAM[scrollbar_id]</pagecontrol>
+				<scrolltime>200</scrolltime>
+				<focusedlayout height="list_item_height">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<right>0</right>
+						<bottom>0</bottom>
+						<texture border="8" colordiffuse="$VAR[ThemeListFocusTintVar]">$VAR[ThemeListFocusPathVar]</texture>
+						<visible>Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+					<include content="ListFocusPill">
+						<param name="visible" value="Control.HasFocus($PARAM[list_id])" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<right>0</right>
+						<bottom>0</bottom>
+						<texture colordiffuse="$VAR[ThemeInactiveSelHexVar]">lists/focus.png</texture>
+						<visible>!Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+					<control type="image">
+						<left>15</left>
+						<top>0</top>
+						<width>32</width>
+						<bottom>0</bottom>
+						<aspectratio aligny="center">keep</aspectratio>
+						<texture>$VAR[ListWatchedIconVar]</texture>
+					</control>
+					<control type="label">
+						<left>65</left>
+						<top>0</top>
+						<bottom>0</bottom>
+						<right>20</right>
+						<aligny>center</aligny>
+						<scroll>true</scroll>
+						<label>$INFO[ListItem.Label]</label>
+						<textcolor>$VAR[ThemeListFocusTextHexVar]</textcolor>
+						<selectedcolor>$VAR[ThemeListFocusTextHexVar]</selectedcolor>
+						<visible>Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<textoffsetx>30</textoffsetx>
+						<top>0</top>
+						<bottom>0</bottom>
+						<right>0</right>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label2]</label>
+						<textcolor>$VAR[ThemeListFocusTextHexVar]</textcolor>
+						<selectedcolor>$VAR[ThemeListFocusTextHexVar]</selectedcolor>
+						<visible>Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+					<control type="label">
+						<left>65</left>
+						<top>0</top>
+						<bottom>0</bottom>
+						<right>20</right>
+						<aligny>center</aligny>
+						<scroll>true</scroll>
+						<label>$INFO[ListItem.Label]</label>
+						<textcolor>$VAR[ThemeInactiveSelTextHexVar]</textcolor>
+						<selectedcolor>$VAR[ThemeInactiveSelTextHexVar]</selectedcolor>
+						<visible>!Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<textoffsetx>30</textoffsetx>
+						<top>0</top>
+						<bottom>0</bottom>
+						<right>0</right>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label2]</label>
+						<textcolor>$VAR[ThemeInactiveSelTextHexVar]</textcolor>
+						<selectedcolor>$VAR[ThemeInactiveSelTextHexVar]</selectedcolor>
+						<visible>!Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+				</focusedlayout>
+				<itemlayout height="list_item_height">
+					<control type="image">
+						<left>15</left>
+						<top>0</top>
+						<width>32</width>
+						<bottom>0</bottom>
+						<aspectratio aligny="center">keep</aspectratio>
+						<texture colordiffuse="$VAR[ThemeListWatchedTintVar]">$VAR[ListWatchedIconVar]</texture>
+					</control>
+					<control type="label">
+						<left>65</left>
+						<top>0</top>
+						<bottom>0</bottom>
+						<right>20</right>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+						<textcolor>$PARAM[textcolor]</textcolor>
+						<selectedcolor>$VAR[ThemeFocusHexVar]</selectedcolor>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<textoffsetx>30</textoffsetx>
+						<top>0</top>
+						<bottom>0</bottom>
+						<right>0</right>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label2]</label>
+						<textcolor>$PARAM[textcolor]</textcolor>
+						<selectedcolor>$VAR[ThemeFocusHexVar]</selectedcolor>
+					</control>
+				</itemlayout>
+			</control>
+		</definition>
+	</include>
+	<include name="AddonLauncherPanel">
+		<param name="fallback_image">$VAR[ThemeDefaultDefaultFolderVar]</param>
+		<definition>
+			<control type="group" id="$PARAM[group_id]">
+				<include content="Visible_Right_Delayed">
+					<param name="id" value="$PARAM[id]"/>
+				</include>
+				<visible>String.IsEqual(Container(9000).ListItem.Property(id),$PARAM[id])</visible>
+				<control type="group">
+					<visible>Integer.IsGreater(Container($PARAM[group_id]50).NumItems,0) | Container($PARAM[group_id]50).IsUpdating</visible>
+					<control type="panel" id="$PARAM[group_id]50">
+						<left>540</left>
+						<top>0</top>
+						<right>50</right>
+						<height>100%</height>
+						<onleft>9000</onleft>
+						<onright>$PARAM[group_id]30</onright>
+						<onup>$PARAM[group_id]50</onup>
+						<ondown>$PARAM[group_id]50</ondown>
+						<preloaditems>2</preloaditems>
+						<pagecontrol>$PARAM[group_id]30</pagecontrol>
+						<scrolltime tween="cubic" easing="out">500</scrolltime>
+						<itemlayout height="401" width="320">
+							<control type="group">
+								<top>150</top>
+								<include content="ViewThemeInfoWallMusicLayout">
+									<param name="fallback_image" value="DefaultAddon.png" />
+								</include>
+							</control>
+						</itemlayout>
+						<focusedlayout height="401" width="320">
+							<control type="group">
+								<top>150</top>
+								<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="150,320">Focus</animation>
+								<animation effect="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="150,320">UnFocus</animation>
+								<include content="ViewThemeInfoWallMusicLayout">
+									<param name="fallback_image" value="DefaultAddon.png" />
+									<param name="focused" value="true" />
+									<param name="tcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+								</include>
+							</control>
+						</focusedlayout>
+						<content sortby="lastused" sortorder="descending" target="$PARAM[container_target]">$PARAM[container_path]</content>
+					</control>
+					<control type="scrollbar" id="$PARAM[group_id]30">
+						<right>0</right>
+						<top>80</top>
+						<width>12</width>
+						<height>920</height>
+						<orientation>vertical</orientation>
+						<include condition="$EXP[theme_95]">ScrollbarBg_95</include>
+						<texturesliderbackground />
+						<animation effect="slide" end="6,0" time="300" tween="sine" easing="inout" condition="!Control.HasFocus($PARAM[group_id]30) + !$EXP[theme_95]">conditional</animation>
+						<onleft>$PARAM[group_id]50</onleft>
+						<onright>noop</onright>
+					</control>
+				</control>
+				<control type="group">
+					<left>462</left>
+					<include content="ImageWidget">
+						<param name="text_label" value="$LOCALIZE[31153]" />
+						<param name="button_label" value="$LOCALIZE[31144]" />
+						<param name="button_onclick" value="$PARAM[imagewidget_onclick]"/>
+						<param name="button_id" value="$PARAM[group_id]333"/>
+						<param name="visible_2" value="false"/>
+						<param name="visible" value="![Integer.IsGreater(Container($PARAM[group_id]50).NumItems,0) | Container($PARAM[group_id]50).IsUpdating]"/>
+						<param name="button2_onclick" value="Skin.SetBool(HomeMenuNoTVShowButton)"/>
+					</include>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="LeftAlignedInfo">
+		<param name="id">33333</param>
+		<definition>
+			<control type="grouplist">
+				<left>20</left>
+				<top>5</top>
+				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+				<width>1400</width>
+				<height>80</height>
+				<itemgap>0</itemgap>
+				<orientation>vertical</orientation>
+				<control type="label">
+					<width>1400</width>
+					<label>$PARAM[main_label]</label>
+					<include>ThemeFont30_title</include>
+					<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					<height>35</height>
+					<scroll>true</scroll>
+					<animation effect="slide" start="0,0" end="0,15" time="0" condition="String.IsEmpty(Control.GetLabel($PARAM[id]))">Conditional</animation>
+				</control>
+				<control type="label" id="$PARAM[id]">
+					<label>$PARAM[sub_label]</label>
+					<include>ThemeFont12</include>
+					<left>85</left>
+					<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					<height>100</height>
+					<width>1400</width>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="InfoDialogTopBarInfo">
+		<param name="id">33333</param>
+		<param name="posy">20</param>
+		<param name="color">white</param>
+		<param name="shadow">text_shadow</param>
+		<definition>
+			<control type="grouplist">
+				<left>100</left>
+				<right>100</right>
+				<top>$PARAM[posy]</top>
+				<animation effect="fade" start="0" end="100" time="300" delay="300">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+				<height>150</height>
+				<itemgap>0</itemgap>
+				<orientation>vertical</orientation>
+				<control type="label">
+					<width>100%</width>
+					<label>$PARAM[main_label]</label>
+					<include>ThemeFont52_title</include>
+					<textcolor>$PARAM[color]</textcolor>
+					<shadowcolor>$PARAM[shadow]</shadowcolor>
+					<height>65</height>
+					<align>center</align>
+					<scroll>true</scroll>
+					<animation effect="slide" start="0,0" end="0,25" time="0" condition="String.IsEmpty(Control.GetLabel($PARAM[id]))">Conditional</animation>
+				</control>
+				<control type="label" id="$PARAM[id]">
+					<label>$PARAM[sub_label]</label>
+					<left>85</left>
+					<textcolor>$PARAM[color]</textcolor>
+					<shadowcolor>$PARAM[shadow]</shadowcolor>
+					<align>center</align>
+					<height>100</height>
+					<width>100%</width>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="UpDownArrows">
+		<param name="up_posy">134</param>
+		<param name="down_posy">910</param>
+		<param name="posx">936</param>
+		<param name="visible">true</param>
+		<definition>
+			<control type="button" id="$PARAM[container_id]588">
+				<left>$PARAM[posx]</left>
+				<top>$PARAM[down_posy]</top>
+				<width>48</width>
+				<height>24</height>
+				<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">overlays/arrowdown.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[ThemeFocusHexVar]">overlays/arrowdown.png</texturenofocus>
+				<animation effect="zoom" start="100,0" end="100,100" center="auto" time="200" delay="10">VisibleChange</animation>
+				<animation effect="zoom" start="100,0" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
+				<animation effect="zoom" start="100,100" end="100,0" center="auto" time="200">WindowClose</animation>
+				<onclick>SetFocus($PARAM[container_id])</onclick>
+				<onclick>PageDown</onclick>
+				<visible>Container($PARAM[container_id]).HasNext + Control.IsVisible($PARAM[container_id])</visible>
+				<visible>$PARAM[visible]</visible>
+			</control>
+			<control type="button" id="$PARAM[container_id]589">
+				<left>$PARAM[posx]</left>
+				<top>$PARAM[up_posy]</top>
+				<width>48</width>
+				<height>24</height>
+				<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]" flipy="true">overlays/arrowdown.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[ThemeFocusHexVar]" flipy="true">overlays/arrowdown.png</texturenofocus>
+				<animation effect="zoom" start="100,0" end="100,100" center="auto" time="200" delay="10">VisibleChange</animation>
+				<animation effect="zoom" start="100,0" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
+				<animation effect="zoom" start="100,100" end="100,0" center="auto" time="200">WindowClose</animation>
+				<onclick>SetFocus($PARAM[container_id])</onclick>
+				<onclick>PageUp</onclick>
+				<visible>Container($PARAM[container_id]).HasPrevious + Control.IsVisible($PARAM[container_id])</visible>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="LeftRightArrows">
+		<param name="left_posx">445</param>
+		<param name="right_posx">1843</param>
+		<param name="posy">936</param>
+		<param name="visible">!System.HasActiveModalDialog</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[left_posx]</left>
+				<top>$PARAM[posy]</top>
+				<width>28</width>
+				<height>28</height>
+				<texture flipx="true" colordiffuse="$VAR[ThemeFocusHexVar]">overlays/arrowright.png</texture>
+				<animation effect="zoom" start="0,100" end="100,100" center="auto" time="200">VisibleChange</animation>
+				<animation effect="zoom" start="0,100" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
+				<animation effect="zoom" start="100,100" end="0,100" center="auto" time="200">WindowClose</animation>
+				<visible>Control.IsVisible($PARAM[list_id]) + Container($PARAM[list_id]).HasPrevious</visible>
+				<visible>$PARAM[visible]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[right_posx]</left>
+				<top>$PARAM[posy]</top>
+				<width>28</width>
+				<height>28</height>
+				<texture colordiffuse="$VAR[ThemeFocusHexVar]">overlays/arrowright.png</texture>
+				<animation effect="zoom" start="0,100" end="100,100" center="auto" time="200">VisibleChange</animation>
+				<animation effect="zoom" start="0,100" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
+				<animation effect="zoom" start="100,100" end="0,100" center="auto" time="200">WindowClose</animation>
+				<visible>Control.IsVisible($PARAM[list_id]) + Container($PARAM[list_id]).HasNext</visible>
+				<visible>$PARAM[visible]</visible>
+			</control>
+			<control type="button" id="$PARAM[list_id]500">
+				<left>$PARAM[left_posx]</left>
+				<top>$PARAM[posy]</top>
+				<width>28</width>
+				<height>28</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick>Control.Move($PARAM[list_id],-1)</onclick>
+				<visible allowhiddenfocus="true">Container($PARAM[list_id]).HasPrevious + [Control.HasFocus($PARAM[list_id]) | Control.HasFocus($PARAM[list_id]500)]</visible>
+			</control>
+			<control type="button" id="$PARAM[list_id]501">
+				<left>$PARAM[right_posx]</left>
+				<top>$PARAM[posy]</top>
+				<width>28</width>
+				<height>28</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick>Control.Move($PARAM[list_id],1)</onclick>
+				<visible allowhiddenfocus="true">Container($PARAM[list_id]).HasNext + [Control.HasFocus($PARAM[list_id]) | Control.HasFocus($PARAM[list_id]501)]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="DialogBackgroundCommons">
+		<control type="image">
+			<left>-2000</left>
+			<top>-2000</top>
+			<width>6000</width>
+			<height>6000</height>
+			<animation effect="fade" time="300">VisibleChange</animation>
+			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<texture colordiffuse="80000000">colors/black.png</texture>
+			<visible>$PARAM[darken_bg]</visible>
+		</control>
+		<control type="button">
+			<left>-2000</left>
+			<top>-2000</top>
+			<width>6000</width>
+			<height>6000</height>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<include content="DialogBackground">
+			<param name="width" value="$PARAM[width]" />
+			<param name="height" value="$PARAM[height]" />
+			<param name="header_label" value="$PARAM[header_label]" />
+			<param name="header_id" value="$PARAM[header_id]" />
+		</include>
+	</include>
+	<!-- X de cerrar: un boton por tema, con su textura de foco (los $VAR no valen en texturefocus). -->
+	<include name="CloseX">
+		<param name="onclick">Action(close)</param>
+		<param name="mac_visible">Skin.HasSetting(mac_theme)</param>
+		<param name="win10_h">70</param>
+		<param name="win10_sfx"></param>
+		<definition>
+			<include content="CloseX95" condition="$EXP[theme_95]">
+				<param name="onclick" value="$PARAM[onclick]" />
+			</include>
+			<include content="CloseXXp" condition="$EXP[theme_xp]">
+				<param name="onclick" value="$PARAM[onclick]" />
+			</include>
+			<include content="CloseXWin7" condition="$EXP[theme_win7]">
+				<param name="onclick" value="$PARAM[onclick]" />
+			</include>
+			<include content="CloseXWin10" condition="$EXP[theme_win10]">
+				<param name="onclick" value="$PARAM[onclick]" />
+				<param name="win10_h" value="$PARAM[win10_h]" />
+				<param name="win10_sfx" value="$PARAM[win10_sfx]" />
+			</include>
+			<include content="CloseXWin11" condition="$EXP[theme_win11]">
+				<param name="onclick" value="$PARAM[onclick]" />
+			</include>
+			<include content="CloseXLinux" condition="$EXP[theme_linux]">
+				<param name="onclick" value="$PARAM[onclick]" />
+			</include>
+			<include content="CloseXMac" condition="$EXP[theme_mac]">
+				<param name="onclick" value="$PARAM[onclick]" />
+				<param name="mac_visible" value="$PARAM[mac_visible]" />
+			</include>
+		</definition>
+	</include>
+	<include name="DialogBackground">
+		<definition>
+			<control type="group">
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<include content="DialogBackground95" condition="$EXP[theme_95]">
+					<param name="header_id" value="$PARAM[header_id]" />
+					<param name="header_label" value="$PARAM[header_label]" />
+				</include>
+				<include content="DialogBackgroundXp" condition="$EXP[theme_xp]">
+					<param name="header_id" value="$PARAM[header_id]" />
+					<param name="header_label" value="$PARAM[header_label]" />
+				</include>
+				<include content="DialogBackgroundWin7" condition="$EXP[theme_win7]">
+					<param name="header_id" value="$PARAM[header_id]" />
+					<param name="header_label" value="$PARAM[header_label]" />
+				</include>
+				<include content="DialogBackgroundWin10" condition="$EXP[theme_win10]">
+					<param name="header_id" value="$PARAM[header_id]" />
+					<param name="header_label" value="$PARAM[header_label]" />
+				</include>
+				<include content="DialogBackgroundWin11" condition="$EXP[theme_win11]">
+					<param name="header_id" value="$PARAM[header_id]" />
+					<param name="header_label" value="$PARAM[header_label]" />
+				</include>
+				<include content="DialogBackgroundLinux" condition="$EXP[theme_linux]">
+					<param name="header_id" value="$PARAM[header_id]" />
+					<param name="header_label" value="$PARAM[header_label]" />
+				</include>
+				<include content="DialogBackgroundMac" condition="$EXP[theme_mac]">
+					<param name="header_id" value="$PARAM[header_id]" />
+					<param name="header_label" value="$PARAM[header_label]" />
+				</include>
+				<control type="button" id="22002">
+					<description>button overlay to avoid closing in dialog area</description>
+					<left>0</left>
+					<top>0</top>
+					<right>0</right>
+					<bottom>0</bottom>
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+				<include content="CloseX">
+					<param name="mac_visible" value="false" />
+				</include>
+				<include content="DialogBackgroundMacButtons" condition="$EXP[theme_mac]" />
+			</control>
+		</definition>
+	</include>
+	<!-- Manzana: fecha y hora, Wi-Fi y bateria. Van en la barra de menus del Home y en la barra de titulo del resto de ventanas, con el color y la altura que pase cada una. -->
+	<include name="MacStatus">
+		<param name="color">FF1D1D1F</param>
+		<param name="shadow">00FFFFFF</param>
+		<param name="height">34</param>
+		<param name="wifi_top">8</param>
+		<param name="bat_top">9</param>
+		<definition>
+			<control type="label">
+				<right>158</right>
+				<top>0</top>
+				<width>500</width>
+				<height>$PARAM[height]</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>font12_mac</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<shadowcolor>$PARAM[shadow]</shadowcolor>
+				<label>$INFO[System.Date(DDD DD MMM)]  $INFO[System.Time]</label>
+				<visible>Integer.IsGreater(System.BatteryLevel,0)</visible>
+			</control>
+			<!-- Sin bateria, wifi y fecha ocupan su sitio: 62 = 16 de margen + 24 del wifi + 22 de separacion. -->
+			<control type="label">
+				<right>62</right>
+				<top>0</top>
+				<width>500</width>
+				<height>$PARAM[height]</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>font12_mac</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<shadowcolor>$PARAM[shadow]</shadowcolor>
+				<label>$INFO[System.Date(DDD DD MMM)]  $INFO[System.Time]</label>
+				<visible>!Integer.IsGreater(System.BatteryLevel,0)</visible>
+			</control>
+			<!-- Indicadores como los de Manzana: Wi-Fi si hay red, y bateria con su porcentaje si el equipo la tiene (System.BatteryLevel).
+			     El relleno de la bateria va en 5 pasos; rojo con 15 % o menos. -->
+			<control type="image">
+				<right>112</right>
+				<top>$PARAM[wifi_top]</top>
+				<width>24</width>
+				<height>18</height>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$PARAM[color]">icons/mac-wifi-22.png</texture>
+				<visible>System.HasNetwork + Integer.IsGreater(System.BatteryLevel,0)</visible>
+			</control>
+			<control type="image">
+				<right>16</right>
+				<top>$PARAM[wifi_top]</top>
+				<width>24</width>
+				<height>18</height>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$PARAM[color]">icons/mac-wifi-22.png</texture>
+				<visible>System.HasNetwork + !Integer.IsGreater(System.BatteryLevel,0)</visible>
+			</control>
+			<control type="label">
+				<right>58</right>
+				<top>0</top>
+				<width>50</width>
+				<height>$PARAM[height]</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>font10_mac</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<shadowcolor>$PARAM[shadow]</shadowcolor>
+				<label>$INFO[System.BatteryLevel]</label>
+				<visible>Integer.IsGreater(System.BatteryLevel,0)</visible>
+			</control>
+			<control type="group">
+				<right>16</right>
+				<top>$PARAM[bat_top]</top>
+				<width>34</width>
+				<height>16</height>
+				<visible>Integer.IsGreater(System.BatteryLevel,0)</visible>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>34</width>
+					<height>16</height>
+					<texture colordiffuse="$PARAM[color]">icons/mac-battery-34.png</texture>
+				</control>
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<width>26</width>
+					<height>10</height>
+					<texture colordiffuse="$PARAM[color]">colors/white.png</texture>
+					<visible>Integer.IsGreater(System.BatteryLevel,87)</visible>
+				</control>
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<width>20</width>
+					<height>10</height>
+					<texture colordiffuse="$PARAM[color]">colors/white.png</texture>
+					<visible>!Integer.IsGreater(System.BatteryLevel,87) + Integer.IsGreater(System.BatteryLevel,62)</visible>
+				</control>
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<width>14</width>
+					<height>10</height>
+					<texture colordiffuse="$PARAM[color]">colors/white.png</texture>
+					<visible>!Integer.IsGreater(System.BatteryLevel,62) + Integer.IsGreater(System.BatteryLevel,37)</visible>
+				</control>
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<width>8</width>
+					<height>10</height>
+					<texture colordiffuse="$PARAM[color]">colors/white.png</texture>
+					<visible>!Integer.IsGreater(System.BatteryLevel,37) + Integer.IsGreater(System.BatteryLevel,15)</visible>
+				</control>
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<width>4</width>
+					<height>10</height>
+					<texture colordiffuse="FFFF3B30">colors/white.png</texture>
+					<visible>!Integer.IsGreater(System.BatteryLevel,15)</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- Manzana: barra de menus superior (34 px, E8E8E8 al 90 %) en todas las ventanas. A la izquierda identificador de la app y nombre de ventana; a la derecha fecha y hora. -->
+	<include name="MacMenuBar">
+		<param name="name"></param>
+		<definition>
+			<control type="group">
+				<visible>Skin.HasSetting(mac_theme)</visible>
+				<control type="image">
+					<left>0</left>
+					<right>0</right>
+					<top>0</top>
+					<height>34</height>
+					<texture colordiffuse="00FFFFFF">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<right>0</right>
+					<top>0</top>
+					<height>64</height>
+					<texture colordiffuse="$VAR[MacBarScrimVar]">windows/mac-bar-scrim.png</texture>
+				</control>
+				<control type="image">
+					<left>14</left>
+					<top>6</top>
+					<width>22</width>
+					<height>22</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="$VAR[MacBarTextVar]">icons/mac-apple-22-w.png</texture>
+				</control>
+				<control type="label">
+					<left>48</left>
+					<top>0</top>
+					<width>150</width>
+					<height>34</height>
+					<aligny>center</aligny>
+					<font>font25_title_mac</font>
+					<textcolor>$VAR[MacBarTextVar]</textcolor>
+					<shadowcolor>$VAR[MacBarShadowVar]</shadowcolor>
+					<label>loioskin</label>
+				</control>
+				<control type="label">
+					<left>200</left>
+					<top>0</top>
+					<width>600</width>
+					<height>34</height>
+					<aligny>center</aligny>
+					<font>font12_mac</font>
+					<textcolor>$VAR[MacBarTextVar]</textcolor>
+					<shadowcolor>$VAR[MacBarShadowVar]</shadowcolor>
+					<label>$PARAM[name]</label>
+				</control>
+				<include content="MacStatus">
+					<param name="color" value="$VAR[MacBarTextVar]" />
+					<param name="shadow" value="$VAR[MacBarShadowVar]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+	<!-- Barra de titulo del tema en ventanas secundarias (70 px de alto). -->
+	<include name="WindowTitleBar">
+		<param name="breadcrumbs_label"></param>
+		<definition>
+			<control type="group">
+				<visible>!Window.IsActive(home)</visible>
+				<include content="TitleBar95" condition="$EXP[theme_95]" />
+				<include content="TitleBarXp" condition="$EXP[theme_xp]" />
+				<include content="TitleBarWin7" condition="$EXP[theme_win7]" />
+				<include content="TitleBarWin10" condition="$EXP[theme_win10]" />
+				<include content="TitleBarWin11" condition="$EXP[theme_win11]" />
+				<include content="TitleBarWin11Dark" condition="$EXP[theme_win11]" />
+				<include content="TitleBarLinux" condition="$EXP[theme_linux]" />
+				<include content="TitleBarWin11Buttons" condition="$EXP[theme_win11]" />
+				<include content="CloseX">
+					<param name="mac_visible" value="false" />
+					<param name="win10_h" value="52" />
+					<param name="win10_sfx" value="-s" />
+				</include>
+				<include content="TitleBarMac" condition="$EXP[theme_mac]" />
+			</control>
+		</definition>
+	</include>
+	<include name="TopBar">
+		<param name="sublabel">$INFO[Container.SortMethod,$LOCALIZE[31022]: ,  •  ]$INFO[Container.CurrentItem,, / ]$INFO[Container.NumItems]</param>
+		<param name="breadcrumbs_color">white</param>
+		<param name="breadcrumbs_shadow">text_shadow</param>
+		<param name="breadcrumbs_font" default="ThemeFont32_title" />
+		<definition>
+			<control type="group">
+				<animation effect="slide" end="0,-112" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
+				<depth>DepthBars</depth>
+				<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(startup)] + !Window.IsVisible(1109)">WindowOpen</animation>
+				<include content="WindowTitleBar">
+					<param name="breadcrumbs_label" value="$PARAM[breadcrumbs_label]" />
+				</include>
+				<include content="TopBarBreadcrumbs" condition="!$EXP[theme_mac] + !$EXP[theme_linux]">
+					<param name="width" value="900" />
+					<param name="visible" value="Player.HasMedia" />
+					<param name="breadcrumbs_label" value="$PARAM[breadcrumbs_label]" />
+					<param name="breadcrumbs_color" value="$PARAM[breadcrumbs_color]" />
+					<param name="breadcrumbs_shadow" value="$PARAM[breadcrumbs_shadow]" />
+					<param name="breadcrumbs_font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<include content="TopBarBreadcrumbsMac" condition="$EXP[theme_mac] | $EXP[theme_linux]">
+					<param name="width" value="1100" />
+					<param name="visible" value="Player.HasMedia" />
+					<param name="breadcrumbs_label" value="$PARAM[breadcrumbs_label]" />
+					<param name="breadcrumbs_color" value="$PARAM[breadcrumbs_color]" />
+					<param name="breadcrumbs_shadow" value="$PARAM[breadcrumbs_shadow]" />
+					<param name="breadcrumbs_font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<include content="TopBarBreadcrumbs" condition="!$EXP[theme_mac] + !$EXP[theme_linux]">
+					<param name="width" value="1800" />
+					<param name="visible" value="!Player.HasMedia" />
+					<param name="breadcrumbs_label" value="$PARAM[breadcrumbs_label]" />
+					<param name="breadcrumbs_color" value="$PARAM[breadcrumbs_color]" />
+					<param name="breadcrumbs_shadow" value="$PARAM[breadcrumbs_shadow]" />
+					<param name="breadcrumbs_font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<include content="TopBarBreadcrumbsMac" condition="$EXP[theme_mac] | $EXP[theme_linux]">
+					<param name="width" value="1850" />
+					<param name="visible" value="!Player.HasMedia" />
+					<param name="breadcrumbs_label" value="$PARAM[breadcrumbs_label]" />
+					<param name="breadcrumbs_color" value="$PARAM[breadcrumbs_color]" />
+					<param name="breadcrumbs_shadow" value="$PARAM[breadcrumbs_shadow]" />
+					<param name="breadcrumbs_font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<control type="button">
+					<top>0</top>
+					<width>200</width>
+					<height>100</height>
+					<label></label>
+					<onclick>Action(Back)</onclick>
+					<visible>!Window.IsActive(home)</visible>
+					<texturefocus />
+					<texturenofocus />
+				</control>
+				<control type="label" id="18900">
+					<top>66</top>
+					<label>$PARAM[sublabel]</label>
+					<left>35</left>
+					<include>ThemeFont12</include>
+					<aligny>center</aligny>
+					<textcolor>$VAR[ThemeSubLabelTextHexVar]</textcolor>
+					<shadowcolor>$VAR[ThemeSubLabelShadowVar]</shadowcolor>
+					<height>30</height>
+					<width>900</width>
+					<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+					<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+					<animation effect="slide" end="70,0" time="200" reversible="true" condition="Control.IsVisible(799)">Conditional</animation>
+					<animation effect="slide" end="0,6" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+					<!-- Barra de 70 px en 95/XP/7/11/Linux: a top 66 el texto rozaba el borde de la barra. Las listas arrancan en list_top_offset (110) para dejarle sitio. Win10 (barra de 52) y Manzana ya tienen su hueco -->
+					<animation effect="slide" end="0,8" time="0" condition="!$EXP[theme_win10] + !Skin.HasSetting(mac_theme)">Conditional</animation>
+				</control>
+				<control type="grouplist">
+					<top>0</top>
+					<align>right</align>
+					<right>190</right>
+					<height>70</height>
+					<animation effect="slide" end="-320,-13" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+					<!-- Win10 y Win11: los botones de titulo miden 98 px cada uno; el reloj se aparta de ellos. -->
+					<animation effect="slide" end="-110,0" time="0" condition="$EXP[theme_win11]">Conditional</animation>
+					<animation effect="slide" end="-110,-9" time="0" condition="$EXP[theme_win10]">Conditional</animation>
+					<orientation>horizontal</orientation>
+					<width>900</width>
+					<itemgap>10</itemgap>
+					<visible>!Window.IsVisible(extendedprogressdialog) + !Window.IsActive(fullscreenvideo)</visible>
+					<animation effect="fade" time="150">VisibleChange</animation>
+					<control type="group">
+						<width>600</width>
+						<visible>!Control.IsVisible(503) + Player.HasMedia + String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia))</visible>
+						<animation effect="fade" time="200">VisibleChange</animation>
+						<control type="grouplist">
+							<left>-75</left>
+							<orientation>horizontal</orientation>
+							<height>38</height>
+							<top>14</top>
+							<align>right</align>
+							<width>660</width>
+							<itemgap>5</itemgap>
+							<usecontrolcoords>true</usecontrolcoords>
+							<control type="image">
+								<top>4</top>
+								<width>32</width>
+								<height>32</height>
+								<aspectratio>keep</aspectratio>
+								<texture colordiffuse="$VAR[ThemeBarTitleTextHexVar]">$VAR[NowPlayingIconVar]</texture>
+							</control>
+							<control type="label">
+								<label>$INFO[Player.Title]</label>
+								<include>ThemeFont27</include>
+								<textcolor>$VAR[ThemeBarTitleTextHexVar]</textcolor>
+								<shadowcolor>$VAR[ThemeBarTitleShadowVar]</shadowcolor>
+								<height>35</height>
+								<width min="1" max="602">auto</width>
+							</control>
+						</control>
+						<control type="label" id="7700">
+							<label>$VAR[NowPlayingSublabelVar]</label>
+							<left>-44</left>
+							<top>44</top>
+							<include>ThemeFont12</include>
+							<textcolor>$VAR[ThemeBarTitleTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeBarTitleShadowVar]</shadowcolor>
+							<height>25</height>
+							<width>630</width>
+							<align>right</align>
+							<scroll>true</scroll>
+						</control>
+					</control>
+					<control type="group">
+						<visible>Integer.IsGreater(System.ProfileCount,1) + !Player.HasMedia</visible>
+						<control type="image">
+							<visible>Skin.HasSetting(show_profileavatar)</visible>
+							<top>25</top>
+							<left>-70</left>
+							<width>50</width>
+							<height>50</height>
+							<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(screencalibration)">WindowClose</animation>
+							<texture>$INFO[System.ProfileThumb]</texture>
+							<aspectratio>scale</aspectratio>
+						</control>
+						<control type="label">
+							<visible>Skin.HasSetting(show_profilename)</visible>
+							<include>ThemeFont45</include>
+							<align>right</align>
+							<left>-630</left>
+							<textcolor>$VAR[ThemeBarTitleTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeBarTitleShadowVar]</shadowcolor>
+							<aligny>center</aligny>
+							<height>70</height>
+							<width max="600">auto</width>
+							<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(screencalibration)">WindowClose</animation>
+							<label>$INFO[System.ProfileName]</label>
+						</control>
+					</control>
+					<!-- Reloj en la barra de titulo para ventanas secundarias. -->
+					<include content="TopBarClock" condition="!$EXP[theme_mac]" />
+				</control>
+				<control type="grouplist">
+					<right>10</right>
+					<top>70</top>
+					<width>800</width>
+					<height>100</height>
+					<align>right</align>
+					<itemgap>5</itemgap>
+					<orientation>horizontal</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="label">
+						<height>50</height>
+						<width>auto</width>
+						<aligny>center</aligny>
+						<textoffsetx>-8</textoffsetx>
+						<label>$INFO[System.AlarmPos]</label>
+						<visible>System.HasAlarm(shutdowntimer)</visible>
+					</control>
+					<control type="image">
+						<top>16</top>
+						<width>40</width>
+						<height>22</height>
+						<fadetime>300</fadetime>
+						<aspectratio aligny="center" align="left">keep</aspectratio>
+						<texture>icons/power.png</texture>
+						<visible>System.HasAlarm(shutdowntimer)</visible>
+					</control>
+					<control type="label">
+						<height>50</height>
+						<width>auto</width>
+						<aligny>center</aligny>
+						<label>$INFO[Weather.Data(Current.Temperature)]</label>
+						<visible>Skin.HasSetting(show_weatherinfo) + Weather.IsFetched</visible>
+						<visible>!Window.IsActive(weather) + [!Window.IsActive(home) | ![[!Skin.HasSetting(home_list_mode) + [[String.IsEqual(Container(9010).ListItem.Property(id),weather) + !String.IsEqual(Window(home).Property(menucol),2)] | [String.IsEqual(Container(9011).ListItem.Property(id),weather) + String.IsEqual(Window(home).Property(menucol),2)]]] | [Skin.HasSetting(home_list_mode) + String.IsEqual(Container(9020).ListItem.Property(id),weather)]]]</visible>
+					</control>
+					<control type="image">
+						<top>1</top>
+						<width>50</width>
+						<height>50</height>
+						<fadetime>300</fadetime>
+						<aspectratio aligny="center" align="left">keep</aspectratio>
+						<texture>$INFO[Weather.Data(Current.FanartCode),weather/small/,.png]</texture>
+						<visible>Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.Data(Current.FanartCode),na)]</visible>
+						<visible>!Window.IsActive(weather) + [!Window.IsActive(home) | ![[!Skin.HasSetting(home_list_mode) + [[String.IsEqual(Container(9010).ListItem.Property(id),weather) + !String.IsEqual(Window(home).Property(menucol),2)] | [String.IsEqual(Container(9011).ListItem.Property(id),weather) + String.IsEqual(Window(home).Property(menucol),2)]]] | [Skin.HasSetting(home_list_mode) + String.IsEqual(Container(9020).ListItem.Property(id),weather)]]]</visible>
+					</control>
+					<control type="image">
+						<top>8</top>
+						<left>-20</left>
+						<width>74</width>
+						<height>40</height>
+						<fadetime>300</fadetime>
+						<aspectratio aligny="center" align="center">keep</aspectratio>
+						<texture>dialogs/volume/mute.png</texture>
+						<visible>Player.Muted</visible>
+					</control>
+				</control>
+				<control type="label" id="23000">
+					<top>0</top>
+					<left>0</left>
+					<label>$INFO[ListItem.SortLetter]</label>
+					<include>ThemeFont_MainMenu</include>
+					<width>100%</width>
+					<height>80</height>
+					<align>center</align>
+					<visible>!System.HasActiveModalDialog</visible>
+					<visible>Container.Scrolling</visible>
+					<visible>!Container.Content(seasons)</visible>
+					<visible>Container.SortMethod(1) | Container.SortMethod(4) | Container.SortMethod(12) | Container.SortMethod(10) | Container.SortMethod(7) | Container.SortMethod(29) | Container.SortMethod(17)</visible>
+					<animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
+					<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+				</control>
+			</control>
+			<include condition="!Window.IsActive(home)">TopBarBackButton</include>
+		</definition>
+	</include>
+	<include name="TopBarLabels">
+		<param name="breadcrumbs_color">white</param>
+		<param name="breadcrumbs_shadow">text_shadow</param>
+		<param name="breadcrumbs_font" default="ThemeFont32_title" />
+	<definition>
+			<left>35</left>
+			<description>Left side of top bar</description>
+			<top>0</top>
+			<height>70</height>
+			<orientation>horizontal</orientation>
+			<usecontrolcoords>true</usecontrolcoords>
+			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<animation effect="slide" end="70,0" time="200" reversible="true" condition="Control.IsVisible(799)">Conditional</animation>
+			<control type="label">
+				<label>$PARAM[breadcrumbs_label]</label>
+				<include content="BreadcrumbsLabel">
+					<param name="color" value="$VAR[ThemeBarTitleTextHexVar]" />
+					<param name="shadow" value="$VAR[ThemeBarTitleShadowVar]" />
+					<param name="font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+			</control>
+			<control type="label">
+				<label>$INFO[Container.ShowTitle, / ]</label>
+				<include content="BreadcrumbsLabel">
+					<param name="color" value="$VAR[ThemeBarTitleTextHexVar]" />
+					<param name="shadow" value="$VAR[ThemeBarTitleShadowVar]" />
+					<param name="font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<visible>!String.IsEmpty(Container.ShowTitle) + !String.IsEqual(Container.ShowTitle,Container.FolderName)</visible>
+			</control>
+			<control type="label">
+				<label>$INFO[Container.FolderName, / ]</label>
+				<include content="BreadcrumbsLabel">
+					<param name="color" value="$VAR[ThemeBarTitleTextHexVar]" />
+					<param name="shadow" value="$VAR[ThemeBarTitleShadowVar]" />
+					<param name="font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<visible>![Container.Content() + Window.IsActive(videos)]</visible>
+				<visible>![Window.IsActive(MyPVRChannels.xml) | Window.IsActive(MyPVRTimers.xml) | Window.IsActive(MyPVRRecordings.xml) | Window.IsActive(MyPVRSearch.xml) | Window.IsActive(MyPVRProviders.xml)]</visible>
+			</control>
+			<control type="label">
+				<label>$VAR[BreadcrumbsVideoAssetTypeVar, / ]</label>
+				<include content="BreadcrumbsLabel">
+					<param name="color" value="$VAR[ThemeBarTitleTextHexVar]" />
+					<param name="shadow" value="$VAR[ThemeBarTitleShadowVar]" />
+					<param name="font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<visible>$EXP[videoasset_true]</visible>
+			</control>
+			<control type="label">
+				<label>$INFO[Container.PluginCategory, / ]</label>
+				<include content="BreadcrumbsLabel">
+					<param name="color" value="$VAR[ThemeBarTitleTextHexVar]" />
+					<param name="shadow" value="$VAR[ThemeBarTitleShadowVar]" />
+					<param name="font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<visible>!String.isempty(Container.PluginCategory)</visible>
+			</control>
+			<control type="label">
+				<label>$INFO[Control.GetLabel(10),: ]</label>
+				<include content="BreadcrumbsLabel">
+					<param name="color" value="$VAR[ThemeBarTitleTextHexVar]" />
+					<param name="shadow" value="$VAR[ThemeBarTitleShadowVar]" />
+					<param name="font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<visible>!String.IsEqual(Control.GetLabel(10),$LOCALIZE[16100]) + Window.IsActive(videos)</visible>
+			</control>
+			<control type="label">
+				<left>10</left>
+				<label>($LOCALIZE[31052])</label>
+				<include content="BreadcrumbsLabel">
+					<param name="color" value="$VAR[ThemeBarTitleTextHexVar]" />
+					<param name="shadow" value="$VAR[ThemeBarTitleShadowVar]" />
+					<param name="font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<visible>Container.Filtered</visible>
+			</control>
+	</definition>
+	</include>
+	<include name="BreadcrumbsLabel">
+		<param name="color">white</param>
+		<param name="shadow">text_shadow</param>
+		<param name="font" default="ThemeFont45" />
+	<definition>
+			<include>$PARAM[font]</include>
+			<textcolor>$PARAM[color]</textcolor>
+			<shadowcolor>$PARAM[shadow]</shadowcolor>
+			<top>0</top>
+			<height>70</height>
+			<aligny>center</aligny>
+			<width>auto</width>
+	</definition>
+	</include>
+	<include name="ColoredBackgroundImages">
+		<include content="ThemeBackground95" condition="$EXP[theme_95]" />
+		<include content="ThemeBackgroundXp" condition="$EXP[theme_xp]" />
+		<include content="ThemeBackgroundWin7" condition="$EXP[theme_win7]" />
+		<include content="ThemeBackgroundWin10" condition="$EXP[theme_win10]" />
+		<include content="ThemeBackgroundMac" condition="$EXP[theme_mac]" />
+		<!-- Manzana, zona de add-ons: cuerpo de Estuary tal cual (fondo azul teal con trama). -->
+		<control type="image">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<texture background="true" colordiffuse="FF0E597E">special://skin/extras/backgrounds/estuary-primary.jpg</texture>
+			<visible>[$EXP[mac_addons_dark] + !Window.IsActive(home)] | [$EXP[addons_dark] + [$EXP[theme_win10] | [$EXP[theme_win11] + !$EXP[win11_dark]]]]</visible>
+		</control>
+		<control type="image">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<texture background="true" colordiffuse="330BAA8E">special://skin/extras/backgrounds/pattern1.png</texture>
+			<visible>[$EXP[mac_addons_dark] + !Window.IsActive(home)] | [$EXP[addons_dark] + [$EXP[theme_win10] | [$EXP[theme_win11] + !$EXP[win11_dark]]]]</visible>
+		</control>
+		<!-- Ventanitas 11 oscuro: la zona de add-ons usa el gris Mica en vez del azul del tema. -->
+		<control type="image">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<texture colordiffuse="$VAR[Win11WindowTintVar]">colors/white.png</texture>
+			<visible>$EXP[addons_dark] + $EXP[win11_dark]</visible>
+		</control>
+		<include content="ThemeBackgroundWin11" condition="$EXP[theme_win11]" />
+		<include content="ThemeBackgroundLinux" condition="$EXP[theme_linux]" />
+		<!-- XP: fuera del Home, el escritorio va liso como el Explorador, para
+		     que la lista y los rotulos se lean sobre panel claro y no sobre
+		     las nubes. La capa lateral del Home se queda azul Explorer. -->
+		<include content="ThemeBackgroundXpSurface" condition="$EXP[theme_xp]" />
+		<!-- Superficie lisa para vistas fuera del Home en tema Ventanitas 7 -->
+		<include content="ThemeBackgroundWin7Surface" condition="$EXP[theme_win7]" />
+		<!-- Superficie de fondo de ventana para vistas secundarias. -->
+		<control type="image">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<texture colordiffuse="$VAR[ThemeWinSurfaceHexVar]">colors/white.png</texture>
+			<!-- Win10/Win11 (fondo de Estuary, como Manzana) y Win7 sin fanart (su aurora) dejan ver su fondo propio en la zona de add-ons; Win7 con fanart lleva azul liso debajo. -->
+			<visible>$EXP[win_surface] + ![$EXP[mac_addons_dark] + !Window.IsActive(home)] + ![$EXP[addons_dark] + [$EXP[theme_win10] | $EXP[theme_win11] | [$EXP[theme_win7] + !$EXP[addons_fanart_hay]]]]</visible>
+		</control>
+		<!-- Win11, solo Favoritos: degradado azul a lavanda sobre la superficie lisa, para que las tarjetas no floten sobre blanco. -->
+		<include content="ThemeBackgroundWin11Favourites" condition="$EXP[theme_win11]" />
+	</include>
+	<include name="DefaultBackground">
+		<definition>
+			<control type="videowindow">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<visible>Player.HasVideo</visible>
+				<visible>!Slideshow.IsActive</visible>
+			</control>
+			<control type="visualisation">
+				<include>FullScreenDimensions</include>
+				<visible>!Slideshow.IsActive</visible>
+				<visible>Player.HasAudio + String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia)) + Visualisation.Enabled</visible>
+			</control>
+			<control type="group">
+				<include>FullScreenDimensions</include>
+				<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
+				<control type="group">
+					<animation effect="fade" start="100" end="100" time="0" condition="!Control.IsVisible(31111)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="300" condition="Window.Previous(fullscreenvideo) | Window.Previous(FullscreenGame) | Window.Previous(startup)">WindowOpen</animation>
+					<include>ColoredBackgroundImages</include>
+				</control>
+				<control type="group" id="31111">
+					<!-- Condiciones combinadas con AND: omitir false explicito para no anular la visibilidad del fanart. -->
+					<visible>![$EXP[win_surface] + ![$EXP[mac_addons_dark] + !Window.IsActive(home)] + !$EXP[addons_dark]] + !Window.IsActive(Home) + [![Player.HasVideo | [Player.HasAudio + Visualisation.Enabled + !String.IsEmpty(Visualisation.Name)]] | !String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia))]</visible>
+					<depth>DepthBackground</depth>
+					<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
+					<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+					<animation effect="fade" time="400">VisibleChange</animation>
+					<control type="image" id="32111">
+						<include>FullScreenDimensions</include>
+						<aspectratio>scale</aspectratio>
+						<fadetime>400</fadetime>
+						<animation effect="fade" time="400">VisibleChange</animation>
+						<texture background="true" colordiffuse="37FFFFFF">$VAR[MediaFanartVar]</texture>
+						<visible>!Control.IsVisible(502) | $EXP[infodialog_active]</visible>
+					</control>
+					<control type="image">
+						<left>-3</left>
+						<top>0</top>
+						<right>1193</right>
+						<height>100%</height>
+						<aspectratio aligny="center">scale</aspectratio>
+						<fadetime>400</fadetime>
+						<include>OpenClose_Left</include>
+						<animation effect="fade" time="400">VisibleChange</animation>
+						<texture background="true" colordiffuse="37FFFFFF">$VAR[PosterVar]</texture>
+						<visible>!Control.IsVisible(32111)</visible>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="BottomBar">
+		<param name="info_visible">false</param>
+		<param name="textcolor">$VAR[ThemeBottomBarTextHexVar]</param>
+		<definition>
+			<control type="group">
+				<animation effect="slide" end="0,112" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
+				<depth>DepthBars</depth>
+				<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(visualisation) | Window.Next(screencalibration)">WindowClose</animation>
+				<animation effect="fade" start="0" end="100" time="300" condition="Window.Previous(fullscreenvideo) | Window.Previous(startup) | Window.Previous(visualisation)">WindowOpen</animation>
+				<bottom>0</bottom>
+				<control type="group">
+					<visible>$PARAM[info_visible]</visible>
+					<visible>!System.HasActiveModalDialog</visible>
+					<visible>!Skin.HasSetting(touchmode)</visible>
+					<animation effect="fade" time="400">VisibleChange</animation>
+					<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
+					<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+					<control type="button">
+						<bottom>20</bottom>
+						<left>24</left>
+						<width>36</width>
+						<height>36</height>
+						<animation effect="rotate" end="-90" center="auto" time="200" reversible="true" condition="Control.IsVisible(51) | Control.IsVisible(53)">Conditional</animation>
+						<texturefocus colordiffuse="$PARAM[textcolor]">frame/menu-nofo.png</texturefocus>
+						<texturenofocus colordiffuse="$PARAM[textcolor]">frame/menu-nofo.png</texturenofocus>
+						<animation effect="fade" time="200">VisibleChange</animation>
+						<!-- Manzana en plugins: el foco entra por Inicio, en la fila de arriba. -->
+						<onclick condition="!String.IsEmpty(Container.PluginName) + Window.IsVisible(videos)">SetFocus(9900)</onclick>
+						<onclick condition="String.IsEmpty(Container.PluginName) | !Window.IsVisible(videos)">SetFocus(9000)</onclick>
+						<visible>!Control.IsVisible(6160)</visible>
+					</control>
+					<control type="button" id="6160">
+						<bottom>20</bottom>
+						<left>24</left>
+						<width>36</width>
+						<height>36</height>
+						<texturefocus colordiffuse="white">icons/menu.png</texturefocus>
+						<texturenofocus colordiffuse="FF000000">icons/menu.png</texturenofocus>
+						<animation effect="fade" time="200">VisibleChange</animation>
+						<onclick>SetFocus(9000)</onclick>
+						<visible>Window.IsActive(MyPVRGuide.xml)</visible>
+					</control>
+					<control type="button">
+						<bottom>16</bottom>
+						<left>76</left>
+						<width>300</width>
+						<height>44</height>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						<label>$LOCALIZE[33063]</label>
+						<textcolor>$PARAM[textcolor]</textcolor>
+						<onclick condition="!String.IsEmpty(Container.PluginName) + Window.IsVisible(videos)">SetFocus(9900)</onclick>
+						<onclick condition="String.IsEmpty(Container.PluginName) | !Window.IsVisible(videos)">SetFocus(9000)</onclick>
+						<texturefocus />
+						<texturenofocus />
+					</control>
+				</control>
+				<include>TouchButtons</include>
+			</control>
+		</definition>
+	</include>
+	<include name="BottomBarTwoListInfo">
+		<param name="textcolor">white</param>
+	<definition>
+			<control type="group">
+				<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<control type="grouplist">
+					<orientation>horizontal</orientation>
+					<align>right</align>
+					<bottom>0</bottom>
+					<height>65</height>
+					<itemgap>10</itemgap>
+					<right>24</right>
+					<width>1200</width>
+					<control type="label">
+						<width>auto</width>
+						<height>48</height>
+						<aligny>center</aligny>
+						<align>right</align>
+						<textcolor>$PARAM[textcolor]</textcolor>
+						<label>$INFO[Container($PARAM[right_container_id]).CurrentItem,, / ]$INFO[Container($PARAM[right_container_id]).NumItems]</label>
+					</control>
+					<control type="image">
+						<width>54</width>
+						<height>44</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="$PARAM[textcolor]">frame/item-count.png</texture>
+					</control>
+				</control>
+				<control type="grouplist">
+					<orientation>horizontal</orientation>
+					<bottom>0</bottom>
+					<height>65</height>
+					<left>24</left>
+					<width>1200</width>
+					<itemgap>10</itemgap>
+					<control type="image">
+						<width>54</width>
+						<height>44</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="$PARAM[textcolor]">frame/item-count.png</texture>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>48</height>
+						<aligny>center</aligny>
+						<align>right</align>
+						<textcolor>$PARAM[textcolor]</textcolor>
+						<label>$INFO[Container($PARAM[left_container_id]).CurrentItem,, / ]$INFO[Container($PARAM[left_container_id]).NumItems]</label>
+					</control>
+				</control>
+			</control>
+	</definition>
+	</include>
+	<include name="FullScreenDimensions">
+		<left>0</left>
+		<top>0</top>
+		<width>100%</width>
+		<height>100%</height>
+	</include>
+	<include name="FocusableProgressBar">
+		<param name="width">100%</param>
+		<param name="onunfocus_id">200</param>
+		<definition>
+			<control type="progress">
+				<animation effect="fade" end="0" time="200">WindowClose</animation>
+				<left>0</left>
+				<width>$PARAM[width]</width>
+				<height>15</height>
+				<info>Player.ProgressCache</info>
+				<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
+				<midtexture>colors/white50.png</midtexture>
+				<animation effect="fade" start="100" end="80" time="0" condition="true">Conditional</animation>
+			</control>
+			<control type="progress" id="23">
+				<animation effect="fade" end="0" time="200">WindowClose</animation>
+				<left>0</left>
+				<width>$PARAM[width]</width>
+				<height>15</height>
+				<info>Player.Progress</info>
+				<texturebg border="3" colordiffuse="80FFFFFF">colors/white50.png</texturebg>
+				<midtexture colordiffuse="$VAR[ThemeFocusHexVar]">colors/white.png</midtexture>
+			</control>
+			<control type="button" id="87">
+				<include>HiddenObject</include>
+				<onup>$PARAM[onunfocus_id]</onup>
+				<onunfocus condition="Player.Forwarding | Player.Rewinding">PlayerControl(Play)</onunfocus>
+				<ondown>$PARAM[onunfocus_id]</ondown>
+				<onright condition="!Player.Forwarding32x">PlayerControl(Forward)</onright>
+				<onleft condition="!Player.Rewinding32x">PlayerControl(Rewind)</onleft>
+				<visible>Player.SeekEnabled</visible>
+				<onclick condition="Player.Forwarding | Player.Rewinding">PlayerControl(Play)</onclick>
+			</control>
+			<control type="slider">
+				<top>-5</top>
+				<left>0</left>
+				<width>$PARAM[width]</width>
+				<height>25</height>
+				<texturesliderbar colordiffuse="00FFFFFF">osd/progress/nub_leftright.png</texturesliderbar>
+				<textureslidernib>osd/progress/nub_leftright.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="$VAR[ThemeFocusHexVar]">osd/progress/nub_leftright.png</textureslidernibfocus>
+				<info>Player.Progress</info>
+				<action>seek</action>
+				<visible>!Control.HasFocus(87) + Player.SeekEnabled</visible>
+			</control>
+			<control type="slider">
+				<top>-5</top>
+				<left>0</left>
+				<width>$PARAM[width]</width>
+				<height>25</height>
+				<texturesliderbar colordiffuse="00FFFFFF">osd/progress/nub_leftright.png</texturesliderbar>
+				<textureslidernib colordiffuse="$VAR[ThemeFocusHexVar]">osd/progress/nub_leftright.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="$VAR[ThemeFocusHexVar]">osd/progress/nub_leftright.png</textureslidernibfocus>
+				<info>Player.Progress</info>
+				<action>seek</action>
+				<visible>Control.HasFocus(87) + Player.SeekEnabled</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Superficie de listas sobre la ventana del tema. Admite posicionamiento por bordes opuestos o por ancho/alto fijos. -->
+	<include name="ViewSurface">
+		<param name="left">0</param>
+		<param name="right">0</param>
+		<param name="top">110</param>
+		<param name="bottom">80</param>
+		<definition>
+			<control type="group">
+				<!-- En la zona de add-ons no hay caja: las filas van sobre el fondo oscuro y se ve el fanart, como en Manzana. -->
+				<visible>$EXP[win_surface] + ![$EXP[mac_addons_dark] + !Window.IsActive(home)] + !$EXP[addons_dark]</visible>
+				<include content="ViewSurface95" condition="$EXP[theme_95]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceXp" condition="$EXP[theme_xp]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceWin7" condition="$EXP[theme_win7]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceWin10" condition="$EXP[theme_win10]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceWin11" condition="$EXP[theme_win11]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceLinux" condition="$EXP[theme_linux]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceMac" condition="$EXP[theme_mac]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceW">
+		<param name="left">0</param>
+		<param name="width">800</param>
+		<param name="top">110</param>
+		<param name="bottom">80</param>
+		<definition>
+			<control type="group">
+				<visible>$EXP[win_surface] + ![$EXP[addons_dark] + !$EXP[theme_95] + !$EXP[theme_xp]]</visible>
+				<include content="ViewSurfaceW95" condition="$EXP[theme_95]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceWXp" condition="$EXP[theme_xp]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceWWin7" condition="$EXP[theme_win7]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceWWin10" condition="$EXP[theme_win10]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceWWin11" condition="$EXP[theme_win11]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceWLinux" condition="$EXP[theme_linux]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+				<include content="ViewSurfaceWMac" condition="$EXP[theme_mac]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="bottom" value="$PARAM[bottom]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+	<include name="ViewSurfaceWH">
+		<param name="left">0</param>
+		<param name="width">560</param>
+		<param name="top">110</param>
+		<param name="height">490</param>
+		<definition>
+			<control type="group">
+				<visible>$EXP[win_surface] + ![$EXP[addons_dark] + !$EXP[theme_95] + !$EXP[theme_xp]]</visible>
+				<include content="ViewSurfaceWH95" condition="$EXP[theme_95]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+				</include>
+				<include content="ViewSurfaceWHXp" condition="$EXP[theme_xp]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+				</include>
+				<include content="ViewSurfaceWHWin7" condition="$EXP[theme_win7]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+				</include>
+				<include content="ViewSurfaceWHWin10" condition="$EXP[theme_win10]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+				</include>
+				<include content="ViewSurfaceWHWin11" condition="$EXP[theme_win11]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+				</include>
+				<include content="ViewSurfaceWHLinux" condition="$EXP[theme_linux]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+				</include>
+				<include content="ViewSurfaceWHMac" condition="$EXP[theme_mac]">
+					<param name="left" value="$PARAM[left]" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+	<include name="ContentPanel">
+		<param name="width">500</param>
+		<param name="left">-40</param>
+		<param name="right"></param>
+		<param name="top">-10%</param>
+		<param name="height">120%</param>
+		<param name="flipx">false</param>
+		<definition>
+			<control type="image">
+				<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[ThemeSideTintVar]">$VAR[ThemeSidePanelVar]</texture>
+				<bordersize>20</bordersize>
+				<width>$PARAM[width]</width>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+			</control>
+		</definition>
+	</include>
+	<!-- ContentPanel dual: en 95 mantiene el include original; en XP añade el panel claro de Luna de fondo para legibilidad de listas. -->
+	<include name="ContentPanelDual">
+		<param name="width">500</param>
+		<param name="left">-40</param>
+		<param name="right"></param>
+		<param name="top">-10%</param>
+		<param name="height">120%</param>
+		<param name="flipx">false</param>
+		<!-- Recorte del relleno liso por cada lado. En ListThumbInfoPanel evita que el relleno (que llega a x=616) tape el principio de la caja de la lista, que empieza en 594. -->
+		<param name="fill_inset">0</param>
+		<definition>
+			<control type="group">
+				<include content="ContentPanelDual95" condition="$EXP[theme_95]">
+					<param name="width" value="$PARAM[width]" />
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+					<param name="flipx" value="$PARAM[flipx]" />
+				</include>
+				<include content="ContentPanelDualXp" condition="$EXP[theme_xp]">
+					<param name="width" value="$PARAM[width]" />
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+					<param name="flipx" value="$PARAM[flipx]" />
+					<param name="fill_inset" value="$PARAM[fill_inset]" />
+				</include>
+				<include content="ContentPanelDualWin7" condition="$EXP[theme_win7]">
+					<param name="width" value="$PARAM[width]" />
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+					<param name="flipx" value="$PARAM[flipx]" />
+					<param name="fill_inset" value="$PARAM[fill_inset]" />
+				</include>
+				<include content="ContentPanelDualWin10" condition="$EXP[theme_win10]">
+					<param name="width" value="$PARAM[width]" />
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+					<param name="flipx" value="$PARAM[flipx]" />
+					<param name="fill_inset" value="$PARAM[fill_inset]" />
+				</include>
+				<include content="ContentPanelDualWin11" condition="$EXP[theme_win11]">
+					<param name="width" value="$PARAM[width]" />
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+					<param name="flipx" value="$PARAM[flipx]" />
+					<param name="fill_inset" value="$PARAM[fill_inset]" />
+				</include>
+				<include content="ContentPanelDualLinux" condition="$EXP[theme_linux]">
+					<param name="width" value="$PARAM[width]" />
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+					<param name="flipx" value="$PARAM[flipx]" />
+					<param name="fill_inset" value="$PARAM[fill_inset]" />
+				</include>
+				<include content="ContentPanelDualMac" condition="$EXP[theme_mac]">
+					<param name="width" value="$PARAM[width]" />
+					<param name="left" value="$PARAM[left]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="height" value="$PARAM[height]" />
+					<param name="flipx" value="$PARAM[flipx]" />
+					<param name="fill_inset" value="$PARAM[fill_inset]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+	<include name="TouchButtons">
+		<control type="grouplist" id="700">
+			<orientation>horizontal</orientation>
+			<visible>Skin.HasSetting(touchmode)</visible>
+			<visible>!Window.IsActive(home) + !Window.IsActive(filemanager)</visible>
+			<animation effect="fade" start="0" end="100" time="400" condition="Window.Previous(home)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(home)">WindowClose</animation>
+			<itemgap>0</itemgap>
+			<left>-8</left>
+			<width>480</width>
+			<height>110</height>
+			<bottom>0</bottom>
+			<onup>noop</onup>
+			<ondown>9000</ondown>
+			<onright>2000</onright>
+			<align>justify</align>
+			<usecontrolcoords>true</usecontrolcoords>
+			<include content="TouchBarButton">
+				<param name="onclick" value="SetFocus(9000)" />
+				<param name="icon" value="icons/touch/gear.png" />
+				<param name="visible" value="Window.IsMedia" />
+			</include>
+			<include content="TouchBarButton">
+				<param name="onclick" value="ActivateWindow(shutdownmenu)" />
+				<param name="icon" value="icons/touch/power.png" />
+				<param name="visible" value="!Window.IsMedia" />
+			</include>
+			<!-- Las texturas de un radiobutton no admiten $VAR: un boton por estado, solo uno visible (mismos tramos que VolumeIconVar) -->
+			<include content="TouchBarButton">
+				<param name="onclick" value="ActivateWindow(1103)" />
+				<param name="icon" value="icons/touch/volume-mute.png" />
+				<param name="visible" value="Player.Muted" />
+			</include>
+			<include content="TouchBarButton">
+				<param name="onclick" value="ActivateWindow(1103)" />
+				<param name="icon" value="icons/touch/volume-3.png" />
+				<param name="visible" value="!Player.Muted + [Integer.IsGreater(Player.Volume,66) | [!Integer.IsGreater(Player.Volume,33) + player.passthrough + !System.GetBool(audiooutput.passthroughvolumecontrol)]]" />
+			</include>
+			<include content="TouchBarButton">
+				<param name="onclick" value="ActivateWindow(1103)" />
+				<param name="icon" value="icons/touch/volume-2.png" />
+				<param name="visible" value="!Player.Muted + Integer.IsGreater(Player.Volume,33) + !Integer.IsGreater(Player.Volume,66)" />
+			</include>
+			<include content="TouchBarButton">
+				<param name="onclick" value="ActivateWindow(1103)" />
+				<param name="icon" value="icons/touch/volume-1.png" />
+				<param name="visible" value="!Player.Muted + !Integer.IsGreater(Player.Volume,33) + ![player.passthrough + !System.GetBool(audiooutput.passthroughvolumecontrol)]" />
+			</include>
+			<include content="TouchBarButton">
+				<param name="onclick" value="ActivateWindow(favouritesbrowser)" />
+				<param name="icon" value="icons/touch/star.png" />
+			</include>
+		</control>
+	</include>
+	<!-- Boton redondo de la barra tactil: icono del color del texto y, al enfocar, circulo del color del tema con el icono blanco -->
+	<include name="TouchBarButton">
+		<param name="visible">true</param>
+		<definition>
+			<control type="radiobutton">
+				<width>120</width>
+				<height>120</height>
+				<label></label>
+				<font></font>
+				<onclick>$PARAM[onclick]</onclick>
+				<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">buttons/roundbutton-fo.png</texturefocus>
+				<texturenofocus />
+				<radioposx>36</radioposx>
+				<radioposy>36</radioposy>
+				<radiowidth>48</radiowidth>
+				<radioheight>48</radioheight>
+				<textureradioonfocus>$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[ThemeListTextHexVar]">$PARAM[icon]</textureradioonnofocus>
+				<textureradioofffocus>$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ThemeListTextHexVar]">$PARAM[icon]</textureradiooffnofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Boton atras en la barra de titulo para navegacion con raton o tactil.
+		Centrado segun la altura de barra de cada tema: 70 px general, 52 en Win10 y 44 en Manzana. -->
+	<include name="TopBarBackButton">
+		<control type="radiobutton" id="799">
+			<left>14</left>
+			<top>13</top>
+			<width>44</width>
+			<height>44</height>
+			<onclick>Action(Back)</onclick>
+			<animation effect="slide" end="0,-9" time="0" condition="$EXP[theme_win10]">Conditional</animation>
+			<animation effect="slide" end="96,-13" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+			<animation effect="fade" start="0" end="100" time="400" condition="Window.Previous(home)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(home)">WindowClose</animation>
+			<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">buttons/roundbutton-fo.png</texturefocus>
+			<texturenofocus />
+			<radioposx>6</radioposx>
+			<radioposy>6</radioposy>
+			<radiowidth>32</radiowidth>
+			<radioheight>32</radioheight>
+			<textureradioonfocus>icons/back.png</textureradioonfocus>
+			<textureradioonnofocus colordiffuse="$VAR[ThemeBarTitleTextHexVar]">icons/back.png</textureradioonnofocus>
+			<textureradioofffocus>icons/back.png</textureradioofffocus>
+			<textureradiooffnofocus colordiffuse="$VAR[ThemeBarTitleTextHexVar]">icons/back.png</textureradiooffnofocus>
+		</control>
+	</include>
+	<include name="TouchBackButton">
+		<control type="radiobutton" id="799">
+			<left>-10</left>
+			<top>-10</top>
+			<width>120</width>
+			<height>120</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<onclick>Action(Back)</onclick>
+			<animation effect="fade" start="0" end="100" time="400" condition="Window.Previous(home)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(home)">WindowClose</animation>
+			<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">buttons/roundbutton-fo.png</texturefocus>
+			<texturenofocus />
+			<radioposx>30</radioposx>
+			<radiowidth>60</radiowidth>
+			<radioheight>60</radioheight>
+			<textureradioonfocus>icons/back.png</textureradioonfocus>
+			<textureradioonnofocus colordiffuse="grey">icons/back.png</textureradioonnofocus>
+			<textureradioofffocus>icons/back.png</textureradioofffocus>
+			<textureradiooffnofocus colordiffuse="grey">icons/back.png</textureradiooffnofocus>
+		</control>
+	</include>
+	<include name="TouchBackOSDButton">
+		<control type="radiobutton" id="799">
+			<left>-10</left>
+			<top>-10</top>
+			<width>120</width>
+			<height>120</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<onclick>Dialog.Close(all,true)</onclick>
+			<onclick>Action(FullScreen)</onclick>
+			<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">buttons/roundbutton-fo.png</texturefocus>
+			<texturenofocus />
+			<radioposx>30</radioposx>
+			<radiowidth>60</radiowidth>
+			<radioheight>60</radioheight>
+			<textureradioonfocus>icons/back.png</textureradioonfocus>
+			<textureradioonnofocus colordiffuse="grey">icons/back.png</textureradioonnofocus>
+			<textureradioofffocus>icons/back.png</textureradioofffocus>
+			<textureradiooffnofocus colordiffuse="grey">icons/back.png</textureradiooffnofocus>
+			<include>Animation_TopSlide</include>
+		</control>
+	</include>
+	<include name="TouchBackSlideshowButton">
+		<control type="radiobutton" id="13">
+			<left>-10</left>
+			<top>-10</top>
+			<width>120</width>
+			<height>120</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<onfocus>Action(Back)</onfocus>
+			<texturefocus colordiffuse="$VAR[ThemeFocusHexVar]">buttons/roundbutton-fo.png</texturefocus>
+			<texturenofocus />
+			<radioposx>30</radioposx>
+			<radiowidth>60</radiowidth>
+			<radioheight>60</radioheight>
+			<textureradioonfocus>icons/back.png</textureradioonfocus>
+			<textureradioonnofocus colordiffuse="grey">icons/back.png</textureradioonnofocus>
+			<textureradioofffocus>icons/back.png</textureradioofffocus>
+			<textureradiooffnofocus colordiffuse="grey">icons/back.png</textureradiooffnofocus>
+			<visible>!Window.IsVisible(PictureInfo)</visible>
+		</control>
+	</include>
+	<include name="SettingsPanel">
+		<itemlayout height="260" width="400">
+			<control type="image">
+				<left>0</left>
+				<width>410</width>
+				<height>270</height>
+				<texture border="21">$VAR[ThemeSettingsCardVar]</texture>
+				<visible>!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme)</visible>
+			</control>
+			<control type="image">
+				<left>5</left>
+				<width>400</width>
+				<height>260</height>
+				<texture border="21">$VAR[ThemeSettingsCardVar]</texture>
+				<visible>Skin.HasSetting(xp_theme) | Skin.HasSetting(win7_theme)</visible>
+			</control>
+			<control type="image">
+				<left>85</left>
+				<top>30</top>
+				<width>240</width>
+				<height>160</height>
+				<texture>$INFO[ListItem.Icon]</texture>
+				<align>center</align>
+				<aspectratio>keep</aspectratio>
+				<visible>!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)+ !Skin.HasSetting(linux_theme)+ !Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<control type="image">
+				<left>85</left>
+				<top>30</top>
+				<width>240</width>
+				<height>160</height>
+				<texture>$VAR[ThemeSettingsIconVar]</texture>
+				<align>center</align>
+				<aspectratio>keep</aspectratio>
+				<visible>Skin.HasSetting(win7_theme) | Skin.HasSetting(win10_theme) | Skin.HasSetting(win11_theme)</visible>
+			</control>
+			<control type="image">
+				<left>85</left>
+				<top>30</top>
+				<width>240</width>
+				<height>160</height>
+				<texture>$VAR[ThemeSettingsIconVar]</texture>
+				<align>center</align>
+				<aspectratio>keep</aspectratio>
+				<visible>Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<!-- Linux y Manzana: icono de 96 px (las texturas son de 64 px; a 160 px se veian pixelados). -->
+			<control type="image">
+				<left>157</left>
+				<top>52</top>
+				<width>96</width>
+				<height>96</height>
+				<texture>$VAR[ThemeSettingsIconVar]</texture>
+				<align>center</align>
+				<aspectratio>keep</aspectratio>
+				<visible>Skin.HasSetting(linux_theme) | Skin.HasSetting(mac_theme)</visible>
+			</control>
+			<control type="label">
+				<left>30</left>
+				<top>190</top>
+				<width>350</width>
+				<height>400</height>
+				<label>$INFO[ListItem.Label]</label>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<align>center</align>
+			</control>
+		</itemlayout>
+		<focusedlayout height="230" width="400">
+			<control type="group">
+				<depth>DepthContentPopout</depth>
+				<control type="image">
+					<left>0</left>
+					<width>410</width>
+					<height>270</height>
+					<texture border="21">$VAR[ThemeSettingsCardVar]</texture>
+					<visible>!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme)</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>410</width>
+					<height>270</height>
+					<texture border="21" colordiffuse="$VAR[ThemeFocusHexVar]">$VAR[ThemeSettingsCardFillVar]</texture>
+					<include>Animation_FocusTextureFade</include>
+					<visible>!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme)</visible>
+				</control>
+				<control type="image">
+					<left>5</left>
+					<width>400</width>
+					<height>260</height>
+					<texture border="21">$VAR[ThemeSettingsCardVar]</texture>
+					<visible>Skin.HasSetting(xp_theme) | Skin.HasSetting(win7_theme)</visible>
+				</control>
+				<control type="image">
+					<left>5</left>
+					<top>0</top>
+					<width>400</width>
+					<height>260</height>
+					<texture border="21" colordiffuse="$VAR[ThemeFocusHexVar]">$VAR[ThemeSettingsCardFillVar]</texture>
+					<include>Animation_FocusTextureFade</include>
+					<visible>Skin.HasSetting(xp_theme) | Skin.HasSetting(win7_theme)</visible>
+				</control>
+				<control type="image">
+					<left>85</left>
+					<top>30</top>
+					<width>240</width>
+					<height>160</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+					<align>center</align>
+					<aspectratio>keep</aspectratio>
+					<visible>!Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme)+ !Skin.HasSetting(linux_theme)+ !Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<control type="image">
+					<left>85</left>
+					<top>30</top>
+					<width>240</width>
+					<height>160</height>
+					<texture>$VAR[ThemeSettingsIconVar]</texture>
+					<align>center</align>
+					<aspectratio>keep</aspectratio>
+					<visible>Skin.HasSetting(win7_theme) | Skin.HasSetting(win10_theme) | Skin.HasSetting(win11_theme)</visible>
+				</control>
+				<control type="image">
+					<left>85</left>
+					<top>30</top>
+					<width>240</width>
+					<height>160</height>
+					<texture>$VAR[ThemeSettingsIconVar]</texture>
+					<align>center</align>
+					<aspectratio>keep</aspectratio>
+					<visible>Skin.HasSetting(xp_theme) + !Skin.HasSetting(win7_theme) + !Skin.HasSetting(win10_theme) + !Skin.HasSetting(win11_theme) + !Skin.HasSetting(linux_theme) + !Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<!-- Linux y Manzana: icono de 96 px (las texturas son de 64 px; a 160 px se veian pixelados). -->
+				<control type="image">
+					<left>157</left>
+					<top>52</top>
+					<width>96</width>
+					<height>96</height>
+					<texture>$VAR[ThemeSettingsIconVar]</texture>
+					<align>center</align>
+					<aspectratio>keep</aspectratio>
+					<visible>Skin.HasSetting(linux_theme) | Skin.HasSetting(mac_theme)</visible>
+				</control>
+				<control type="label">
+					<left>30</left>
+					<top>190</top>
+					<width>350</width>
+					<height>400</height>
+					<label>$INFO[ListItem.Label]</label>
+					<textcolor>$VAR[ThemeOnFocusTextHexVar]</textcolor>
+					<selectedcolor>$VAR[ThemeOnFocusTextHexVar]</selectedcolor>
+					<align>center</align>
+				</control>
+			</control>
+		</focusedlayout>
+	</include>
+	<include name="MediaInfoListLayout">
+		<param name="height">125</param>
+		<param name="width">1000</param>
+		<param name="fontcolor">grey</param>
+		<definition>
+			<itemlayout height="$PARAM[height]" width="$PARAM[width]">
+				<control type="image">
+					<left>12</left>
+					<top>7</top>
+					<width>110</width>
+					<height>110</height>
+					<texture>$VAR[VideoListThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>135</left>
+					<top>0</top>
+					<right>20</right>
+					<height>60</height>
+					<aligny>center</aligny>
+					<textcolor>$VAR[ThemeListTextHexVar]</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="label">
+					<left>135</left>
+					<top>50</top>
+					<right>20</right>
+					<height>65</height>
+					<include>ThemeFont10</include>
+					<aligny>center</aligny>
+					<textcolor>$VAR[ThemeListTextHexVar]</textcolor>
+					<label>$INFO[ListItem.Duration,$LOCALIZE[180]: ][CR]$VAR[MediaVideoPropVar]$VAR[MediaAudioPropVar, | ]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout height="$PARAM[height]" width="$PARAM[width]">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<right>0</right>
+					<bottom>0</bottom>
+					<texture colordiffuse="$VAR[ThemeFocusHexVar]">lists/focus.png</texture>
+					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+				</control>
+				<control type="image">
+					<left>12</left>
+					<top>7</top>
+					<width>110</width>
+					<height>110</height>
+					<texture>$VAR[VideoListThumbVar]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>135</left>
+					<top>0</top>
+					<right>20</right>
+					<height>60</height>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[ListItem.Label]</label>
+					<textcolor>$VAR[ThemeOnFocusTextHexVar]</textcolor>
+				</control>
+				<control type="label">
+					<left>135</left>
+					<top>50</top>
+					<right>20</right>
+					<height>65</height>
+					<include>ThemeFont10</include>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Duration,$LOCALIZE[180]: ][CR]$VAR[MediaVideoPropVar]$VAR[MediaAudioPropVar, | ]</label>
+					<textcolor>$VAR[ThemeOnFocusTextHexVar]</textcolor>
+				</control>
+			</focusedlayout>
+		</definition>
+	</include>
+</includes>

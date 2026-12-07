@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="View_50_List">
+		<control type="group">
+			<include>OpenClose_Right</include>
+			<left>596</left>
+			<visible>Control.IsVisible(50)</visible>
+			<include>Visible_Right</include>
+			<include content="ViewSurface">
+				<param name="right" value="0" />
+			</include>
+			<include content="ViewThemeListContainer">
+				<param name="list_id" value="50" />
+				<param name="right" value="594" />
+				<param name="mac_bar_left" value="20" />
+				<param name="mac_bar_right" value="20" />
+				<param name="viewtype_label" value="$LOCALIZE[535]" />
+			</include>
+			<control type="group">
+				<depth>DepthContentPanel</depth>
+				<control type="group">
+					<right>-20</right>
+					<width>634</width>
+					<include content="ContentPanelDual">
+						<param name="left" value="0" />
+						<param name="top" value="-20" />
+						<param name="width" value="656" />
+						<param name="flipx" value="true" />
+					</include>
+					<include content="RightListPanel">
+						<param name="list_id" value="50" />
+					</include>
+					<control type="scrollbar" id="50600">
+						<left>20</left>
+						<top>list_top_offset</top>
+						<width>12</width>
+						<bottom>list_bottom_offset</bottom>
+						<onleft>50</onleft>
+						<onright>50</onright>
+						<orientation>vertical</orientation>
+						<animation effect="zoom" end="50,100" time="300" tween="sine" center="20,0" easing="inout" condition="!Control.HasFocus(50600) + !$EXP[theme_95]">conditional</animation>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="RightListPanel">
+		<control type="group">
+			<depth>DepthContentPanel</depth>
+			<control type="group">
+				<right>-32</right>
+				<include content="ContentPanelDual">
+					<param name="left" value="0" />
+					<param name="top" value="-20" />
+					<param name="width" value="656" />
+					<param name="flipx" value="true" />
+				</include>
+				<control type="group">
+					<visible>!Container.Content(songs)</visible>
+					
+					<control type="image">
+						<left>56</left>
+						<top>128</top>
+						<width>540</width>
+						<height>850</height>
+						<bottom>116</bottom>
+						<fadetime>200</fadetime>
+						<aspectratio aligny="bottom">keep</aspectratio>
+						<texture fallback="DefaultVideo.png" background="true" colordiffuse="66000000">$VAR[InfoWallThumbVar]</texture>
+					</control>
+<control type="image">
+						<depth>DepthContentPopout</depth>
+						<left>48</left>
+						<top>120</top>
+						<width>540</width>
+						<height>850</height>
+						<bottom>124</bottom>
+						<fadetime>200</fadetime>
+						<aspectratio aligny="bottom">keep</aspectratio>
+						<texture fallback="DefaultVideo.png" background="true">$VAR[InfoWallThumbVar]</texture>
+					</control>
+					<control type="group">
+						<left>291</left>
+						<top>950</top>
+						<include content="RatingCircle">
+							<param name="animation" value="True" />
+						</include>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Control.IsVisible(503) + Window.IsActive(musicplaylist)</visible>
+					<control type="image">
+						<left>58</left>
+						<top>110</top>
+						<width>540</width>
+						<height>470</height>
+						<aspectratio aligny="bottom">keep</aspectratio>
+						<fadetime>300</fadetime>
+						<texture fallback="DefaultAudio.png" background="true">$INFO[Player.Icon]</texture>
+					</control>
+					<control type="group">
+						<left>301</left>
+						<top>560</top>
+						<control type="group">
+							<animation effect="fade" time="0" condition="$PARAM[animation]">VisibleChange</animation>
+							<include content="UserRatingContent" condition="Skin.HasSetting(circle_userrating)">
+								<param name="infolabel" value="MusicPlayer.UserRating" />
+							</include>
+							<include content="UserRatingContent" condition="Skin.HasSetting(circle_rating)">
+								<param name="infolabel" value="MusicPlayer.Rating" />
+							</include>
+						</control>
+					</control>
+					<control type="textbox" id="15599">
+						<visible>Player.HasAudio + Window.IsActive(musicplaylist)</visible>
+						<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+						<left>58</left>
+						<top>600</top>
+						<width>540</width>
+						<bottom>70</bottom>
+						<autoscroll time="3000" delay="7000" repeat="5000">!System.HasActiveModalDialog + Skin.HasSetting(AutoScroll)</autoscroll>
+						<label>[COLOR $VAR[ThemePanelLabelHexVar]][B]$LOCALIZE[31000]: [/COLOR]$INFO[musicplayer.Playlistposition,]$INFO[musicplayer.Playlistlength,/][/B][CR]$VAR[NowPlayingInfoVar]</label>
+					</control>
+					<control type="textbox" id="15599">
+						<visible>!Player.HasAudio + Window.IsActive(musicplaylist)</visible>
+						<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+						<left>58</left>
+						<top>640</top>
+						<width>540</width>
+						<bottom>70</bottom>
+						<autoscroll time="3000" delay="7000" repeat="5000">!System.HasActiveModalDialog + Skin.HasSetting(AutoScroll)</autoscroll>
+						<label>[COLOR $VAR[ThemePanelLabelHexVar]][B]$LOCALIZE[31000]: [/COLOR]$LOCALIZE[36623][/B]</label>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="ListContainer">
+		<param name="left">0</param>
+		<param name="right">0</param>
+		<!-- Manzana: márgenes de la barra de foco. En 50 y 503 se pasan 20 y 20: la barra cubre toda la superficie visible (616 a 1306, el panel derecho tapa desde 1306) porque el icono y la viñeta de la fila quedaban fuera con margen. La barra oscura de los add-ons no usa estos valores. -->
+		<param name="mac_bar_left">32</param>
+		<param name="mac_bar_right">12</param>
+		<definition>
+			<control type="list" id="$PARAM[list_id]">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>list_top_offset</top>
+				<bottom>list_bottom_offset</bottom>
+				<scrolltime tween="cubic" easing="out">500</scrolltime>
+				<orientation>vertical</orientation>
+				<pagecontrol>$PARAM[list_id]600</pagecontrol>
+				<onleft condition="!String.IsEmpty(Container.PluginName) + Window.IsVisible(videos)">9900</onleft>
+				<onleft condition="String.IsEmpty(Container.PluginName) | !Window.IsVisible(videos)">9000</onleft>
+				<onright>$PARAM[list_id]600</onright>
+				<onup>$PARAM[list_id]</onup>
+				<ondown>$PARAM[list_id]</ondown>
+				<viewtype label="$PARAM[viewtype_label]">list</viewtype>
+				<visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(games) | Window.IsActive(videoplaylist) | Window.IsActive(musicplaylist) | $EXP[videoasset_true]</visible>
+				<focusedlayout height="list_item_height">
+					<control type="image">
+						<left>0</left>
+						<right>0</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<texture border="8" colordiffuse="$VAR[ThemeListFocusTintVar]">$VAR[ThemeViewFocusPathVar]</texture>
+						<visible>Control.HasFocus($PARAM[list_id])</visible>
+						<visible>!Skin.HasSetting(mac_theme)</visible>
+					</control>
+					<control type="image">
+						<left>$PARAM[mac_bar_left]</left>
+						<right>$PARAM[mac_bar_right]</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<texture border="8" colordiffuse="$VAR[ThemeListFocusTintVar]">$VAR[ThemeViewFocusPathVar]</texture>
+						<visible>Control.HasFocus($PARAM[list_id])</visible>
+						<visible>Skin.HasSetting(mac_theme) + !$EXP[mac_addons_dark]</visible>
+					</control>
+					<control type="image">
+						<left>32</left>
+						<right>56</right>
+						<top>4</top>
+						<bottom>4</bottom>
+						<texture border="22">windows/mac-glass-focus-r.png</texture>
+						<visible>Control.HasFocus($PARAM[list_id])</visible>
+						<visible>$EXP[mac_addons_dark]</visible>
+					</control>
+					<include content="ListFocusPill">
+						<param name="visible" value="Control.HasFocus($PARAM[list_id])" />
+					</include>
+					<control type="label">
+						<left>70</left>
+						<right>70</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<aligny>center</aligny>
+						<scroll>true</scroll>
+						<include>ThemeFont27</include>
+						<label>$VAR[ListLabelVar]</label>
+						<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					</control>
+					<control type="label">
+						<top>0</top>
+						<bottom>0</bottom>
+						<left>100</left>
+						<right>20</right>
+						<align>right</align>
+						<aligny>center</aligny>
+						<include>ThemeFont12</include>
+						<label>$VAR[ListLabel2Var]</label>
+						<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+						<animation effect="fade" start="70" end="100" time="300" reversible="false">Focus</animation>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					</control>
+					<control type="image">
+						<left>21</left>
+						<centertop>50%</centertop>
+						<width>32</width>
+						<height>32</height>
+						<texture>$VAR[ListWatchedIconVar]</texture>
+						<animation effect="fade" start="30" end="100" time="300" reversible="false">Focus</animation>
+					</control>
+					<control type="image">
+						<left>21</left>
+						<centertop>50%</centertop>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="$VAR[ThemeFocusHexVar]">$VAR[ListWatchedIconVar]</texture>
+						<animation effect="fade" start="0" end="100" time="300" reversible="false">Focus</animation>
+						<animation effect="fade" time="150">VisibleChange</animation>
+						<visible>!Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+				</focusedlayout>
+				<itemlayout height="list_item_height">
+					<control type="label">
+						<left>70</left>
+						<right>70</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<aligny>center</aligny>
+						<include>ThemeFont27</include>
+						<label>$VAR[ListLabelVar]</label>
+						<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<right>20</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<align>right</align>
+						<aligny>center</aligny>
+						<include>ThemeFont12</include>
+						<label>$VAR[ListLabel2Var]</label>
+						<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					</control>
+					<control type="image">
+						<left>21</left>
+						<centertop>50%</centertop>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="$VAR[ThemeViewTextHexVar]">$VAR[ListWatchedIconVar]</texture>
+					</control>
+				</itemlayout>
+			</control>
+		</definition>
+	</include>
+	<!-- Copia de ListContainer para la vista 50: la original la usan tambien 502 y 503 y no se toca en esta fase.
+	     Solo cambia el focusedlayout, que elige el bloque de tema al cargar en vez de crear los siete. -->
+	<include name="ViewThemeListContainer">
+		<param name="left">0</param>
+		<param name="right">0</param>
+		<param name="mac_bar_left">32</param>
+		<param name="mac_bar_right">12</param>
+		<definition>
+			<control type="list" id="$PARAM[list_id]">
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>list_top_offset</top>
+				<bottom>list_bottom_offset</bottom>
+				<scrolltime tween="cubic" easing="out">500</scrolltime>
+				<orientation>vertical</orientation>
+				<pagecontrol>$PARAM[list_id]600</pagecontrol>
+				<onleft condition="!String.IsEmpty(Container.PluginName) + Window.IsVisible(videos)">9900</onleft>
+				<onleft condition="String.IsEmpty(Container.PluginName) | !Window.IsVisible(videos)">9000</onleft>
+				<onright>$PARAM[list_id]600</onright>
+				<onup>$PARAM[list_id]</onup>
+				<ondown>$PARAM[list_id]</ondown>
+				<viewtype label="$PARAM[viewtype_label]">list</viewtype>
+				<visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(games) | Window.IsActive(videoplaylist) | Window.IsActive(musicplaylist) | $EXP[videoasset_true]</visible>
+				<focusedlayout height="list_item_height">
+					<include content="ViewThemeListFocusBar" condition="!Skin.HasSetting(mac_theme)">
+						<param name="visible" value="Control.HasFocus($PARAM[list_id])" />
+					</include>
+					<include content="ViewThemeListFocusBarMac" condition="$EXP[theme_mac]">
+						<param name="visible" value="Control.HasFocus($PARAM[list_id])" />
+						<param name="left" value="$PARAM[mac_bar_left]" />
+						<param name="right" value="$PARAM[mac_bar_right]" />
+					</include>
+					<include content="ViewThemeListFocusBarMacDark" condition="$EXP[theme_mac]">
+						<param name="visible" value="Control.HasFocus($PARAM[list_id])" />
+						<param name="left" value="32" />
+						<param name="right" value="56" />
+					</include>
+					<include content="ViewThemeListFocusPill">
+						<param name="visible" value="Control.HasFocus($PARAM[list_id])" />
+					</include>
+					<control type="label">
+						<left>70</left>
+						<right>70</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<aligny>center</aligny>
+						<scroll>true</scroll>
+						<include>ThemeFont27</include>
+						<label>$VAR[ListLabelVar]</label>
+						<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					</control>
+					<control type="label">
+						<top>0</top>
+						<bottom>0</bottom>
+						<left>100</left>
+						<right>20</right>
+						<align>right</align>
+						<aligny>center</aligny>
+						<include>ThemeFont12</include>
+						<label>$VAR[ListLabel2Var]</label>
+						<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+						<animation effect="fade" start="70" end="100" time="300" reversible="false">Focus</animation>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					</control>
+					<control type="image">
+						<left>21</left>
+						<centertop>50%</centertop>
+						<width>32</width>
+						<height>32</height>
+						<texture>$VAR[ListWatchedIconVar]</texture>
+						<animation effect="fade" start="30" end="100" time="300" reversible="false">Focus</animation>
+					</control>
+					<control type="image">
+						<left>21</left>
+						<centertop>50%</centertop>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="$VAR[ThemeFocusHexVar]">$VAR[ListWatchedIconVar]</texture>
+						<animation effect="fade" start="0" end="100" time="300" reversible="false">Focus</animation>
+						<animation effect="fade" time="150">VisibleChange</animation>
+						<visible>!Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+				</focusedlayout>
+				<itemlayout height="list_item_height">
+					<control type="label">
+						<left>70</left>
+						<right>70</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<aligny>center</aligny>
+						<include>ThemeFont27</include>
+						<label>$VAR[ListLabelVar]</label>
+						<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<right>20</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<align>right</align>
+						<aligny>center</aligny>
+						<include>ThemeFont12</include>
+						<label>$VAR[ListLabel2Var]</label>
+						<textcolor>$VAR[ThemeViewTextHexVar]</textcolor>
+						<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+					</control>
+					<control type="image">
+						<left>21</left>
+						<centertop>50%</centertop>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="$VAR[ThemeViewTextHexVar]">$VAR[ListWatchedIconVar]</texture>
+					</control>
+				</itemlayout>
+			</control>
+		</definition>
+	</include>
+	<include name="ListThumbInfoPanel">
+		<param name="fallback_image"></param>
+		<param name="flip_bg">false</param>
+		<definition>
+			<control type="group">
+				<depth>DepthContentPanel</depth>
+				<include content="ContentPanelDual">
+					<param name="width" value="656" />
+					<param name="flipx" value="$PARAM[flip_bg]" />
+					<param name="fill_inset" value="22" />
+				</include>
+				<control type="group">
+					<visible>!$EXP[win_surface]</visible>
+				<control type="image">
+					<left>20</left>
+					<top>110</top>
+					<width>560</width>
+					<height>480</height>
+					<texture colordiffuse="$VAR[ThemeListPanelTintVar]">lists/panel.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>110</top>
+					<width>560</width>
+					<height>3</height>
+					<texture>colors/black.png</texture>
+				</control>
+					<control type="image">
+					<left>20</left>
+					<top>110</top>
+					<width>3</width>
+					<height>480</height>
+					<texture>colors/black.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>587</top>
+					<width>560</width>
+					<height>3</height>
+					<texture>colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>577</left>
+					<top>110</top>
+					<width>3</width>
+					<height>480</height>
+					<texture>colors/white.png</texture>
+				</control>
+				</control>
+				<include content="ViewSurfaceWH">
+					<param name="left" value="20" />
+					<param name="top" value="110" />
+					<param name="width" value="560" />
+					<param name="height" value="480" />
+				</include>
+				<control type="image">
+					<left>30</left>
+					<top>120</top>
+					<width>540</width>
+					<height>460</height>
+					<aspectratio aligny="bottom">keep</aspectratio>
+					<fadetime>300</fadetime>
+					<texture colordiffuse="$VAR[ThemeListDefaultIconTintVar]" fallback="$PARAM[fallback_image]" background="true">$VAR[IconWallThumbVar]</texture>
+					<!-- Escala iconos Default* para evitar desborde en el contenedor -->
+					<animation effect="zoom" end="55,55" center="auto" time="0" condition="String.StartsWith(ListItem.Icon,Default)">Conditional</animation>
+					<visible>!String.IsEqual(ListItem.DbType,episode) + !String.IsEqual(ListItem.DBType,song) + !ListItem.IsParentFolder</visible>
+				</control>
+				<control type="image">
+					<left>30</left>
+					<top>120</top>
+					<width>540</width>
+					<height>320</height>
+					<aspectratio aligny="bottom">keep</aspectratio>
+					<fadetime>300</fadetime>
+					<texture background="true">$VAR[ShiftThumbVar]</texture>
+					<visible>String.IsEqual(ListItem.DbType,episode)</visible>
+				</control>
+				<control type="image">
+					<left>30</left>
+					<top>120</top>
+					<width>540</width>
+					<height>460</height>
+					<aspectratio aligny="bottom">keep</aspectratio>
+					<fadetime>300</fadetime>
+					<texture fallback="DefaultAudio.png" background="true">$VAR[IconWallThumbVar]</texture>
+					<visible>String.IsEqual(ListItem.DBType,song)</visible>
+				</control>
+				<control type="group">
+					<left>273</left>
+					<top>560</top>
+					<include condition="Skin.HasSetting(circle_rating) | Skin.HasSetting(circle_userrating)">RatingCircle</include>
+					<animation effect="slide" end="0,-140" time="0" condition="String.IsEqual(ListItem.DbType,episode)">conditional</animation>
+				</control>
+				<control type="group">
+					<visible>!Container.Content() | !String.isempty(ListItem.Plot) | [ListItem.IsCollection + String.IsEmpty(ListItem.Plot)] | [!ListItem.IsCollection + String.IsEmpty(ListItem.Plot)]</visible>
+					<left>0</left>
+										<control type="group">
+						<visible>!String.IsEqual(ListItem.DbType,episode) | String.IsEqual(ListItem.DBType,song)</visible>
+						<control type="group">
+							<visible>!$EXP[win_surface]</visible>
+							<control type="image">
+								<left>20</left>
+								<top>590</top>
+								<width>560</width>
+								<bottom>80</bottom>
+								<texture>dialogs/dialog-bg-nobo.png</texture>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>590</top>
+								<width>560</width>
+								<height>3</height>
+								<texture>colors/black.png</texture>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>590</top>
+								<width>3</width>
+								<bottom>80</bottom>
+								<texture>colors/black.png</texture>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<bottom>80</bottom>
+								<width>560</width>
+								<height>3</height>
+								<texture>colors/white.png</texture>
+							</control>
+							<control type="image">
+								<left>577</left>
+								<top>590</top>
+								<width>3</width>
+								<bottom>80</bottom>
+								<texture>colors/white.png</texture>
+							</control>
+						</control>
+						<include content="ViewSurfaceW">
+							<param name="left" value="20" />
+							<param name="top" value="590" />
+							<param name="width" value="560" />
+							<param name="bottom" value="80" />
+						</include>
+					</control>
+					<control type="group">
+						<visible>String.IsEqual(ListItem.DbType,episode)</visible>
+						<control type="group">
+							<visible>!$EXP[win_surface]</visible>
+							<control type="image">
+								<left>20</left>
+								<top>455</top>
+								<width>560</width>
+								<bottom>80</bottom>
+								<texture>dialogs/dialog-bg-nobo.png</texture>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>455</top>
+								<width>560</width>
+								<height>3</height>
+								<texture>colors/black.png</texture>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>455</top>
+								<width>3</width>
+								<bottom>80</bottom>
+								<texture>colors/black.png</texture>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<bottom>80</bottom>
+								<width>560</width>
+								<height>3</height>
+								<texture>colors/white.png</texture>
+							</control>
+							<control type="image">
+								<left>577</left>
+								<top>455</top>
+								<width>3</width>
+								<bottom>80</bottom>
+								<texture>colors/white.png</texture>
+							</control>
+						</control>
+						<include content="ViewSurfaceW">
+							<param name="left" value="20" />
+							<param name="top" value="455" />
+							<param name="width" value="560" />
+							<param name="bottom" value="80" />
+						</include>
+					</control>
+
+					<control type="textbox" id="15500">
+						<left>50</left>
+						<top>600</top>
+						<width>500</width>
+						<bottom>90</bottom>
+						<autoscroll time="3000" delay="7000" repeat="5000">!System.HasActiveModalDialog + Skin.HasSetting(AutoScroll)</autoscroll>
+						<label>$VAR[ListBoxInfoVar]</label>
+						<visible>!String.IsEqual(ListItem.DbType,episode) + !String.IsEqual(ListItem.DBType,song)</visible>
+						<textcolor>$VAR[ThemePlotTextHexVar]</textcolor>
+					</control>
+					<control type="textbox" id="15501">
+						<left>50</left>
+						<top>465</top>
+						<width>500</width>
+						<bottom>90</bottom>
+						<autoscroll time="3000" delay="7000" repeat="5000">!System.HasActiveModalDialog + Skin.HasSetting(AutoScroll)</autoscroll>
+						<label>$INFO[ListItem.Plot]</label>
+						<visible>String.IsEqual(ListItem.DbType,episode)</visible>
+						<textcolor>$VAR[ThemePlotTextHexVar]</textcolor>
+					</control>
+					<control type="textbox" id="15502">
+						<left>50</left>
+						<top>600</top>
+						<width>500</width>
+						<bottom>90</bottom>
+						<autoscroll time="3000" delay="3000" repeat="5000">!System.HasActiveModalDialog + Skin.HasSetting(AutoScroll)</autoscroll>
+						<label>$VAR[ListBoxInfoVar]</label>
+						<visible>String.IsEqual(ListItem.DBType,song)</visible>
+						<textcolor>$VAR[ThemePlotTextHexVar]</textcolor>
+					</control>
+				</control>
+				<control type="group">
+					<left>20</left>
+					<top>640</top>
+					<visible>ListItem.IsCollection + String.IsEmpty(ListItem.Plot)</visible>
+					<include content="InfoList">
+					<param name="item_label" value="$INFO[ListItem.Year,,  -  ]$INFO[ListItem.Label]" />
+						<param name="bottom" value="100" />
+						<param name="width" value="540" />
+						<param name="sortby" value="year" />
+						<param name="sortorder" value="ascending" />
+						<param name="font" value="font13" />
+						<param name="textcolor" value="$VAR[ThemePlotTextHexVar]" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>!ListItem.IsCollection + String.IsEmpty(Control.GetLabel(15500)) + Control.IsVisible(15500)</visible>
+					<control type="textbox">
+						<left>30</left>
+						<top>460</top>
+						<width>540</width>
+						<height>413</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<include>ThemeFont27</include>
+						<textcolor>$VAR[ThemePlotTextHexVar]</textcolor>
+						<label>$LOCALIZE[19055]</label>
+						<visible>!ListItem.IsParentFolder</visible>
+						<visible>!Integer.IsGreater(Container(42000).NumItems,0) + !Integer.IsGreater(Container(43000).NumItems,0)</visible>
+						<visible>!Container.Content() | !String.isempty(ListItem.Plot) | [ListItem.IsCollection + String.IsEmpty(ListItem.Plot)] | [!ListItem.IsCollection + String.IsEmpty(ListItem.Plot)]</visible>
+					</control>
+					<control type="group">
+						<left>20</left>
+						<top>640</top>
+						<visible>!String.IsEmpty(ListItem.DBID)</visible>
+						<include content="InfoList">
+							<param name="list_id" value="42000" />
+							<param name="bottom" value="100" />
+							<param name="width" value="540" />
+							<param name="sortby" value="year" />
+							<param name="sortorder" value="ascending" />
+							<param name="item_label" value="$INFO[ListItem.Year,,  -  ]$INFO[ListItem.Label]" />
+							<param name="visible" value="String.IsEqual(ListItem.DBType,artist)" />
+							<param name="textcolor" value="$VAR[ThemePlotTextHexVar]" />
+						</include>
+						<include content="InfoList">
+							<param name="list_id" value="43000" />
+							<param name="bottom" value="100" />
+							<param name="width" value="540" />
+							<param name="sortby" value="track" />
+							<param name="sortorder" value="ascending" />
+							<param name="item_label" value="$INFO[ListItem.Duration,,  -  ]$INFO[ListItem.Label]" />
+							<param name="visible" value="String.IsEqual(ListItem.DBType,album)" />
+							<param name="textcolor" value="$VAR[ThemePlotTextHexVar]" />
+						</include>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+</includes>

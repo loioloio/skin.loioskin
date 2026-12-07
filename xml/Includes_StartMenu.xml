@@ -1,0 +1,3454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contenido de cada menu de Inicio de Custom_1111_StartMenu.xml. Va en un include para pintarlo en dos sitios: junto a la barra de tareas y bajo la fila de iconos de Opciones. -->
+<includes>
+	<include name="StartMenu_95">
+		<control type="image">
+			<left>0</left>
+			<top>556</top>
+			<width>360</width>
+			<height>376</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+		</control>
+		<control type="image">
+			<left>-36</left>
+			<top>560</top>
+			<width>36</width>
+			<height>368</height>
+			<texture>windows/win95-start-banner.png</texture>
+		</control>
+		<control type="image">
+			<left>8</left>
+			<top>863</top>
+			<width>344</width>
+			<height>2</height>
+			<texture colordiffuse="FF808080">colors/white.png</texture>
+		</control>
+		<control type="image">
+			<left>356</left>
+			<top>556</top>
+			<width>320</width>
+			<height>240</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9902) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)</visible>
+		</control>
+		<control type="image">
+			<left>356</left>
+			<top>556</top>
+			<width>320</width>
+			<height>352</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>String.IsEqual(Container(9901).ListItem.Property(submenu),docs) | Control.HasFocus(9903)</visible>
+		</control>
+		<!-- Cerrar menu: boton sobre el panel, al que se llega subiendo desde la primera entrada. -->
+		<control type="button" id="9909">
+			<left>0</left>
+			<top>496</top>
+			<width>360</width>
+			<height>52</height>
+			<label>Cerrar menú</label>
+			<include>ThemeFont27</include>
+			<textcolor>FF000000</textcolor>
+			<focusedcolor>FF000000</focusedcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<texturefocus border="6">windows/win95-sunken-80.png</texturefocus>
+			<texturenofocus border="6">windows/win95-raised-80.png</texturenofocus>
+			<onup>9909</onup>
+			<ondown>9901</ondown>
+			<onleft>9909</onleft>
+			<onright>9909</onright>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+		</control>
+		<control type="list" id="9901">
+			<left>0</left>
+			<top>564</top>
+			<width>360</width>
+			<height>360</height>
+			<orientation>vertical</orientation>
+			<onup>9909</onup>
+			<!-- La derecha abre el submenú del elemento; antes iba siempre al de Programas. -->
+			<onright condition="String.IsEqual(Container(9901).ListItem.Property(submenu),programs)">SetFocus(9902)</onright>
+			<onright condition="String.IsEqual(Container(9901).ListItem.Property(submenu),docs)">SetFocus(9903)</onright>
+			<onleft>9931</onleft>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="360" height="60">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>352</width>
+					<height>56</height>
+					<texture border="8">windows/win95-start-sel.png</texture>
+					<visible>Control.HasFocus(9901) | Control.HasFocus(9902) | Control.HasFocus(9903) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>12</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>246</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<include>ThemeFont27</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9901) | Control.HasFocus(9902) | Control.HasFocus(9903) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)</visible>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>246</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<include>ThemeFont27</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9901) | Control.HasFocus(9902) | Control.HasFocus(9903) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)]</visible>
+				</control>
+				<control type="image">
+					<left>324</left>
+					<top>21</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FFFFFFFF">windows/start-arrow.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(submenu))</visible>
+					<visible>Control.HasFocus(9901) | Control.HasFocus(9902) | Control.HasFocus(9903) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)</visible>
+				</control>
+				<control type="image">
+					<left>324</left>
+					<top>21</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FF000000">windows/start-arrow.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(submenu))</visible>
+					<visible>![Control.HasFocus(9901) | Control.HasFocus(9902) | Control.HasFocus(9903) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="360" height="60">
+				<control type="image">
+					<left>20</left>
+					<top>12</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>246</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<include>ThemeFont27</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+				<control type="image">
+					<left>324</left>
+					<top>21</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FF000000">windows/start-arrow.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(submenu))</visible>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>$LOCALIZE[0]</label>
+					<property name="ic">addons</property>
+					<onclick>SetFocus(9902)</onclick>
+					<property name="submenu">programs</property>
+				</item>
+				<item>
+					<label>$LOCALIZE[10134]</label>
+					<property name="ic">favourites</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(favouritesbrowser)</onclick>
+				</item>
+				<item>
+					<label>Documentos</label>
+					<property name="ic">pictures</property>
+					<onclick>SetFocus(9903)</onclick>
+					<property name="submenu">docs</property>
+				</item>
+				<item>
+					<label>Configuración</label>
+					<property name="ic">settings</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(settings)</onclick>
+				</item>
+				<item>
+					<label>Ejecutar...</label>
+					<property name="ic">search</property>
+					<onclick>ActivateWindow(1107)</onclick>
+				</item>
+				<item>
+					<label>Apagar...</label>
+					<property name="ic">power</property>
+					<onclick>ActivateWindow(shutdownmenu)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="list" id="9902">
+			<left>356</left>
+			<top>564</top>
+			<width>320</width>
+			<height>224</height>
+			<orientation>vertical</orientation>
+			<onleft>9901</onleft>
+			<!-- Antes la derecha iba a 9931, que cierra el menú en vez de abrir el tercer nivel. -->
+			<onright condition="String.IsEqual(Container(9902).ListItem.Property(cat),video)">SetFocus(9905)</onright>
+			<onright condition="String.IsEqual(Container(9902).ListItem.Property(cat),music)">SetFocus(9906)</onright>
+			<onright condition="String.IsEqual(Container(9902).ListItem.Property(cat),programs)">SetFocus(9907)</onright>
+			<onright condition="String.IsEqual(Container(9902).ListItem.Property(cat),pictures)">SetFocus(9908)</onright>
+			<onback>Dialog.Close(1111)</onback>
+			<visible>String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9902) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)</visible>
+			<focusedlayout width="320" height="56">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>312</width>
+					<height>52</height>
+					<texture border="8">windows/win95-start-sel.png</texture>
+					<visible>Control.HasFocus(9902) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>12</top>
+					<width>32</width>
+					<height>32</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>214</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont27</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9902) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)</visible>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>214</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont27</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9902) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)]</visible>
+				</control>
+				<control type="image">
+					<left>284</left>
+					<top>19</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FFFFFFFF">windows/start-arrow.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(cat))</visible>
+					<visible>Control.HasFocus(9902) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)</visible>
+				</control>
+				<control type="image">
+					<left>284</left>
+					<top>19</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FF000000">windows/start-arrow.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(cat))</visible>
+					<visible>![Control.HasFocus(9902) | Control.HasFocus(9905) | Control.HasFocus(9906) | Control.HasFocus(9907) | Control.HasFocus(9908)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="320" height="56">
+				<control type="image">
+					<left>16</left>
+					<top>12</top>
+					<width>32</width>
+					<height>32</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>214</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont27</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+				<control type="image">
+					<left>284</left>
+					<top>19</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FF000000">windows/start-arrow.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(cat))</visible>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>$LOCALIZE[291]</label>
+					<property name="ic">video</property>
+					<onclick>SetFocus(9905)</onclick>
+					<property name="cat">video</property>
+				</item>
+				<item>
+					<label>$LOCALIZE[249]</label>
+					<property name="ic">music</property>
+					<onclick>SetFocus(9906)</onclick>
+					<property name="cat">music</property>
+				</item>
+				<item>
+					<label>$LOCALIZE[0]</label>
+					<property name="ic">addons</property>
+					<onclick>SetFocus(9907)</onclick>
+					<property name="cat">programs</property>
+				</item>
+				<item>
+					<label>$LOCALIZE[1]</label>
+					<property name="ic">pictures</property>
+					<onclick>SetFocus(9908)</onclick>
+					<property name="cat">pictures</property>
+				</item>
+			</content>
+		</control>
+		<control type="list" id="9903">
+			<left>356</left>
+			<top>564</top>
+			<width>320</width>
+			<height>336</height>
+			<orientation>vertical</orientation>
+			<onleft>9901</onleft>
+			<onright>9931</onright>
+			<onback>Dialog.Close(1111)</onback>
+			<visible>String.IsEqual(Container(9901).ListItem.Property(submenu),docs) | Control.HasFocus(9903)</visible>
+			<focusedlayout width="320" height="56">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>312</width>
+					<height>52</height>
+					<texture border="8">windows/win95-start-sel.png</texture>
+					<visible>Control.HasFocus(9903)</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>12</top>
+					<width>32</width>
+					<height>32</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>242</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont27</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9903)</visible>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>242</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont27</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9903)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="320" height="56">
+				<control type="image">
+					<left>16</left>
+					<top>12</top>
+					<width>32</width>
+					<height>32</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>242</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont27</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>$LOCALIZE[342]</label>
+					<property name="ic">movies</property>
+					<onclick condition="Library.HasContent(movies)">Dialog.Close(1111)</onclick>
+					<onclick condition="Library.HasContent(movies)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+					<onclick condition="!Library.HasContent(movies)">Dialog.Close(1111)</onclick>
+					<onclick condition="!Library.HasContent(movies)">ActivateWindow(Videos,sources://video/,return)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[20343]</label>
+					<property name="ic">series</property>
+					<onclick condition="Library.HasContent(tvshows)">Dialog.Close(1111)</onclick>
+					<onclick condition="Library.HasContent(tvshows)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+					<onclick condition="!Library.HasContent(tvshows)">Dialog.Close(1111)</onclick>
+					<onclick condition="!Library.HasContent(tvshows)">ActivateWindow(Videos,sources://video/,return)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[2]</label>
+					<property name="ic">music</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Music,root,return)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[1]</label>
+					<property name="ic">pictures</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Pictures)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[3]</label>
+					<property name="ic">video</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Videos,root)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[8]</label>
+					<property name="ic">weather</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Weather)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>62</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,1)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>108</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,2)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>154</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,3)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>200</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,4)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>246</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,5)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>292</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,6)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>338</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,7)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>384</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,8)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>430</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,9)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>476</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,10)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>522</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsEqual(Container(9905).NumItems,11)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>568</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)]</visible>
+			<visible>Integer.IsGreater(Container(9905).NumItems,11)</visible>
+		</control>
+		<control type="button" id="9915">
+			<left>978</left>
+			<top>376</top>
+			<width>24</width>
+			<height>24</height>
+			<texturefocus />
+			<texturenofocus />
+			<onleft>9905</onleft>
+			<onright>9931</onright>
+			<ondown>9916</ondown>
+			<onclick>Control.Move(9905,-3)</onclick>
+			<visible>Integer.IsGreater(Container(9905).NumItems,12)</visible>
+		</control>
+		<control type="image">
+			<left>978</left>
+			<top>376</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+			<animation effect="rotate" end="90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>Integer.IsGreater(Container(9905).NumItems,12)</visible>
+		</control>
+		<control type="button" id="9916">
+			<left>978</left>
+			<top>896</top>
+			<width>24</width>
+			<height>24</height>
+			<texturefocus />
+			<texturenofocus />
+			<onleft>9905</onleft>
+			<onright>9931</onright>
+			<ondown>9915</ondown>
+			<onclick>Control.Move(9905,3)</onclick>
+			<visible>Integer.IsGreater(Container(9905).NumItems,12)</visible>
+		</control>
+		<control type="image">
+			<left>978</left>
+			<top>896</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+			<animation effect="rotate" end="-90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>Integer.IsGreater(Container(9905).NumItems,12)</visible>
+		</control>
+		<control type="list" id="9905">
+			<left>672</left>
+			<top>372</top>
+			<width>340</width>
+			<height>552</height>
+			<orientation>vertical</orientation>
+			<onleft>9902</onleft>
+			<onright>9931</onright>
+			<onback>Dialog.Close(1111)</onback>
+			<visible>[String.IsEqual(Container(9902).ListItem.Property(cat),video)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9905)</visible>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<focusedlayout width="340" height="46">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>332</width>
+					<height>42</height>
+					<texture border="8">windows/win95-start-sel.png</texture>
+					<visible>Control.HasFocus(9905)</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>26</width>
+					<height>26</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9905)</visible>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9905)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="340" height="46">
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>26</width>
+					<height>26</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://sources/video/</content>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>62</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,1)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>108</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,2)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>154</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,3)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>200</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,4)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>246</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,5)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>292</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,6)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>338</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,7)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>384</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,8)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>430</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,9)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>476</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,10)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>522</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsEqual(Container(9906).NumItems,11)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>568</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)]</visible>
+			<visible>Integer.IsGreater(Container(9906).NumItems,11)</visible>
+		</control>
+		<control type="button" id="9917">
+			<left>978</left>
+			<top>376</top>
+			<width>24</width>
+			<height>24</height>
+			<texturefocus />
+			<texturenofocus />
+			<onleft>9906</onleft>
+			<onright>9931</onright>
+			<ondown>9918</ondown>
+			<onclick>Control.Move(9906,-3)</onclick>
+			<visible>Integer.IsGreater(Container(9906).NumItems,12)</visible>
+		</control>
+		<control type="image">
+			<left>978</left>
+			<top>376</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+			<animation effect="rotate" end="90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>Integer.IsGreater(Container(9906).NumItems,12)</visible>
+		</control>
+		<control type="button" id="9918">
+			<left>978</left>
+			<top>896</top>
+			<width>24</width>
+			<height>24</height>
+			<texturefocus />
+			<texturenofocus />
+			<onleft>9906</onleft>
+			<onright>9931</onright>
+			<ondown>9917</ondown>
+			<onclick>Control.Move(9906,3)</onclick>
+			<visible>Integer.IsGreater(Container(9906).NumItems,12)</visible>
+		</control>
+		<control type="image">
+			<left>978</left>
+			<top>896</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+			<animation effect="rotate" end="-90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>Integer.IsGreater(Container(9906).NumItems,12)</visible>
+		</control>
+		<control type="list" id="9906">
+			<left>672</left>
+			<top>372</top>
+			<width>340</width>
+			<height>552</height>
+			<orientation>vertical</orientation>
+			<onleft>9902</onleft>
+			<onright>9931</onright>
+			<onback>Dialog.Close(1111)</onback>
+			<visible>[String.IsEqual(Container(9902).ListItem.Property(cat),music)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9906)</visible>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">ActivateWindow(Music,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<focusedlayout width="340" height="46">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>332</width>
+					<height>42</height>
+					<texture border="8">windows/win95-start-sel.png</texture>
+					<visible>Control.HasFocus(9906)</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>26</width>
+					<height>26</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9906)</visible>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9906)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="340" height="46">
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>26</width>
+					<height>26</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://sources/audio/</content>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>62</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,1)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>108</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,2)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>154</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,3)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>200</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,4)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>246</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,5)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>292</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,6)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>338</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,7)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>384</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,8)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>430</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,9)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>476</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,10)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>522</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsEqual(Container(9907).NumItems,11)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>568</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)]</visible>
+			<visible>Integer.IsGreater(Container(9907).NumItems,11)</visible>
+		</control>
+		<control type="button" id="9919">
+			<left>978</left>
+			<top>376</top>
+			<width>24</width>
+			<height>24</height>
+			<texturefocus />
+			<texturenofocus />
+			<onleft>9907</onleft>
+			<onright>9931</onright>
+			<ondown>9920</ondown>
+			<onclick>Control.Move(9907,-3)</onclick>
+			<visible>Integer.IsGreater(Container(9907).NumItems,12)</visible>
+		</control>
+		<control type="image">
+			<left>978</left>
+			<top>376</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+			<animation effect="rotate" end="90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>Integer.IsGreater(Container(9907).NumItems,12)</visible>
+		</control>
+		<control type="button" id="9920">
+			<left>978</left>
+			<top>896</top>
+			<width>24</width>
+			<height>24</height>
+			<texturefocus />
+			<texturenofocus />
+			<onleft>9907</onleft>
+			<onright>9931</onright>
+			<ondown>9919</ondown>
+			<onclick>Control.Move(9907,3)</onclick>
+			<visible>Integer.IsGreater(Container(9907).NumItems,12)</visible>
+		</control>
+		<control type="image">
+			<left>978</left>
+			<top>896</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+			<animation effect="rotate" end="-90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>Integer.IsGreater(Container(9907).NumItems,12)</visible>
+		</control>
+		<control type="list" id="9907">
+			<left>672</left>
+			<top>372</top>
+			<width>340</width>
+			<height>552</height>
+			<orientation>vertical</orientation>
+			<onleft>9902</onleft>
+			<onright>9931</onright>
+			<onback>Dialog.Close(1111)</onback>
+			<visible>[String.IsEqual(Container(9902).ListItem.Property(cat),programs)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9907)</visible>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="String.StartsWith(ListItem.Property(Addon.ID),plugin.video.)">ActivateWindow(Videos,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<onclick condition="String.StartsWith(ListItem.Property(Addon.ID),plugin.audio.)">ActivateWindow(Music,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<onclick condition="!String.StartsWith(ListItem.Property(Addon.ID),plugin.)">RunAddon($INFO[ListItem.Property(Addon.ID)])</onclick>
+			<focusedlayout width="340" height="46">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>332</width>
+					<height>42</height>
+					<texture border="8">windows/win95-start-sel.png</texture>
+					<visible>Control.HasFocus(9907)</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>26</width>
+					<height>26</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9907)</visible>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9907)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="340" height="46">
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>26</width>
+					<height>26</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://sources/executable/</content>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>62</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,1)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>108</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,2)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>154</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,3)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>200</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,4)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>246</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,5)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>292</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,6)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>338</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,7)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>384</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,8)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>430</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,9)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>476</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,10)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>522</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsEqual(Container(9908).NumItems,11)</visible>
+		</control>
+		<control type="image">
+			<left>672</left>
+			<top>364</top>
+			<width>340</width>
+			<height>568</height>
+			<texture border="14">windows/win95-start-panel.png</texture>
+			<visible>[[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)]</visible>
+			<visible>Integer.IsGreater(Container(9908).NumItems,11)</visible>
+		</control>
+		<control type="button" id="9921">
+			<left>978</left>
+			<top>376</top>
+			<width>24</width>
+			<height>24</height>
+			<texturefocus />
+			<texturenofocus />
+			<onleft>9908</onleft>
+			<onright>9931</onright>
+			<ondown>9922</ondown>
+			<onclick>Control.Move(9908,-3)</onclick>
+			<visible>Integer.IsGreater(Container(9908).NumItems,12)</visible>
+		</control>
+		<control type="image">
+			<left>978</left>
+			<top>376</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+			<animation effect="rotate" end="90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>Integer.IsGreater(Container(9908).NumItems,12)</visible>
+		</control>
+		<control type="button" id="9922">
+			<left>978</left>
+			<top>896</top>
+			<width>24</width>
+			<height>24</height>
+			<texturefocus />
+			<texturenofocus />
+			<onleft>9908</onleft>
+			<onright>9931</onright>
+			<ondown>9921</ondown>
+			<onclick>Control.Move(9908,3)</onclick>
+			<visible>Integer.IsGreater(Container(9908).NumItems,12)</visible>
+		</control>
+		<control type="image">
+			<left>978</left>
+			<top>896</top>
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+			<animation effect="rotate" end="-90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>Integer.IsGreater(Container(9908).NumItems,12)</visible>
+		</control>
+		<control type="list" id="9908">
+			<left>672</left>
+			<top>372</top>
+			<width>340</width>
+			<height>552</height>
+			<orientation>vertical</orientation>
+			<onleft>9902</onleft>
+			<onright>9931</onright>
+			<onback>Dialog.Close(1111)</onback>
+			<visible>[String.IsEqual(Container(9902).ListItem.Property(cat),pictures)] + String.IsEqual(Container(9901).ListItem.Property(submenu),programs) | Control.HasFocus(9908)</visible>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">ActivateWindow(Pictures,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<focusedlayout width="340" height="46">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>332</width>
+					<height>42</height>
+					<texture border="8">windows/win95-start-sel.png</texture>
+					<visible>Control.HasFocus(9908)</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>26</width>
+					<height>26</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9908)</visible>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9908)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="340" height="46">
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>26</width>
+					<height>26</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>268</width>
+					<height>46</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://sources/image/</content>
+		</control>
+	</include>
+	<include name="StartMenu_xp">
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>760</width>
+			<height>590</height>
+			<texture border="14">windows/xp-start-panel.png</texture>
+		</control>
+		<control type="image">
+			<left>400</left>
+			<top>74</top>
+			<width>358</width>
+			<height>446</height>
+			<texture colordiffuse="FFD3E5FA">colors/white.png</texture>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>760</width>
+			<height>74</height>
+			<texture>windows/xp-start-head.png</texture>
+		</control>
+		<control type="image">
+			<left>2</left>
+			<top>71</top>
+			<width>756</width>
+			<height>3</height>
+			<texture colordiffuse="FFF29A2E">colors/white.png</texture>
+		</control>
+		<control type="image">
+			<left>16</left>
+			<top>8</top>
+			<width>58</width>
+			<height>58</height>
+			<texture>windows/xp-avatar.png</texture>
+		</control>
+		<control type="image">
+			<left>27</left>
+			<top>17</top>
+			<width>34</width>
+			<height>34</height>
+			<texture>DefaultUser.png</texture>
+		</control>
+		<control type="label">
+			<left>90</left>
+			<top>0</top>
+			<width>420</width>
+			<height>74</height>
+			<include>ThemeFont27</include>
+			<textcolor>FFFFFFFF</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>[B]loioloio[/B]</label>
+		</control>
+		<control type="image">
+			<left>2</left>
+			<top>520</top>
+			<width>756</width>
+			<height>68</height>
+			<texture colordiffuse="FF2B6BDC">colors/white.png</texture>
+		</control>
+		<control type="list" id="9201">
+			<left>2</left>
+			<top>82</top>
+			<width>396</width>
+			<height>360</height>
+			<orientation>vertical</orientation>
+			<onright>9203</onright>
+			<ondown>9202</ondown>
+			<onup>9202</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<focusedlayout width="396" height="60">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>388</width>
+					<height>56</height>
+					<texture border="8">windows/xp-start-sel.png</texture>
+					<visible>Control.HasFocus(9201)</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>10</top>
+					<width>40</width>
+					<height>40</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>74</left>
+					<top>0</top>
+					<width>306</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9201)</visible>
+				</control>
+				<control type="label">
+					<left>74</left>
+					<top>0</top>
+					<width>306</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9201)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="396" height="60">
+				<control type="image">
+					<left>20</left>
+					<top>10</top>
+					<width>40</width>
+					<height>40</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>74</left>
+					<top>0</top>
+					<width>306</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://sources/video/</content>
+		</control>
+		<control type="image">
+			<left>16</left>
+			<top>444</top>
+			<width>368</width>
+			<height>2</height>
+			<texture colordiffuse="FFC5D2E8">colors/white.png</texture>
+		</control>
+		<control type="list" id="9202">
+			<left>2</left>
+			<top>454</top>
+			<width>396</width>
+			<height>64</height>
+			<orientation>vertical</orientation>
+			<onright>9203</onright>
+			<onup>9201</onup>
+			<ondown>9201</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="396" height="64">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>388</width>
+					<height>60</height>
+					<texture border="8">windows/xp-start-sel.png</texture>
+					<visible>Control.HasFocus(9202)</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>14</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>282</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9202)</visible>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>282</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9202)]</visible>
+				</control>
+				<control type="image">
+					<left>360</left>
+					<top>23</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FFFFFFFF">windows/start-arrow.png</texture>
+					<visible>true</visible>
+					<visible>Control.HasFocus(9202)</visible>
+				</control>
+				<control type="image">
+					<left>360</left>
+					<top>23</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FF000000">windows/start-arrow.png</texture>
+					<visible>true</visible>
+					<visible>![Control.HasFocus(9202)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="396" height="64">
+				<control type="image">
+					<left>20</left>
+					<top>14</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>282</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+				<control type="image">
+					<left>360</left>
+					<top>23</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FF000000">windows/start-arrow.png</texture>
+					<visible>true</visible>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Todos los programas</label>
+					<property name="ic">addons</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(1100)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="list" id="9203">
+			<left>400</left>
+			<top>82</top>
+			<width>356</width>
+			<height>384</height>
+			<orientation>vertical</orientation>
+			<onleft>9201</onleft>
+			<ondown>9204</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="356" height="64">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>348</width>
+					<height>60</height>
+					<texture border="8">windows/xp-start-sel.png</texture>
+					<visible>Control.HasFocus(9203)</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>14</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>270</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9203)</visible>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>270</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9203)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="356" height="64">
+				<control type="image">
+					<left>20</left>
+					<top>14</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>270</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Mis vídeos</label>
+					<property name="ic">video</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Videos,root)</onclick>
+				</item>
+				<item>
+					<label>Mi música</label>
+					<property name="ic">music</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Music,root,return)</onclick>
+				</item>
+				<item>
+					<label>Mis imágenes</label>
+					<property name="ic">pictures</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Pictures)</onclick>
+				</item>
+				<item>
+					<label>Panel de control</label>
+					<property name="ic">settings</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(settings)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[10134]</label>
+					<property name="ic">favourites</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(favouritesbrowser)</onclick>
+				</item>
+				<item>
+					<label>Buscar</label>
+					<property name="ic">search</property>
+					<onclick>ActivateWindow(1107)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="button" id="9205">
+			<left>290</left>
+			<top>524</top>
+			<width>210</width>
+			<height>62</height>
+			<label>Cerrar menú</label>
+			<include>ThemeFont23_narrow</include>
+			<textcolor>FFFFFFFF</textcolor>
+			<focusedcolor>FFFFFFFF</focusedcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<texturefocus colordiffuse="40FFFFFF">colors/white.png</texturefocus>
+			<texturenofocus />
+			<onleft>9201</onleft>
+			<onright>9204</onright>
+			<onup>9203</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+		</control>
+		<control type="list" id="9204">
+			<left>508</left>
+			<top>524</top>
+			<width>250</width>
+			<height>62</height>
+			<orientation>vertical</orientation>
+			<onleft>9205</onleft>
+			<onup>9203</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="250" height="62">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>242</width>
+					<height>58</height>
+					<texture colordiffuse="40FFFFFF">colors/white.png</texture>
+					<visible>Control.HasFocus(9204)</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>13</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>164</width>
+					<height>62</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9204)</visible>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>164</width>
+					<height>62</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9204)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="250" height="62">
+				<control type="image">
+					<left>20</left>
+					<top>13</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>164</width>
+					<height>62</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Apagar</label>
+					<property name="ic">power</property>
+					<onclick>ActivateWindow(shutdownmenu)</onclick>
+				</item>
+			</content>
+		</control>
+	</include>
+	<include name="StartMenu_win7">
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>780</width>
+			<height>572</height>
+			<texture border="14">windows/win7-start-panel.png</texture>
+		</control>
+		<control type="image">
+			<left>420</left>
+			<top>6</top>
+			<width>354</width>
+			<height>560</height>
+			<texture>windows/win7-menu-glass.png</texture>
+		</control>
+		<control type="image">
+			<left>420</left>
+			<top>6</top>
+			<width>1</width>
+			<height>560</height>
+			<texture colordiffuse="66FFFFFF">colors/white.png</texture>
+		</control>
+		<control type="list" id="9801">
+			<left>6</left>
+			<top>16</top>
+			<width>408</width>
+			<height>392</height>
+			<orientation>vertical</orientation>
+			<onright>9805</onright>
+			<ondown>9802</ondown>
+			<onup>9803</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<focusedlayout width="408" height="56">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>400</width>
+					<height>52</height>
+					<texture border="8">windows/win7-start-sel.png</texture>
+					<visible>Control.HasFocus(9801)</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>8</top>
+					<width>40</width>
+					<height>40</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>322</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9801)</visible>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>322</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF1B1B1B</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9801)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="408" height="56">
+				<control type="image">
+					<left>16</left>
+					<top>8</top>
+					<width>40</width>
+					<height>40</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>322</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF1B1B1B</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://sources/video/</content>
+		</control>
+		<control type="image">
+			<left>20</left>
+			<top>412</top>
+			<width>380</width>
+			<height>2</height>
+			<texture colordiffuse="FFC5D2E8">colors/white.png</texture>
+		</control>
+		<control type="list" id="9802">
+			<left>6</left>
+			<top>420</top>
+			<width>408</width>
+			<height>64</height>
+			<orientation>vertical</orientation>
+			<onright>9805</onright>
+			<ondown>9803</ondown>
+			<onup>9801</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="408" height="64">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>400</width>
+					<height>60</height>
+					<texture border="8">windows/win7-start-sel.png</texture>
+					<visible>Control.HasFocus(9802)</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>14</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>294</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9802)</visible>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>294</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF1B1B1B</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9802)]</visible>
+				</control>
+				<control type="image">
+					<left>372</left>
+					<top>23</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+					<visible>true</visible>
+					<visible>Control.HasFocus(9802)</visible>
+				</control>
+				<control type="image">
+					<left>372</left>
+					<top>23</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FF1B1B1B">windows/start-chev.png</texture>
+					<visible>true</visible>
+					<visible>![Control.HasFocus(9802)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="408" height="64">
+				<control type="image">
+					<left>20</left>
+					<top>14</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>294</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF1B1B1B</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+				<control type="image">
+					<left>372</left>
+					<top>23</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="FF1B1B1B">windows/start-chev.png</texture>
+					<visible>true</visible>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Todos los programas</label>
+					<property name="ic">addons</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(1100)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="image">
+			<left>16</left>
+			<top>498</top>
+			<width>388</width>
+			<height>52</height>
+			<texture colordiffuse="FF9AA9BD">colors/white.png</texture>
+		</control>
+		<control type="image">
+			<left>17</left>
+			<top>499</top>
+			<width>386</width>
+			<height>50</height>
+			<texture>colors/white.png</texture>
+		</control>
+		<control type="list" id="9803">
+			<left>18</left>
+			<top>499</top>
+			<width>384</width>
+			<height>50</height>
+			<orientation>vertical</orientation>
+			<onright>9805</onright>
+			<ondown>9801</ondown>
+			<onup>9802</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="384" height="50">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>376</width>
+					<height>46</height>
+					<texture border="8">windows/win7-start-sel.png</texture>
+					<visible>Control.HasFocus(9803)</visible>
+				</control>
+				<control type="image">
+					<left>14</left>
+					<top>11</top>
+					<width>28</width>
+					<height>28</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>312</width>
+					<height>50</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9803)</visible>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>312</width>
+					<height>50</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF1B1B1B</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9803)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="384" height="50">
+				<control type="image">
+					<left>14</left>
+					<top>11</top>
+					<width>28</width>
+					<height>28</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>56</left>
+					<top>0</top>
+					<width>312</width>
+					<height>50</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF1B1B1B</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Buscar programas</label>
+					<property name="ic">search</property>
+					<onclick>ActivateWindow(1107)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="image">
+			<left>556</left>
+			<top>-34</top>
+			<width>88</width>
+			<height>88</height>
+			<texture>windows/xp-avatar.png</texture>
+		</control>
+		<control type="image">
+			<left>573</left>
+			<top>-20</top>
+			<width>52</width>
+			<height>52</height>
+			<texture>DefaultUser.png</texture>
+		</control>
+		<control type="list" id="9805">
+			<left>434</left>
+			<top>70</top>
+			<width>334</width>
+			<height>336</height>
+			<orientation>vertical</orientation>
+			<onleft>9801</onleft>
+			<ondown>9807</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="334" height="56">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>326</width>
+					<height>52</height>
+					<texture border="8">windows/win7-menu-fo.png</texture>
+					<visible>Control.HasFocus(9805)</visible>
+				</control>
+				<control type="label">
+					<left>26</left>
+					<top>0</top>
+					<width>292</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9805)</visible>
+				</control>
+				<control type="label">
+					<left>26</left>
+					<top>0</top>
+					<width>292</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9805)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="334" height="56">
+				<control type="label">
+					<left>26</left>
+					<top>0</top>
+					<width>292</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>$LOCALIZE[3]</label>
+					<property name="ic">video</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Videos,root)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[2]</label>
+					<property name="ic">music</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Music,root,return)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[1]</label>
+					<property name="ic">pictures</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Pictures)</onclick>
+				</item>
+				<item>
+					<label>Juegos</label>
+					<property name="ic">games</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Games)</onclick>
+				</item>
+				<item>
+					<label>Panel de control</label>
+					<property name="ic">settings</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(settings)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[10134]</label>
+					<property name="ic">favourites</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(favouritesbrowser)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="image">
+			<left>434</left>
+			<top>498</top>
+			<width>190</width>
+			<height>56</height>
+			<texture border="10">windows/win7-menu-btn.png</texture>
+		</control>
+		<control type="button" id="9807">
+			<left>434</left>
+			<top>424</top>
+			<width>334</width>
+			<height>56</height>
+			<label>Cerrar menú</label>
+			<include>ThemeFont23_narrow</include>
+			<textcolor>FFFFFFFF</textcolor>
+			<focusedcolor>FF000000</focusedcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<texturefocus border="8">windows/win7-menu-fo.png</texturefocus>
+			<texturenofocus />
+			<onleft>9801</onleft>
+			<onup>9805</onup>
+			<ondown>9806</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+		</control>
+		<control type="list" id="9806">
+			<left>434</left>
+			<top>498</top>
+			<width>190</width>
+			<height>56</height>
+			<orientation>vertical</orientation>
+			<onleft>9801</onleft>
+			<onup>9807</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="190" height="56">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>182</width>
+					<height>52</height>
+					<texture border="8">windows/win7-menu-fo.png</texture>
+					<visible>Control.HasFocus(9806)</visible>
+				</control>
+				<control type="label">
+					<left>26</left>
+					<top>0</top>
+					<width>148</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FF000000</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9806)</visible>
+				</control>
+				<control type="label">
+					<left>26</left>
+					<top>0</top>
+					<width>148</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9806)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="190" height="56">
+				<control type="label">
+					<left>26</left>
+					<top>0</top>
+					<width>148</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Apagar</label>
+					<property name="ic">power</property>
+					<onclick>ActivateWindow(shutdownmenu)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="image">
+			<left>584</left>
+			<top>517</top>
+			<width>18</width>
+			<height>18</height>
+			<texture colordiffuse="FFFFFFFF">windows/start-chev.png</texture>
+			<animation effect="rotate" end="-90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>!Control.HasFocus(9806)</visible>
+		</control>
+		<control type="image">
+			<left>584</left>
+			<top>517</top>
+			<width>18</width>
+			<height>18</height>
+			<texture colordiffuse="FF000000">windows/start-chev.png</texture>
+			<animation effect="rotate" end="-90" center="auto" time="0" condition="true">Conditional</animation>
+			<visible>Control.HasFocus(9806)</visible>
+		</control>
+	</include>
+	<include name="StartMenu_win10">
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>880</width>
+			<height>820</height>
+			<texture border="14">windows/win10-start-panel.png</texture>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>72</width>
+			<height>820</height>
+			<texture colordiffuse="FF161616">colors/white.png</texture>
+		</control>
+		<control type="image">
+			<left>16</left>
+			<top>18</top>
+			<width>40</width>
+			<height>40</height>
+			<texture>icons/win10/user.png</texture>
+		</control>
+		<control type="list" id="9701">
+			<left>0</left>
+			<top>596</top>
+			<width>72</width>
+			<height>216</height>
+			<orientation>vertical</orientation>
+			<onright>9702</onright>
+			<onup>9701</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="72" height="72">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>64</width>
+					<height>68</height>
+					<texture border="8">windows/win10-start-sel.png</texture>
+					<visible>Control.HasFocus(9701)</visible>
+				</control>
+				<control type="image">
+					<left>18</left>
+					<top>18</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>icons/win10/tb-$INFO[ListItem.Property(ic)].png</texture>
+				</control>
+			</focusedlayout>
+			<itemlayout width="72" height="72">
+				<control type="image">
+					<left>18</left>
+					<top>18</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>icons/win10/tb-$INFO[ListItem.Property(ic)].png</texture>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label> </label>
+					<property name="ic">close</property>
+					<onclick>Dialog.Close(1111)</onclick>
+				</item>
+				<item>
+					<label> </label>
+					<property name="ic">settings</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(settings)</onclick>
+				</item>
+				<item>
+					<label> </label>
+					<property name="ic">power</property>
+					<onclick>ActivateWindow(shutdownmenu)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="label">
+			<left>90</left>
+			<top>12</top>
+			<width>300</width>
+			<height>36</height>
+			<include>ThemeFont23_narrow</include>
+			<textcolor>FFB0B0B0</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>Aplicaciones</label>
+		</control>
+		<control type="list" id="9702">
+			<left>80</left>
+			<top>56</top>
+			<width>330</width>
+			<height>682</height>
+			<orientation>vertical</orientation>
+			<onleft>9701</onleft>
+			<onright>9703</onright>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<focusedlayout width="330" height="62">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>322</width>
+					<height>58</height>
+					<texture border="8">windows/win10-start-sel.png</texture>
+					<visible>Control.HasFocus(9702)</visible>
+				</control>
+				<control type="image">
+					<left>12</left>
+					<top>13</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>252</width>
+					<height>62</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9702)</visible>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>252</width>
+					<height>62</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9702)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="330" height="62">
+				<control type="image">
+					<left>12</left>
+					<top>13</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>252</width>
+					<height>62</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://sources/video/</content>
+		</control>
+		<control type="label">
+			<left>440</left>
+			<top>12</top>
+			<width>300</width>
+			<height>36</height>
+			<include>ThemeFont23_narrow</include>
+			<textcolor>FFB0B0B0</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>Anclado</label>
+		</control>
+		<control type="panel" id="9703">
+			<left>430</left>
+			<top>56</top>
+			<width>430</width>
+			<height>720</height>
+			<orientation>vertical</orientation>
+			<onleft>9702</onleft>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="215" height="180">
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<width>209</width>
+					<height>174</height>
+					<texture colordiffuse="FF0063B1">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<width>209</width>
+					<height>174</height>
+					<texture colordiffuse="33FFFFFF">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>76</left>
+					<top>30</top>
+					<width>64</width>
+					<height>64</height>
+					<texture>icons/win10/$INFO[ListItem.Property(ic)].png</texture>
+				</control>
+				<control type="label">
+					<left>6</left>
+					<top>110</top>
+					<width>203</width>
+					<height>56</height>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</focusedlayout>
+			<itemlayout width="215" height="180">
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<width>209</width>
+					<height>174</height>
+					<texture colordiffuse="FF0063B1">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>76</left>
+					<top>30</top>
+					<width>64</width>
+					<height>64</height>
+					<texture>icons/win10/$INFO[ListItem.Property(ic)].png</texture>
+				</control>
+				<control type="label">
+					<left>6</left>
+					<top>110</top>
+					<width>203</width>
+					<height>56</height>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFFFFFFF</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>$LOCALIZE[342]</label>
+					<property name="ic">movies</property>
+					<onclick condition="Library.HasContent(movies)">Dialog.Close(1111)</onclick>
+					<onclick condition="Library.HasContent(movies)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+					<onclick condition="!Library.HasContent(movies)">Dialog.Close(1111)</onclick>
+					<onclick condition="!Library.HasContent(movies)">ActivateWindow(Videos,sources://video/,return)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[20343]</label>
+					<property name="ic">series</property>
+					<onclick condition="Library.HasContent(tvshows)">Dialog.Close(1111)</onclick>
+					<onclick condition="Library.HasContent(tvshows)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+					<onclick condition="!Library.HasContent(tvshows)">Dialog.Close(1111)</onclick>
+					<onclick condition="!Library.HasContent(tvshows)">ActivateWindow(Videos,sources://video/,return)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[2]</label>
+					<property name="ic">music</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Music,root,return)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[1]</label>
+					<property name="ic">pictures</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Pictures)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[3]</label>
+					<property name="ic">video</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Videos,root)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[24001]</label>
+					<property name="ic">addons</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(1100)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[10134]</label>
+					<property name="ic">favourites</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(favouritesbrowser)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[8]</label>
+					<property name="ic">weather</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Weather)</onclick>
+				</item>
+			</content>
+		</control>
+	</include>
+	<include name="StartMenu_win11">
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>760</width>
+			<height>780</height>
+			<texture border="14" colordiffuse="$VAR[Win11StartPanelTintVar]">windows/win11-start-panel.png</texture>
+		</control>
+		<control type="image">
+			<left>28</left>
+			<top>28</top>
+			<width>704</width>
+			<height>64</height>
+			<texture border="20" colordiffuse="$VAR[Win11ControlTintVar]">windows/win11-tile-nofo.png</texture>
+		</control>
+		<control type="list" id="9511">
+			<left>32</left>
+			<top>32</top>
+			<width>696</width>
+			<height>56</height>
+			<orientation>vertical</orientation>
+			<ondown>9512</ondown>
+			<onup>9515</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="696" height="56">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>688</width>
+					<height>52</height>
+					<texture border="8" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-start-sel.png</texture>
+					<visible>Control.HasFocus(9511)</visible>
+				</control>
+				<control type="image">
+					<left>18</left>
+					<top>13</top>
+					<width>30</width>
+					<height>30</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>618</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9511)</visible>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>618</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9511)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="696" height="56">
+				<control type="image">
+					<left>18</left>
+					<top>13</top>
+					<width>30</width>
+					<height>30</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>618</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Buscar aplicaciones y documentos</label>
+					<property name="ic">search</property>
+					<onclick>ActivateWindow(1107)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="label">
+			<left>40</left>
+			<top>112</top>
+			<width>300</width>
+			<height>44</height>
+			<include>ThemeFont27</include>
+			<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>Anclado</label>
+		</control>
+		<control type="image">
+			<left>316</left>
+			<top>112</top>
+			<width>404</width>
+			<height>44</height>
+			<texture border="20" colordiffuse="$VAR[Win11ControlTintVar]">windows/win11-tile-nofo.png</texture>
+		</control>
+		<control type="list" id="9512">
+			<left>320</left>
+			<top>112</top>
+			<width>400</width>
+			<height>44</height>
+			<orientation>vertical</orientation>
+			<ondown>9513</ondown>
+			<onup>9511</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="400" height="44">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>392</width>
+					<height>40</height>
+					<texture border="8" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-start-sel.png</texture>
+					<visible>Control.HasFocus(9512)</visible>
+				</control>
+				<control type="label">
+					<left>16</left>
+					<top>0</top>
+					<width>340</width>
+					<height>44</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9512)</visible>
+				</control>
+				<control type="label">
+					<left>16</left>
+					<top>0</top>
+					<width>340</width>
+					<height>44</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9512)]</visible>
+				</control>
+				<control type="image">
+					<left>364</left>
+					<top>13</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="$VAR[ThemeOnPanelTextHexVar]">windows/start-chev.png</texture>
+					<visible>true</visible>
+					<visible>Control.HasFocus(9512)</visible>
+				</control>
+				<control type="image">
+					<left>364</left>
+					<top>13</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="$VAR[ThemeOnPanelTextHexVar]">windows/start-chev.png</texture>
+					<visible>true</visible>
+					<visible>![Control.HasFocus(9512)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="400" height="44">
+				<control type="label">
+					<left>16</left>
+					<top>0</top>
+					<width>340</width>
+					<height>44</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+				<control type="image">
+					<left>364</left>
+					<top>13</top>
+					<width>18</width>
+					<height>18</height>
+					<texture colordiffuse="$VAR[ThemeOnPanelTextHexVar]">windows/start-chev.png</texture>
+					<visible>true</visible>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Todas las aplicaciones</label>
+					<property name="ic">addons</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(1100)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="panel" id="9513">
+			<left>35</left>
+			<top>164</top>
+			<width>690</width>
+			<height>240</height>
+			<orientation>vertical</orientation>
+			<onup>9512</onup>
+			<ondown>9514</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<focusedlayout width="138" height="120">
+				<control type="image">
+					<left>3</left>
+					<top>3</top>
+					<width>132</width>
+					<height>114</height>
+					<texture border="8" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-start-sel.png</texture>
+				</control>
+				<control type="image">
+					<left>41</left>
+					<top>10</top>
+					<width>56</width>
+					<height>56</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="textbox">
+					<left>4</left>
+					<top>70</top>
+					<width>130</width>
+					<height>46</height>
+					<font>font_start_win11</font>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<align>center</align>
+					<aligny>top</aligny>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</focusedlayout>
+			<itemlayout width="138" height="120">
+				<control type="image">
+					<left>41</left>
+					<top>10</top>
+					<width>56</width>
+					<height>56</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="textbox">
+					<left>4</left>
+					<top>70</top>
+					<width>130</width>
+					<height>46</height>
+					<font>font_start_win11</font>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<align>center</align>
+					<aligny>top</aligny>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://sources/video/</content>
+		</control>
+		<control type="label">
+			<left>40</left>
+			<top>416</top>
+			<width>300</width>
+			<height>44</height>
+			<include>ThemeFont27</include>
+			<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>Recomendado</label>
+		</control>
+		<control type="list" id="9514">
+			<left>30</left>
+			<top>462</top>
+			<width>700</width>
+			<height>198</height>
+			<orientation>vertical</orientation>
+			<onup>9513</onup>
+			<ondown>9515</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="String.StartsWith(ListItem.Property(Addon.ID),plugin.video.)">ActivateWindow(Videos,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<onclick condition="String.StartsWith(ListItem.Property(Addon.ID),plugin.audio.)">ActivateWindow(Music,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<onclick condition="!String.StartsWith(ListItem.Property(Addon.ID),plugin.)">RunAddon($INFO[ListItem.Property(Addon.ID)])</onclick>
+			<focusedlayout width="700" height="66">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>692</width>
+					<height>62</height>
+					<texture border="8" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-start-sel.png</texture>
+					<visible>Control.HasFocus(9514)</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>13</top>
+					<width>40</width>
+					<height>40</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>614</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9514)</visible>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>614</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9514)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="700" height="66">
+				<control type="image">
+					<left>16</left>
+					<top>13</top>
+					<width>40</width>
+					<height>40</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>70</left>
+					<top>0</top>
+					<width>614</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://recently_updated/</content>
+		</control>
+		<control type="image">
+			<left>2</left>
+			<top>680</top>
+			<width>756</width>
+			<height>98</height>
+			<texture colordiffuse="$VAR[Win11CardTintVar]">colors/white.png</texture>
+		</control>
+		<control type="image">
+			<left>40</left>
+			<top>698</top>
+			<width>62</width>
+			<height>62</height>
+			<texture>icons/win11/user.png</texture>
+		</control>
+		<control type="label">
+			<left>116</left>
+			<top>680</top>
+			<width>360</width>
+			<height>98</height>
+			<include>ThemeFont27</include>
+			<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>[B]loioloio[/B]</label>
+		</control>
+		<control type="button" id="9516">
+			<left>450</left>
+			<top>690</top>
+			<width>190</width>
+			<height>78</height>
+			<label>Cerrar menú</label>
+			<include>ThemeFont23_narrow</include>
+			<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+			<focusedcolor>$VAR[ThemeOnPanelTextHexVar]</focusedcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<texturefocus border="8" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-start-sel.png</texturefocus>
+			<texturenofocus />
+			<onright>9515</onright>
+			<onup>9514</onup>
+			<ondown>9511</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+		</control>
+		<control type="list" id="9515">
+			<left>648</left>
+			<top>690</top>
+			<width>72</width>
+			<height>78</height>
+			<orientation>vertical</orientation>
+			<onleft>9516</onleft>
+			<onup>9514</onup>
+			<ondown>9511</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="72" height="78">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>64</width>
+					<height>74</height>
+					<texture border="8" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-start-sel.png</texture>
+					<visible>Control.HasFocus(9515)</visible>
+				</control>
+				<control type="image">
+					<left>18</left>
+					<top>21</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>icons/win11/power-flat$VAR[Win11DarkSfxVar].png</texture>
+				</control>
+			</focusedlayout>
+			<itemlayout width="72" height="78">
+				<control type="image">
+					<left>18</left>
+					<top>21</top>
+					<width>36</width>
+					<height>36</height>
+					<texture>icons/win11/power-flat$VAR[Win11DarkSfxVar].png</texture>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label> </label>
+					<property name="ic">power</property>
+					<onclick>ActivateWindow(shutdownmenu)</onclick>
+				</item>
+			</content>
+		</control>
+	</include>
+	<include name="StartMenu_linux">
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>880</width>
+			<height>700</height>
+			<texture border="14">windows/linux-start-panel.png</texture>
+		</control>
+		<control type="image">
+			<left>8</left>
+			<top>80</top>
+			<width>292</width>
+			<height>540</height>
+			<texture colordiffuse="FF1B1E20">colors/white.png</texture>
+		</control>
+		<control type="list" id="9611">
+			<left>20</left>
+			<top>28</top>
+			<width>840</width>
+			<height>56</height>
+			<orientation>vertical</orientation>
+			<ondown>9612</ondown>
+			<onup>9615</onup>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="840" height="56">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>832</width>
+					<height>52</height>
+					<texture border="8">windows/linux-start-sel.png</texture>
+					<visible>Control.HasFocus(9611)</visible>
+				</control>
+				<control type="image">
+					<left>18</left>
+					<top>13</top>
+					<width>30</width>
+					<height>30</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>762</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFEFF0F1</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9611)</visible>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>762</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFEFF0F1</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9611)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="840" height="56">
+				<control type="image">
+					<left>18</left>
+					<top>13</top>
+					<width>30</width>
+					<height>30</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>762</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFEFF0F1</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Buscar...</label>
+					<property name="ic">search</property>
+					<onclick>ActivateWindow(1107)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="list" id="9612">
+			<left>12</left>
+			<top>92</top>
+			<width>284</width>
+			<height>384</height>
+			<orientation>vertical</orientation>
+			<onup>9611</onup>
+			<onright>9613</onright>
+			<ondown>9615</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="284" height="64">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>276</width>
+					<height>60</height>
+					<texture border="8">windows/linux-row-md.png</texture>
+					<visible>Control.HasFocus(9612)</visible>
+				</control>
+				<control type="image">
+					<left>14</left>
+					<top>16</top>
+					<width>32</width>
+					<height>32</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>60</left>
+					<top>0</top>
+					<width>208</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFEFF0F1</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9612)</visible>
+				</control>
+				<control type="label">
+					<left>60</left>
+					<top>0</top>
+					<width>208</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFEFF0F1</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9612)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="284" height="64">
+				<control type="image">
+					<left>14</left>
+					<top>16</top>
+					<width>32</width>
+					<height>32</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>60</left>
+					<top>0</top>
+					<width>208</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFEFF0F1</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>$LOCALIZE[10134]</label>
+					<property name="ic">favourites</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(favouritesbrowser)</onclick>
+				</item>
+				<item>
+					<label>Aplicaciones</label>
+					<property name="ic">addons</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(1100)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[342]</label>
+					<property name="ic">movies</property>
+					<onclick condition="Library.HasContent(movies)">Dialog.Close(1111)</onclick>
+					<onclick condition="Library.HasContent(movies)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+					<onclick condition="!Library.HasContent(movies)">Dialog.Close(1111)</onclick>
+					<onclick condition="!Library.HasContent(movies)">ActivateWindow(Videos,sources://video/,return)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[2]</label>
+					<property name="ic">music</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Music,root,return)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[1]</label>
+					<property name="ic">pictures</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(Pictures)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[5]</label>
+					<property name="ic">settings</property>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick>ActivateWindow(settings)</onclick>
+				</item>
+			</content>
+		</control>
+		<control type="panel" id="9613">
+			<left>320</left>
+			<top>96</top>
+			<width>540</width>
+			<height>460</height>
+			<orientation>vertical</orientation>
+			<onleft>9612</onleft>
+			<onup>9611</onup>
+			<ondown>9615</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+			<onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">ActivateWindow(Videos,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+			<focusedlayout width="176" height="150">
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<width>168</width>
+					<height>142</height>
+					<texture border="20">windows/linux-tile-md-fo.png</texture>
+				</control>
+				<!-- Icono y etiqueta (1 o 2 lineas, centrada en su franja de 56 px) repartidos en la baldosa de 142 px. Fuente fija: con $VAR el textbox descentra las 2 lineas. -->
+				<control type="image">
+					<left>56</left>
+					<top>18</top>
+					<width>64</width>
+					<height>64</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="textbox">
+					<left>6</left>
+					<top>86</top>
+					<width>164</width>
+					<height>56</height>
+					<font>font10_win10</font>
+					<textcolor>FFEFF0F1</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</focusedlayout>
+			<itemlayout width="176" height="150">
+				<control type="image">
+					<left>56</left>
+					<top>18</top>
+					<width>64</width>
+					<height>64</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="textbox">
+					<left>6</left>
+					<top>86</top>
+					<width>164</width>
+					<height>56</height>
+					<font>font10_win10</font>
+					<textcolor>FFEFF0F1</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content sortby="label" sortorder="ascending">addons://sources/video/</content>
+		</control>
+		<control type="image">
+			<left>2</left>
+			<top>624</top>
+			<width>876</width>
+			<height>74</height>
+			<texture colordiffuse="FF1B1E20">colors/white.png</texture>
+		</control>
+		<control type="image">
+			<left>24</left>
+			<top>634</top>
+			<width>54</width>
+			<height>54</height>
+			<texture>icons/linux/user.png</texture>
+		</control>
+		<control type="label">
+			<left>94</left>
+			<top>624</top>
+			<width>300</width>
+			<height>74</height>
+			<include>ThemeFont27</include>
+			<textcolor>FFEFF0F1</textcolor>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>loioloio</label>
+		</control>
+		<control type="button" id="9616">
+			<left>470</left>
+			<top>628</top>
+			<width>190</width>
+			<height>66</height>
+			<label>Cerrar menú</label>
+			<include>ThemeFont23_narrow</include>
+			<textcolor>FFEFF0F1</textcolor>
+			<focusedcolor>FFEFF0F1</focusedcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<texturefocus border="8">windows/linux-start-sel.png</texturefocus>
+			<texturenofocus />
+			<onright>9615</onright>
+			<onup>9612</onup>
+			<ondown>9611</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<onclick>Dialog.Close(1111)</onclick>
+		</control>
+		<control type="list" id="9615">
+			<left>666</left>
+			<top>628</top>
+			<width>190</width>
+			<height>66</height>
+			<orientation>vertical</orientation>
+			<onleft>9616</onleft>
+			<onup>9612</onup>
+			<ondown>9611</ondown>
+			<onback>Dialog.Close(1111)</onback>
+			<focusedlayout width="190" height="66">
+				<control type="image">
+					<left>4</left>
+					<top>2</top>
+					<width>182</width>
+					<height>62</height>
+					<texture border="8">windows/linux-start-sel.png</texture>
+					<visible>Control.HasFocus(9615)</visible>
+				</control>
+				<control type="image">
+					<left>14</left>
+					<top>16</top>
+					<width>34</width>
+					<height>34</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>112</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFEFF0F1</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>Control.HasFocus(9615)</visible>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>112</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFEFF0F1</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+					<visible>![Control.HasFocus(9615)]</visible>
+				</control>
+			</focusedlayout>
+			<itemlayout width="190" height="66">
+				<control type="image">
+					<left>14</left>
+					<top>16</top>
+					<width>34</width>
+					<height>34</height>
+					<texture>$VAR[ThemeStartIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>62</left>
+					<top>0</top>
+					<width>112</width>
+					<height>66</height>
+					<aligny>center</aligny>
+					<include>ThemeFont23_narrow</include>
+					<textcolor>FFEFF0F1</textcolor>
+					<scroll>true</scroll>
+					<label>$VAR[AddonLabelPlainVar]</label>
+				</control>
+			</itemlayout>
+			<content>
+				<item>
+					<label>Apagar</label>
+					<property name="ic">power</property>
+					<onclick>ActivateWindow(shutdownmenu)</onclick>
+				</item>
+			</content>
+		</control>
+	</include>
+</includes>

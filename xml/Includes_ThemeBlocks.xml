@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Bloques por tema de la barra de titulo, los fondos y el ImageWidget. Todos los controles de los
+	     siete temas se creaban y se ocultaban con <visible>. El include condicional se resuelve al cargar
+	     la ventana y el tema solo cambia con ReloadSkin, asi que solo se crean los del tema activo. Las
+	     condiciones de estos includes llevan unicamente la parte de tema; lo que depende de la ventana o
+	     del contenido se queda en el <visible> del control. -->
+	<include name="TitleBar95">
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<height>70</height>
+				<texture colordiffuse="FF000080">colors/white.png</texture>
+			</control>
+			<control type="button">
+				<right>118</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/win95-min-fo.png</texturefocus>
+				<texturenofocus>windows/win95-min.png</texturenofocus>
+				<onclick>Minimize</onclick>
+			</control>
+			<control type="button">
+				<right>64</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/win95-max-fo.png</texturefocus>
+				<texturenofocus>windows/win95-max.png</texturenofocus>
+				<onclick>Action(togglefullscreen)</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="TitleBarXp">
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<height>70</height>
+				<texture>windows/xp-titlebar-active.png</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="button">
+				<right>118</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/xp-min-fo.png</texturefocus>
+				<texturenofocus>windows/xp-min.png</texturenofocus>
+				<onclick>Minimize</onclick>
+			</control>
+			<control type="button">
+				<right>64</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/xp-max-fo.png</texturefocus>
+				<texturenofocus>windows/xp-max.png</texturenofocus>
+				<onclick>Action(togglefullscreen)</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="TitleBarWin7">
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<height>70</height>
+				<texture>windows/win7-tb-glass.png</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="button">
+				<right>118</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/win7-min-fo.png</texturefocus>
+				<texturenofocus>windows/win7-min.png</texturenofocus>
+				<onclick>Minimize</onclick>
+			</control>
+			<control type="button">
+				<right>64</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/win7-max-fo.png</texturefocus>
+				<texturenofocus>windows/win7-max.png</texturenofocus>
+				<onclick>Action(togglefullscreen)</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="TitleBarWin10">
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<height>52</height>
+				<texture colordiffuse="FF000000">colors/white.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>51</top>
+				<height>1</height>
+				<texture colordiffuse="FF0078D7">colors/white.png</texture>
+			</control>
+			<control type="button">
+				<right>196</right>
+				<top>0</top>
+				<width>98</width>
+				<height>52</height>
+				<texturefocus>windows/win10-cap-min-fo-s.png</texturefocus>
+				<texturenofocus>windows/win10-cap-min-s.png</texturenofocus>
+				<onclick>Minimize</onclick>
+			</control>
+			<control type="button">
+				<right>98</right>
+				<top>0</top>
+				<width>98</width>
+				<height>52</height>
+				<texturefocus>windows/win10-cap-max-fo-s.png</texturefocus>
+				<texturenofocus>windows/win10-cap-max-s.png</texturenofocus>
+				<onclick>Action(togglefullscreen)</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="TitleBarWin11">
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<height>70</height>
+				<texture colordiffuse="$VAR[Win11TitlebarHexVar]">colors/white.png</texture>
+				<visible>!$EXP[addons_dark]</visible>
+				<!-- Favoritos lleva degradado de fondo: la barra no lo tapa -->
+				<visible>!Window.IsActive(MyFavourites.xml)</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="TitleBarWin11Dark">
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<height>70</height>
+				<texture colordiffuse="FF000000">colors/white.png</texture>
+				<visible>$EXP[addons_dark]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="TitleBarWin11Buttons">
+		<definition>
+			<control type="button">
+				<right>196</right>
+				<top>0</top>
+				<width>98</width>
+				<height>70</height>
+				<texturefocus>windows/win11-min-fo.png</texturefocus>
+				<texturenofocus>windows/win11-min.png</texturenofocus>
+				<onclick>Minimize</onclick>
+				<visible>!$EXP[addons_dark] + !$EXP[win11_dark]</visible>
+			</control>
+			<control type="button">
+				<right>196</right>
+				<top>0</top>
+				<width>98</width>
+				<height>70</height>
+				<texturefocus>windows/win11-min-fo-w.png</texturefocus>
+				<texturenofocus>windows/win11-min-w.png</texturenofocus>
+				<onclick>Minimize</onclick>
+				<visible>$EXP[addons_dark] | $EXP[win11_dark]</visible>
+			</control>
+			<control type="button">
+				<right>98</right>
+				<top>0</top>
+				<width>98</width>
+				<height>70</height>
+				<texturefocus>windows/win11-max-fo.png</texturefocus>
+				<texturenofocus>windows/win11-max.png</texturenofocus>
+				<onclick>Action(togglefullscreen)</onclick>
+				<visible>!$EXP[addons_dark] + !$EXP[win11_dark]</visible>
+			</control>
+			<control type="button">
+				<right>98</right>
+				<top>0</top>
+				<width>98</width>
+				<height>70</height>
+				<texturefocus>windows/win11-max-fo-w.png</texturefocus>
+				<texturenofocus>windows/win11-max-w.png</texturenofocus>
+				<onclick>Action(togglefullscreen)</onclick>
+				<visible>$EXP[addons_dark] | $EXP[win11_dark]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="TitleBarLinux">
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<height>70</height>
+				<texture colordiffuse="FF31363B">colors/white.png</texture>
+			</control>
+			<control type="button">
+				<right>118</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/linux-min-fo.png</texturefocus>
+				<texturenofocus>windows/linux-min.png</texturenofocus>
+				<onclick>Minimize</onclick>
+			</control>
+			<control type="button">
+				<right>64</right>
+				<top>11</top>
+				<width>48</width>
+				<height>48</height>
+				<texturefocus>windows/linux-max-fo.png</texturefocus>
+				<texturenofocus>windows/linux-max.png</texturenofocus>
+				<onclick>Action(togglefullscreen)</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="TitleBarMac">
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>43</top>
+				<height>1</height>
+				<texture colordiffuse="$VAR[MacTitlebarLineHexVar]">colors/white.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<height>43</height>
+				<texture colordiffuse="$VAR[MacHeaderTintVar]">windows/mac-header-grad.png</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="button">
+				<left>20</left>
+				<top>10</top>
+				<width>24</width>
+				<height>24</height>
+				<texturefocus>windows/mac-light-close-fo.png</texturefocus>
+				<texturenofocus>windows/mac-light-close.png</texturenofocus>
+				<onclick>Action(close)</onclick>
+			</control>
+			<control type="button">
+				<left>44</left>
+				<top>10</top>
+				<width>24</width>
+				<height>24</height>
+				<texturefocus>windows/mac-light-min-fo.png</texturefocus>
+				<texturenofocus>windows/mac-light-min.png</texturenofocus>
+				<onclick>Minimize</onclick>
+			</control>
+			<control type="button">
+				<left>68</left>
+				<top>10</top>
+				<width>24</width>
+				<height>24</height>
+				<texturefocus>windows/mac-light-max-fo.png</texturefocus>
+				<texturenofocus>windows/mac-light-max.png</texturenofocus>
+				<onclick>Action(togglefullscreen)</onclick>
+			</control>
+			<control type="group">
+				<include content="MacStatus">
+					<param name="color" value="$VAR[ThemeBarTitleTextHexVar]" />
+					<param name="shadow" value="$VAR[ThemeBarTitleShadowVar]" />
+					<param name="height" value="44" />
+					<param name="wifi_top" value="13" />
+					<param name="bat_top" value="14" />
+				</include>
+			</control>
+		</definition>
+	</include>
+	<include name="TopBarBreadcrumbs">
+		<param name="width">900</param>
+		<param name="visible">true</param>
+		<param name="breadcrumbs_color">white</param>
+		<param name="breadcrumbs_shadow">text_shadow</param>
+		<param name="breadcrumbs_font">ThemeFont32_title</param>
+		<definition>
+			<control type="grouplist">
+				<width>$PARAM[width]</width>
+				<animation effect="slide" end="0,-9" time="0" condition="$EXP[theme_win10]">Conditional</animation>
+				<include content="TopBarLabels">
+					<param name="breadcrumbs_label" value="$PARAM[breadcrumbs_label]" />
+					<param name="breadcrumbs_color" value="$PARAM[breadcrumbs_color]" />
+					<param name="breadcrumbs_shadow" value="$PARAM[breadcrumbs_shadow]" />
+					<param name="breadcrumbs_font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="TopBarBreadcrumbsMac">
+		<param name="width">1100</param>
+		<param name="visible">true</param>
+		<param name="breadcrumbs_color">white</param>
+		<param name="breadcrumbs_shadow">text_shadow</param>
+		<param name="breadcrumbs_font">ThemeFont32_title</param>
+		<definition>
+			<control type="grouplist">
+				<width>$PARAM[width]</width>
+				<align>center</align>
+				<animation effect="slide" end="0,-13" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<include content="TopBarLabels">
+					<param name="breadcrumbs_label" value="$PARAM[breadcrumbs_label]" />
+					<param name="breadcrumbs_color" value="$PARAM[breadcrumbs_color]" />
+					<param name="breadcrumbs_shadow" value="$PARAM[breadcrumbs_shadow]" />
+					<param name="breadcrumbs_font" value="$PARAM[breadcrumbs_font]" />
+				</include>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="TopBarClock">
+		<definition>
+			<control type="group">
+				<visible>!Window.IsActive(Home)</visible>
+				<width>240</width>
+				<height>70</height>
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>240</width>
+					<height>70</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<include>ThemeFont13</include>
+					<textcolor>$VAR[ThemeBarTitleTextHexVar]</textcolor>
+					<shadowcolor>$VAR[ThemeBarTitleShadowVar]</shadowcolor>
+					<label>$INFO[System.Time]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackground95">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">special://skin/extras/backgrounds/win95-teal.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackgroundXp">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">special://skin/extras/backgrounds/xp-campo.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackgroundWin7">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">special://skin/extras/backgrounds/win7-aurora.png</texture>
+				<!-- En la zona de add-ons, con fanart propio la aurora se quita: el fanart va sobre azul oscuro liso. -->
+				<visible>![$EXP[addons_dark] + $EXP[addons_fanart_hay]]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackgroundWin10">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">special://skin/extras/backgrounds/win10-hero.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackgroundMac">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">special://skin/extras/backgrounds/mac-aurora.png</texture>
+				<visible>![$EXP[mac_addons_dark] + !Window.IsActive(home)]</visible>
+			</control>
+			<!-- Variante oscura: oscurece el fondo claro de Big Sur para que el chrome oscuro y los textos claros encajen. -->
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture colordiffuse="99000000">colors/black.png</texture>
+				<visible>$EXP[mac_dark] + ![$EXP[mac_addons_dark] + !Window.IsActive(home)]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackgroundWin11">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">special://skin/extras/backgrounds/win11-bloom.png</texture>
+				<visible>!$EXP[addons_dark]</visible>
+			</control>
+			<!-- Variante oscura: oscurece el fondo claro de Ventanitas 11 para que el chrome oscuro y los textos claros encajen. -->
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture colordiffuse="99000000">colors/black.png</texture>
+				<visible>$EXP[win11_dark] + !$EXP[addons_dark]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackgroundLinux">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">special://skin/extras/backgrounds/linux-bloom.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackgroundXpSurface">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture colordiffuse="FFECEBE0">colors/white.png</texture>
+				<visible>!Window.IsActive(Home)</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackgroundWin7Surface">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture colordiffuse="FFE4EEF7">colors/white.png</texture>
+				<visible>!Window.IsActive(Home) + !$EXP[addons_dark]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ThemeBackgroundWin11Favourites">
+		<definition>
+			<control type="image">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture colordiffuse="$VAR[Win11WindowTintVar]">windows/win11-fondo-favoritos.png</texture>
+				<visible>Window.IsActive(MyFavourites.xml)</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetPanel95">
+		<definition>
+			<control type="image">
+				<texture colordiffuse="$VAR[ThemeDialogHexVar]">colors/white.png</texture>
+			</control>
+			<!-- 95: bisel hundido alrededor del texto. -->
+			<control type="image">
+				<texture border="6">windows/win95-sunken-80.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetPanelLinux">
+		<definition>
+			<!-- Linux: tarjeta moderna con sombra suave (12 px de margen en la textura) y radio 24, como las fichas. -->
+			<control type="image">
+				<left>-12</left>
+				<top>-12</top>
+				<right>-12</right>
+				<bottom>-12</bottom>
+				<texture border="36">windows/linux-card2-nofo.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetPanelXp">
+		<definition>
+			<!-- XP: ventana de mensaje Luna (barra azul con titulo y cuerpo beige) con el icono de informacion. -->
+			<control type="image">
+				<texture border="16,70,16,16">windows/xp-dialog-128.png</texture>
+			</control>
+			<control type="label">
+				<left>30</left>
+				<top>0</top>
+				<right>30</right>
+				<height>70</height>
+				<label>$LOCALIZE[19033]</label>
+				<font>font32_title_xp</font>
+				<aligny>center</aligny>
+				<textcolor>$VAR[ThemeDlgTitleTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeDlgTitleShadowVar]</shadowcolor>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>143</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>windows/xp-info.png</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>130</left>
+				<right>40</right>
+				<top>80</top>
+				<bottom>10</bottom>
+				<label>$PARAM[text_label]</label>
+				<align>left</align>
+				<aligny>center</aligny>
+				<include>ThemeFont14</include>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetPanelWin7">
+		<definition>
+			<!-- Ventanitas 7: marco de cristal Aero con el contenido en claro, como una ventana. -->
+			<control type="image">
+				<texture border="16">windows/win7-vidrio.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetPanelWin11">
+		<definition>
+			<!-- Ventanitas 11: tarjeta acrilica translucida con sombra suave (10 px de margen de sombra en la textura). -->
+			<control type="image">
+				<left>-10</left>
+				<top>-10</top>
+				<right>-10</right>
+				<bottom>-10</bottom>
+				<texture border="24" colordiffuse="$VAR[Win11CardTintVar]">windows/win11-vidrio.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetPanelWin10">
+		<definition>
+			<!-- Ventanitas 10: panel de cristal oscuro translucido (el de las fichas) en vez del bloque negro opaco. -->
+			<control type="image">
+				<texture border="4">windows/win10-boton.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetPanelMac">
+		<definition>
+			<!-- Manzana: cristal casi transparente con esquinas redondeadas (Liquid Glass); deja ver el fondo de escritorio. -->
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture border="22" colordiffuse="$VAR[MacSurfaceTintVar]">windows/mac-glass-clear-r.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetText">
+		<definition>
+			<control type="textbox">
+				<left>30</left>
+				<right>30</right>
+				<top>20</top>
+				<bottom>20</bottom>
+				<label>$PARAM[text_label]</label>
+				<align>center</align>
+				<aligny>center</aligny>
+				<include>ThemeFont14</include>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButton95">
+		<param name="visible">true</param>
+		<param name="onright">0</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>110</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onright>$PARAM[onright]</onright>
+				<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/dialogbutton-fo.png</texturefocus>
+				<focusedcolor>white</focusedcolor>
+				<textcolor>$VAR[ThemeOnBtnTextHexVar]</textcolor>
+				<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/dialogbutton-nofo.png</texturenofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButton95Focus">
+		<param name="visible">true</param>
+		<param name="prev_id">0</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>110</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>SetFocus(9000)</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onleft condition="Control.IsVisible($PARAM[prev_id])">$PARAM[prev_id]</onleft>
+				<onleft>9000</onleft>
+				<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">buttons/dialogbutton-fo.png</texturefocus>
+				<focusedcolor>white</focusedcolor>
+				<textcolor>$VAR[ThemeOnBtnTextHexVar]</textcolor>
+				<texturenofocus border="6" colordiffuse="$VAR[ThemeBtnTintVar]">buttons/dialogbutton-nofo.png</texturenofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonWin10">
+		<param name="visible">true</param>
+		<param name="onright">0</param>
+		<definition>
+			<!-- Ventanitas 10: boton plano de cristal oscuro, borde blanco al enfocar (como las fichas). -->
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>80</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onright>$PARAM[onright]</onright>
+				<texturefocus border="4">windows/win10-ficha-fo.png</texturefocus>
+				<texturenofocus border="4">windows/win10-boton.png</texturenofocus>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<textcolor>FFFFFFFF</textcolor>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonWin10Focus">
+		<param name="visible">true</param>
+		<param name="prev_id">0</param>
+		<definition>
+			<!-- Ventanitas 10: boton plano de cristal oscuro, borde blanco al enfocar (como las fichas). -->
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>80</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>SetFocus(9000)</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onleft condition="Control.IsVisible($PARAM[prev_id])">$PARAM[prev_id]</onleft>
+				<onleft>9000</onleft>
+				<texturefocus border="4">windows/win10-ficha-fo.png</texturefocus>
+				<texturenofocus border="4">windows/win10-boton.png</texturenofocus>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<textcolor>FFFFFFFF</textcolor>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonWin7">
+		<param name="visible">true</param>
+		<param name="onright">0</param>
+		<definition>
+			<!-- Ventanitas 7: boton Aero (gris, con halo azul al enfocar). -->
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>80</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onright>$PARAM[onright]</onright>
+				<texturefocus border="16">buttons/win7-btn-fo.png</texturefocus>
+				<texturenofocus border="16">buttons/win7-btn-nofo.png</texturenofocus>
+				<focusedcolor>FF000000</focusedcolor>
+				<textcolor>FF000000</textcolor>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonWin7Focus">
+		<param name="visible">true</param>
+		<param name="prev_id">0</param>
+		<definition>
+			<!-- Ventanitas 7: boton Aero (gris, con halo azul al enfocar). -->
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>80</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>SetFocus(9000)</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onleft condition="Control.IsVisible($PARAM[prev_id])">$PARAM[prev_id]</onleft>
+				<onleft>9000</onleft>
+				<texturefocus border="16">buttons/win7-btn-fo.png</texturefocus>
+				<texturenofocus border="16">buttons/win7-btn-nofo.png</texturenofocus>
+				<focusedcolor>FF000000</focusedcolor>
+				<textcolor>FF000000</textcolor>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonXp">
+		<param name="visible">true</param>
+		<param name="onright">0</param>
+		<definition>
+			<!-- XP: arte Luna del boton (el $VAR no vale en texturefocus, de ahi el hermano por tema). -->
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>80</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onright>$PARAM[onright]</onright>
+				<texturefocus border="8">buttons/xp-btn-fo.png</texturefocus>
+				<texturenofocus border="6">buttons/xp-btn-nofo.png</texturenofocus>
+				<textcolor>FF000000</textcolor>
+				<focusedcolor>FF000000</focusedcolor>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonXpFocus">
+		<param name="visible">true</param>
+		<param name="prev_id">0</param>
+		<definition>
+			<!-- XP: arte Luna del boton (el $VAR no vale en texturefocus, de ahi el hermano por tema). -->
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>80</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>SetFocus(9000)</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onleft condition="Control.IsVisible($PARAM[prev_id])">$PARAM[prev_id]</onleft>
+				<onleft>9000</onleft>
+				<texturefocus border="8">buttons/xp-btn-fo.png</texturefocus>
+				<texturenofocus border="6">buttons/xp-btn-nofo.png</texturenofocus>
+				<textcolor>FF000000</textcolor>
+				<focusedcolor>FF000000</focusedcolor>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonMac">
+		<param name="visible">true</param>
+		<param name="onright">0</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>110</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onright>$PARAM[onright]</onright>
+				<texturefocus border="22">windows/mac-glass-focus-r.png</texturefocus>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<texturenofocus border="22" colordiffuse="$VAR[MacSurfaceTintVar]">windows/mac-glass-r.png</texturenofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonMacFocus">
+		<param name="visible">true</param>
+		<param name="prev_id">0</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>110</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>40</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>SetFocus(9000)</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onleft condition="Control.IsVisible($PARAM[prev_id])">$PARAM[prev_id]</onleft>
+				<onleft>9000</onleft>
+				<texturefocus border="22">windows/mac-glass-focus-r.png</texturefocus>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<texturenofocus border="22" colordiffuse="$VAR[MacSurfaceTintVar]">windows/mac-glass-r.png</texturenofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonWin11">
+		<param name="visible">true</param>
+		<param name="onright">0</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>100</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>50</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onright>$PARAM[onright]</onright>
+				<texturefocus border="24" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-vidrio-fo.png</texturefocus>
+				<focusedcolor>$VAR[ThemeOnPanelTextHexVar]</focusedcolor>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<texturenofocus border="24" colordiffuse="$VAR[Win11CardTintVar]">windows/win11-vidrio.png</texturenofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonWin11Focus">
+		<param name="visible">true</param>
+		<param name="prev_id">0</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>100</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>50</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>SetFocus(9000)</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onleft condition="Control.IsVisible($PARAM[prev_id])">$PARAM[prev_id]</onleft>
+				<onleft>9000</onleft>
+				<texturefocus border="24" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-vidrio-fo.png</texturefocus>
+				<focusedcolor>$VAR[ThemeOnPanelTextHexVar]</focusedcolor>
+				<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+				<texturenofocus border="24" colordiffuse="$VAR[Win11CardTintVar]">windows/win11-vidrio.png</texturenofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonLinux">
+		<param name="visible">true</param>
+		<param name="onright">0</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>96</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>48</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onright>$PARAM[onright]</onright>
+				<texturefocus border="48" colordiffuse="FFA8C7FA">buttons/linux-pill.png</texturefocus>
+				<focusedcolor>FF062E6F</focusedcolor>
+				<textcolor>FFA8C7FA</textcolor>
+				<texturenofocus border="48">buttons/linux-pill-outline.png</texturenofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidgetButtonLinuxFocus">
+		<param name="visible">true</param>
+		<param name="prev_id">0</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>96</height>
+				<label>$PARAM[label]</label>
+				<textoffsetx>48</textoffsetx>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>SetFocus(9000)</onclick>
+				<align>center</align>
+				<onup>9000</onup>
+				<ondown>9900</ondown>
+				<onleft condition="Control.IsVisible($PARAM[prev_id])">$PARAM[prev_id]</onleft>
+				<onleft>9000</onleft>
+				<texturefocus border="48" colordiffuse="FFA8C7FA">buttons/linux-pill.png</texturefocus>
+				<focusedcolor>FF062E6F</focusedcolor>
+				<textcolor>FFA8C7FA</textcolor>
+				<texturenofocus border="48">buttons/linux-pill-outline.png</texturenofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Auto actualizar de la ficha de add-on: un solo control 13 por tema, cargado con condition en DialogAddonInfo.xml. Con las tres variantes creadas a la vez, Control.IsEnabled(13) se leia a si mismo y la fila alternaba entre 6 y 7 botones. -->
+	<include name="InfoDialogAutoUpdate95">
+		<definition>
+			<control type="radiobutton" id="13">
+				<width>264</width>
+				<texturefocus border="6" colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">windows/info-95-fo.png</texturefocus>
+				<texturenofocus border="6" colordiffuse="$VAR[ThemeInfoBtnTintVar]">windows/info-95-nofo.png</texturenofocus>
+				<textcolor>$VAR[ThemeInfoBtnTextVar]</textcolor>
+				<focusedcolor>white</focusedcolor>
+				<height>140</height>
+				<align>center</align>
+				<aligny>top</aligny>
+				<textoffsetx>35</textoffsetx>
+				<textoffsety>76</textoffsety>
+				<radioposx>81</radioposx>
+				<radioposy>17</radioposy>
+				<radiowidth>100</radiowidth>
+				<include>ThemeFont12</include>
+				<hitrect x="21" y="21" w="245" h="100" />
+				<visible>Control.IsEnabled(13)</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="InfoDialogAutoUpdateMac">
+		<definition>
+			<control type="radiobutton" id="13">
+				<width>264</width>
+				<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">windows/mac-info-btn-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[MacControlTintVar]">windows/mac-info-btn-nofo.png</texturenofocus>
+				<textcolor>FFF2F2F7</textcolor>
+				<focusedcolor>white</focusedcolor>
+				<height>140</height>
+				<align>center</align>
+				<aligny>top</aligny>
+				<textoffsetx>35</textoffsetx>
+				<textoffsety>76</textoffsety>
+				<radioposx>81</radioposx>
+				<radioposy>17</radioposy>
+				<radiowidth>100</radiowidth>
+				<include>ThemeFont12</include>
+				<hitrect x="21" y="21" w="245" h="100" />
+				<visible>Control.IsEnabled(13)</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="InfoDialogAutoUpdateTile">
+		<definition>
+			<control type="radiobutton" id="13">
+				<width>264</width>
+				<texturefocus colordiffuse="$VAR[ThemeBtnFocusTintHexVar]">windows/info-tile-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[ThemeInfoTileFillVar]">windows/info-tile-nofo.png</texturenofocus>
+				<textcolor>$VAR[ThemeInfoTileTextVar]</textcolor>
+				<focusedcolor>$VAR[ThemeInfoTileFocusTextVar]</focusedcolor>
+				<height>140</height>
+				<align>center</align>
+				<aligny>top</aligny>
+				<textoffsetx>35</textoffsetx>
+				<textoffsety>76</textoffsety>
+				<radioposx>81</radioposx>
+				<radioposy>17</radioposy>
+				<radiowidth>100</radiowidth>
+				<include>ThemeFont12</include>
+				<hitrect x="21" y="21" w="245" h="100" />
+				<visible>Control.IsEnabled(13)</visible>
+			</control>
+		</definition>
+	</include>
+</includes>

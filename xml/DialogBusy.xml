@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window>
+	<animation effect="fade" end="100" time="560">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="240">WindowClose</animation>
+	<controls>
+		<control type="group">
+			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
+			<animation effect="fade" time="400">VisibleChange</animation>
+			<visible>!Window.IsActive(startup) + !Player.Caching</visible>
+			<control type="image">
+				<texture>colors/black.png</texture>
+				<include>FullScreenDimensions</include>
+				<animation effect="fade" start="100" end="0" time="0" condition="true">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="0" condition="Window.IsVisible(fullscreenvideo) | Window.IsVisible(FullscreenGame)">Conditional</animation>
+			</control>
+			<control type="group">
+				<depth>DepthMax</depth>
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>80</width>
+				<height>80</height>
+				<visible>![$EXP[theme_xp]]</visible>
+				<include content="BusyIndicator" />
+			</control>
+			<!-- XP: ventana de carga completa, como la de "Copiando": titulo, hojas que vuelan entre carpetas y barra de bloques verdes. -->
+			<control type="group">
+				<depth>DepthMax</depth>
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>560</width>
+				<height>290</height>
+				<visible>$EXP[theme_xp]</visible>
+				<include content="DialogBackground">
+					<param name="width" value="560" />
+					<param name="height" value="290" />
+					<param name="header_label" value="$LOCALIZE[503]" />
+					<param name="header_id" value="" />
+				</include>
+				<control type="multiimage">
+					<left>100</left>
+					<top>94</top>
+					<width>360</width>
+					<height>108</height>
+					<imagepath>windows/busy-xp-copia</imagepath>
+					<timeperimage>90</timeperimage>
+					<fadetime>0</fadetime>
+					<loop>yes</loop>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="multiimage">
+					<left>40</left>
+					<top>220</top>
+					<width>480</width>
+					<height>36</height>
+					<imagepath>windows/busy-xp-barra</imagepath>
+					<timeperimage>60</timeperimage>
+					<fadetime>0</fadetime>
+					<loop>yes</loop>
+					<aspectratio>keep</aspectratio>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

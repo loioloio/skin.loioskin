@@ -1,0 +1,1604 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Cuando se ve el widget de un apartado del Inicio (id: valor de la propiedad id del boton). Con los iconos de escritorio manda el panel donde
+	     estuvo el foco por ultima vez (menucol); en modo lista, la lista 9020. Los dos paneles ocultos conservan su boton seleccionado, asi que
+	     cada rama exige el ajuste que le toca. -->
+	<include name="HomeWidgetVisible">
+		<visible>[!Skin.HasSetting(home_list_mode) + [[String.IsEqual(Container(9010).ListItem.Property(id),$PARAM[id]) + !String.IsEqual(Window(home).Property(menucol),2)] | [String.IsEqual(Container(9011).ListItem.Property(id),$PARAM[id]) + String.IsEqual(Window(home).Property(menucol),2)]]] | [Skin.HasSetting(home_list_mode) + String.IsEqual(Container(9020).ListItem.Property(id),$PARAM[id])]</visible>
+	</include>
+	<!-- Botones del Inicio. Sin orden personalizado (home_order_custom apagado) cada panel o lista usa estos items fijos, en su orden de siempre. Con el orden
+	     personalizado se ocultan y salen en su lugar las ranuras HomeSlotItem, que leen su id de los ajustes HomeOrder_N. -->
+	<include name="HomeItem_movies">
+		<item>
+			<label>$LOCALIZE[342]</label>
+			<onclick condition="Library.HasContent(movies) + Skin.HasSetting(home_no_movies_categories_widget) + !System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/,return)</onclick>
+			<onclick condition="Library.HasContent(movies) + Skin.HasSetting(home_no_movies_categories_widget) + System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+			<onclick condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_categories_widget)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+			<onclick condition="!Library.HasContent(movies)">ActivateWindow(Videos,sources://video/,return)</onclick>
+			<property name="menu_id">$NUMBER[5000]</property>
+			<thumb>$VAR[ThemeThumbMoviesVar]</thumb>
+			<property name="id">movies</property>
+			<visible>!Skin.HasSetting(HomeMenuNoMovieButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_tvshows">
+		<item>
+			<label>$LOCALIZE[20343]</label>
+			<onclick condition="Library.HasContent(tvshows) + Skin.HasSetting(home_no_tvshows_categories_widget) + !System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://tvshows/,return)</onclick>
+			<onclick condition="Library.HasContent(tvshows) + Skin.HasSetting(home_no_tvshows_categories_widget) + System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+			<onclick condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_categories_widget)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+			<onclick condition="!Library.HasContent(tvshows)">ActivateWindow(Videos,sources://video/,return)</onclick>
+			<property name="menu_id">$NUMBER[6000]</property>
+			<thumb>$VAR[ThemeThumbSeriesVar]</thumb>
+			<property name="id">tvshows</property>
+			<visible>!Skin.HasSetting(HomeMenuNoTVShowButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_music">
+		<item>
+			<label>$LOCALIZE[2]</label>
+			<onclick>ActivateWindow(Music,root,return)</onclick>
+			<property name="menu_id">$NUMBER[7000]</property>
+			<thumb>$VAR[ThemeThumbMusicVar]</thumb>
+			<property name="id">music</property>
+			<visible>!Skin.HasSetting(HomeMenuNoMusicButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_video">
+		<item>
+			<label>$LOCALIZE[3]</label>
+			<onclick>ActivateWindow(Videos,root)</onclick>
+			<property name="menu_id">$NUMBER[11000]</property>
+			<thumb>$VAR[ThemeThumbVideosVar]</thumb>
+			<property name="id">video</property>
+			<visible>!Skin.HasSetting(HomeMenuNoVideosButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_weather">
+		<item>
+			<label>$LOCALIZE[8]</label>
+			<onclick condition="!String.IsEmpty(Weather.Plugin)">ActivateWindow(Weather)</onclick>
+			<onclick condition="String.IsEmpty(Weather.Plugin)">ReplaceWindow(servicesettings,weather)</onclick>
+			<property name="menu_id">$NUMBER[15000]</property>
+			<thumb>$VAR[ThemeThumbWeatherVar]</thumb>
+			<property name="id">weather</property>
+			<visible>!Skin.HasSetting(HomeMenuNoWeatherButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_addons">
+		<item>
+			<label>$LOCALIZE[24001]</label>
+			<property name="menu_id">$NUMBER[8000]</property>
+			<onclick>ActivateWindow(1100)</onclick>
+			<thumb>$VAR[ThemeThumbAddonsVar]</thumb>
+			<property name="id">addons</property>
+			<visible>!Skin.HasSetting(HomeMenuNoProgramsButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_favorites">
+		<item>
+			<label>$LOCALIZE[10134]</label>
+			<onclick>ActivateWindow(favouritesbrowser)</onclick>
+			<property name="menu_id">$NUMBER[14000]</property>
+			<thumb>$VAR[ThemeThumbFavouritesVar]</thumb>
+			<property name="id">favorites</property>
+			<visible>!Skin.HasSetting(HomeMenuNoFavButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_disc">
+		<item>
+			<label>$LOCALIZE[427]</label>
+			<onclick>PlayDisc</onclick>
+			<property name="menu_id">$NUMBER[21000]</property>
+			<thumb>$VAR[ThemeThumbDiscVar]</thumb>
+			<property name="id">disc</property>
+			<visible>System.HasMediaDVD + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_musicvideos">
+		<item>
+			<label>Videoclips</label>
+			<property name="menu_id">$NUMBER[16000]</property>
+			<onclick>ActivateWindow(Videos,musicvideos,return)</onclick>
+			<thumb>$VAR[ThemeThumbMusicVideosVar]</thumb>
+			<property name="id">musicvideos</property>
+			<visible>!Skin.HasSetting(HomeMenuNoMusicVideoButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_livetv">
+		<item>
+			<label>$LOCALIZE[19020]</label>
+			<property name="menu_id">$NUMBER[12000]</property>
+			<onclick>ActivateWindow(TVChannels)</onclick>
+			<thumb>$VAR[ThemeThumbLiveTVVar]</thumb>
+			<property name="id">livetv</property>
+			<visible>!Skin.HasSetting(HomeMenuNoTVButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_radio">
+		<item>
+			<label>$LOCALIZE[19021]</label>
+			<property name="menu_id">$NUMBER[13000]</property>
+			<onclick>ActivateWindow(RadioChannels)</onclick>
+			<thumb>$VAR[ThemeThumbRadioVar]</thumb>
+			<property name="id">radio</property>
+			<visible>!Skin.HasSetting(HomeMenuNoRadioButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_games">
+		<item>
+			<label>$LOCALIZE[15016]</label>
+			<property name="menu_id">$NUMBER[17000]</property>
+			<onclick>ActivateWindow(Games)</onclick>
+			<thumb>$VAR[ThemeThumbGamesVar]</thumb>
+			<property name="id">games</property>
+			<visible>System.GetBool(gamesgeneral.enable) + !Skin.HasSetting(HomeMenuNoGamesButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<include name="HomeItem_pictures">
+		<item>
+			<label>$LOCALIZE[1]</label>
+			<onclick>ActivateWindow(Pictures)</onclick>
+			<property name="menu_id">$NUMBER[4000]</property>
+			<thumb>$VAR[ThemeThumbPicturesVar]</thumb>
+			<property name="id">pictures</property>
+			<visible>!Skin.HasSetting(HomeMenuNoPicturesButton) + !Skin.HasSetting(home_order_custom)</visible>
+		</item>
+	</include>
+	<!-- Ranura N del orden personalizado: su id sale del ajuste HomeOrder_N y la accion de clic y la visibilidad se eligen por ese id. Solo se ve con home_order_custom. -->
+	<include name="HomeSlotItem">
+		<item>
+			<property name="id">$INFO[Skin.String(HomeOrder_$PARAM[slot])]</property>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),movies) + Library.HasContent(movies) + Skin.HasSetting(home_no_movies_categories_widget) + !System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),movies) + Library.HasContent(movies) + Skin.HasSetting(home_no_movies_categories_widget) + System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),movies) + Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_categories_widget)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),movies) + !Library.HasContent(movies)">ActivateWindow(Videos,sources://video/,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),tvshows) + Library.HasContent(tvshows) + Skin.HasSetting(home_no_tvshows_categories_widget) + !System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://tvshows/,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),tvshows) + Library.HasContent(tvshows) + Skin.HasSetting(home_no_tvshows_categories_widget) + System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),tvshows) + Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_categories_widget)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),tvshows) + !Library.HasContent(tvshows)">ActivateWindow(Videos,sources://video/,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),music)">ActivateWindow(Music,root,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),video)">ActivateWindow(Videos,root)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),weather) + !String.IsEmpty(Weather.Plugin)">ActivateWindow(Weather)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),weather) + String.IsEmpty(Weather.Plugin)">ReplaceWindow(servicesettings,weather)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),addons)">ActivateWindow(1100)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),favorites)">ActivateWindow(favouritesbrowser)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),disc)">PlayDisc</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),musicvideos)">ActivateWindow(Videos,musicvideos,return)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),livetv)">ActivateWindow(TVChannels)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),radio)">ActivateWindow(RadioChannels)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),games)">ActivateWindow(Games)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),pictures)">ActivateWindow(Pictures)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom1) + !String.IsEmpty(Skin.String(HomeCustom_1_action))">$INFO[Skin.String(HomeCustom_1_action)]</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom1) + !String.IsEmpty(Skin.String(HomeCustom_1_idx))">Skin.SetBool(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom1) + !String.IsEmpty(Skin.String(HomeCustom_1_idx))">SetFocus(9990,0,absolute)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom1) + !String.IsEmpty(Skin.String(HomeCustom_1_idx))">Control.Move(9990,$INFO[Skin.String(HomeCustom_1_idx)])</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom1) + !String.IsEmpty(Skin.String(HomeCustom_1_idx))">Control.Move(9990,-1)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom1) + !String.IsEmpty(Skin.String(HomeCustom_1_idx))">Action(Select)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom1) + !String.IsEmpty(Skin.String(HomeCustom_1_idx))">Skin.Reset(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom2) + !String.IsEmpty(Skin.String(HomeCustom_2_action))">$INFO[Skin.String(HomeCustom_2_action)]</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom2) + !String.IsEmpty(Skin.String(HomeCustom_2_idx))">Skin.SetBool(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom2) + !String.IsEmpty(Skin.String(HomeCustom_2_idx))">SetFocus(9990,0,absolute)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom2) + !String.IsEmpty(Skin.String(HomeCustom_2_idx))">Control.Move(9990,$INFO[Skin.String(HomeCustom_2_idx)])</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom2) + !String.IsEmpty(Skin.String(HomeCustom_2_idx))">Control.Move(9990,-1)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom2) + !String.IsEmpty(Skin.String(HomeCustom_2_idx))">Action(Select)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom2) + !String.IsEmpty(Skin.String(HomeCustom_2_idx))">Skin.Reset(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom3) + !String.IsEmpty(Skin.String(HomeCustom_3_action))">$INFO[Skin.String(HomeCustom_3_action)]</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom3) + !String.IsEmpty(Skin.String(HomeCustom_3_idx))">Skin.SetBool(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom3) + !String.IsEmpty(Skin.String(HomeCustom_3_idx))">SetFocus(9990,0,absolute)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom3) + !String.IsEmpty(Skin.String(HomeCustom_3_idx))">Control.Move(9990,$INFO[Skin.String(HomeCustom_3_idx)])</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom3) + !String.IsEmpty(Skin.String(HomeCustom_3_idx))">Control.Move(9990,-1)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom3) + !String.IsEmpty(Skin.String(HomeCustom_3_idx))">Action(Select)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom3) + !String.IsEmpty(Skin.String(HomeCustom_3_idx))">Skin.Reset(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom4) + !String.IsEmpty(Skin.String(HomeCustom_4_action))">$INFO[Skin.String(HomeCustom_4_action)]</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom4) + !String.IsEmpty(Skin.String(HomeCustom_4_idx))">Skin.SetBool(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom4) + !String.IsEmpty(Skin.String(HomeCustom_4_idx))">SetFocus(9990,0,absolute)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom4) + !String.IsEmpty(Skin.String(HomeCustom_4_idx))">Control.Move(9990,$INFO[Skin.String(HomeCustom_4_idx)])</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom4) + !String.IsEmpty(Skin.String(HomeCustom_4_idx))">Control.Move(9990,-1)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom4) + !String.IsEmpty(Skin.String(HomeCustom_4_idx))">Action(Select)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom4) + !String.IsEmpty(Skin.String(HomeCustom_4_idx))">Skin.Reset(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom5) + !String.IsEmpty(Skin.String(HomeCustom_5_action))">$INFO[Skin.String(HomeCustom_5_action)]</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom5) + !String.IsEmpty(Skin.String(HomeCustom_5_idx))">Skin.SetBool(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom5) + !String.IsEmpty(Skin.String(HomeCustom_5_idx))">SetFocus(9990,0,absolute)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom5) + !String.IsEmpty(Skin.String(HomeCustom_5_idx))">Control.Move(9990,$INFO[Skin.String(HomeCustom_5_idx)])</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom5) + !String.IsEmpty(Skin.String(HomeCustom_5_idx))">Control.Move(9990,-1)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom5) + !String.IsEmpty(Skin.String(HomeCustom_5_idx))">Action(Select)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom5) + !String.IsEmpty(Skin.String(HomeCustom_5_idx))">Skin.Reset(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom6) + !String.IsEmpty(Skin.String(HomeCustom_6_action))">$INFO[Skin.String(HomeCustom_6_action)]</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom6) + !String.IsEmpty(Skin.String(HomeCustom_6_idx))">Skin.SetBool(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom6) + !String.IsEmpty(Skin.String(HomeCustom_6_idx))">SetFocus(9990,0,absolute)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom6) + !String.IsEmpty(Skin.String(HomeCustom_6_idx))">Control.Move(9990,$INFO[Skin.String(HomeCustom_6_idx)])</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom6) + !String.IsEmpty(Skin.String(HomeCustom_6_idx))">Control.Move(9990,-1)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom6) + !String.IsEmpty(Skin.String(HomeCustom_6_idx))">Action(Select)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom6) + !String.IsEmpty(Skin.String(HomeCustom_6_idx))">Skin.Reset(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom7) + !String.IsEmpty(Skin.String(HomeCustom_7_action))">$INFO[Skin.String(HomeCustom_7_action)]</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom7) + !String.IsEmpty(Skin.String(HomeCustom_7_idx))">Skin.SetBool(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom7) + !String.IsEmpty(Skin.String(HomeCustom_7_idx))">SetFocus(9990,0,absolute)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom7) + !String.IsEmpty(Skin.String(HomeCustom_7_idx))">Control.Move(9990,$INFO[Skin.String(HomeCustom_7_idx)])</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom7) + !String.IsEmpty(Skin.String(HomeCustom_7_idx))">Control.Move(9990,-1)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom7) + !String.IsEmpty(Skin.String(HomeCustom_7_idx))">Action(Select)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom7) + !String.IsEmpty(Skin.String(HomeCustom_7_idx))">Skin.Reset(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom8) + !String.IsEmpty(Skin.String(HomeCustom_8_action))">$INFO[Skin.String(HomeCustom_8_action)]</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom8) + !String.IsEmpty(Skin.String(HomeCustom_8_idx))">Skin.SetBool(home_helper_run)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom8) + !String.IsEmpty(Skin.String(HomeCustom_8_idx))">SetFocus(9990,0,absolute)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom8) + !String.IsEmpty(Skin.String(HomeCustom_8_idx))">Control.Move(9990,$INFO[Skin.String(HomeCustom_8_idx)])</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom8) + !String.IsEmpty(Skin.String(HomeCustom_8_idx))">Control.Move(9990,-1)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom8) + !String.IsEmpty(Skin.String(HomeCustom_8_idx))">Action(Select)</onclick>
+			<onclick condition="String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom8) + !String.IsEmpty(Skin.String(HomeCustom_8_idx))">Skin.Reset(home_helper_run)</onclick>
+			<visible>Skin.HasSetting(home_order_custom) + [[String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),movies) + !Skin.HasSetting(HomeMenuNoMovieButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),tvshows) + !Skin.HasSetting(HomeMenuNoTVShowButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),music) + !Skin.HasSetting(HomeMenuNoMusicButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),video) + !Skin.HasSetting(HomeMenuNoVideosButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),weather) + !Skin.HasSetting(HomeMenuNoWeatherButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),addons) + !Skin.HasSetting(HomeMenuNoProgramsButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),favorites) + !Skin.HasSetting(HomeMenuNoFavButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),disc) + System.HasMediaDVD] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),musicvideos) + !Skin.HasSetting(HomeMenuNoMusicVideoButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),livetv) + !Skin.HasSetting(HomeMenuNoTVButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),radio) + !Skin.HasSetting(HomeMenuNoRadioButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),games) + System.GetBool(gamesgeneral.enable) + !Skin.HasSetting(HomeMenuNoGamesButton)] | [String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),pictures) + !Skin.HasSetting(HomeMenuNoPicturesButton)] | String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom1) | String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom2) | String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom3) | String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom4) | String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom5) | String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom6) | String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom7) | String.IsEqual(Skin.String(HomeOrder_$PARAM[slot]),custom8)]</visible>
+		</item>
+	</include>
+	<!-- Intercambia las ranuras a y b del orden en la ventana 1114 segun la condicion de fila. -->
+	<include name="HomeOrderSwap">
+		<onclick condition="$PARAM[cond]">Skin.SetString(HomeOrderTmp,$INFO[Skin.String(HomeOrder_$PARAM[a])])</onclick>
+		<onclick condition="$PARAM[cond]">Skin.SetString(HomeOrder_$PARAM[a],$INFO[Skin.String(HomeOrder_$PARAM[b])])</onclick>
+		<onclick condition="$PARAM[cond]">Skin.SetString(HomeOrder_$PARAM[b],$INFO[Skin.String(HomeOrderTmp)])</onclick>
+	</include>
+	<!-- Alta de un acceso directo desde el selector (ventana 1115, accion sobre el item de la lista). Kodi evalua las condiciones de todas las acciones de un clic
+	     antes de ejecutar ninguna, asi que cada llamada lleva en cond la comprobacion completa del estado previo (este numero esta libre y los anteriores no).
+	     HomeAddK guarda el numero elegido para que HomePlaceSlot lo use al ejecutarse. Nombre, icono y accion van a HomeCustom_k_name, _icon y _action. -->
+	<include name="HomeAddCustom">
+		<onclick condition="$PARAM[cond]">Skin.SetString(HomeAddK,$PARAM[k])</onclick>
+		<onclick condition="$PARAM[cond]">Skin.SetString(HomeCustom_$PARAM[k]_name,$INFO[ListItem.Label])</onclick>
+		<onclick condition="$PARAM[cond]">Skin.SetString(HomeCustom_$PARAM[k]_icon,$INFO[ListItem.Icon])</onclick>
+		<onclick condition="$PARAM[cond] + !String.IsEqual(Skin.String(HomePickerSrc),fav)">Skin.SetString(HomeCustom_$PARAM[k]_action,RunAddon($INFO[ListItem.Property(Addon.ID)]))</onclick>
+		<onclick condition="$PARAM[cond] + !String.IsEqual(Skin.String(HomePickerSrc),fav)">Skin.Reset(HomeCustom_$PARAM[k]_idx)</onclick>
+		<onclick condition="$PARAM[cond] + String.IsEqual(Skin.String(HomePickerSrc),fav)">Skin.SetString(HomeCustom_$PARAM[k]_idx,$INFO[Container(9200).CurrentItem])</onclick>
+		<onclick condition="$PARAM[cond] + String.IsEqual(Skin.String(HomePickerSrc),fav)">Skin.Reset(HomeCustom_$PARAM[k]_action)</onclick>
+	</include>
+	<!-- Coloca el acceso recien creado (custom y el numero de HomeAddK) en la primera ranura libre de la 13 a la 20. -->
+	<include name="HomePlaceSlot">
+		<onclick condition="$PARAM[cond]">Skin.SetString(HomeOrder_$PARAM[s],custom$INFO[Skin.String(HomeAddK)])</onclick>
+	</include>
+	<!-- Layouts de los iconos de escritorio del Home, compartidos por los dos paneles (9010 y 9011). panel_id: el panel que los usa,
+	     para atenuar la seleccion cuando el foco esta en el otro panel o en un widget. -->
+	<include name="HomeDeskLayouts">
+		<definition>
+			<!-- El resalte es el de cada sistema: Ventanitas 7, 10, 11 y Linux, recuadro translucido; 95 y XP, nombre con fondo y aro punteado (y el icono teñido); Manzana, cuadrado gris tras el icono y pastilla de acento tras el nombre. -->
+			<include condition="$EXP[theme_95]" content="HomeDeskFocus95">
+				<param name="panel_id" value="$PARAM[panel_id]"/>
+			</include>
+			<include condition="$EXP[theme_xp]" content="HomeDeskFocusXp">
+				<param name="panel_id" value="$PARAM[panel_id]"/>
+			</include>
+			<include condition="$EXP[theme_win7] | $EXP[theme_win10] | $EXP[theme_win11] | $EXP[theme_linux]" content="HomeDeskFocusWin">
+				<param name="panel_id" value="$PARAM[panel_id]"/>
+			</include>
+			<include condition="$EXP[theme_mac]" content="HomeDeskFocusMac">
+				<param name="panel_id" value="$PARAM[panel_id]"/>
+			</include>
+			<include condition="$EXP[theme_95]" content="HomeDeskItem95"/>
+			<include condition="$EXP[theme_xp]" content="HomeDeskItemXp"/>
+			<include condition="$EXP[theme_win7] | $EXP[theme_win10] | $EXP[theme_win11] | $EXP[theme_linux]" content="HomeDeskItemWin"/>
+			<include condition="$EXP[theme_mac]" content="HomeDeskItemMac"/>
+		</definition>
+	</include>
+	<include name="WidgetGroupListCommon">
+		<orientation>vertical</orientation>
+		<top>0</top>
+		<bottom>84</bottom>
+		<scrolltime tween="cubic" easing="out">500</scrolltime>
+		<itemgap>-160</itemgap>
+		<onup>20000</onup>
+		<ondown>20001</ondown>
+		<usecontrolcoords>true</usecontrolcoords>
+	</include>
+	<include name="CategoryLabel">
+		<param name="visible">true</param>
+		<param name="item_treshold">0</param>
+		<param name="carga_externa">false</param>
+		<param name="fila">true</param>
+		<definition>
+			<control type="label" id="$PARAM[list_id]666">
+				<left>55</left>
+				<top>80</top>
+				<width>900</width>
+				<height>90</height>
+				<label>$PARAM[label]</label>
+				<textcolor>$VAR[ThemeHomeLabelHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeHomeLabelShadowVar]</shadowcolor>
+				<visible>$PARAM[visible]</visible>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,$PARAM[item_treshold]) | [Container($PARAM[list_id]).IsUpdating + Integer.IsEqual(Container($PARAM[list_id]).NumItems,0)] | $PARAM[carga_externa]</visible>
+				<visible>$PARAM[fila]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListPoster">
+		<param name="onclick_condition">false</param>
+		<param name="browse_mode">auto</param>
+		<definition>
+			<include content="CategoryLabel">
+				<param name="label">$PARAM[widget_header]</param>
+				<param name="list_id" value="$PARAM[list_id]"/>
+			</include>
+			<include content="BusyListSpinner">
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="posy" value="250"/>
+			</include>
+			<control type="panel" id="$PARAM[list_id]">
+				<left>0</left>
+				<top>115</top>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
+				<right>0</right>
+				<height>518</height>
+				<onclick condition="$PARAM[onclick_condition]">$PARAM[onclick_action]</onclick>
+				<include content="WidgetListCommon">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+				<itemlayout width="310" height="486">
+					<control type="group">
+						<left>68</left>
+						<top>10</top>
+						<include content="InfoWallMovieLayout">
+							<param name="focused" value="false" />
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="310" height="486">
+					<control type="group">
+						<depth>DepthContentPopout</depth>
+						<left>68</left>
+						<top>10</top>
+						<include content="InfoWallMovieLayout">
+							<param name="focused" value="true" />
+						</include>
+					</control>
+				</focusedlayout>
+				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" target="$PARAM[widget_target]" limit="15" browse="$PARAM[browse_mode]">$PARAM[content_path]</content>
+			</control>
+		</definition>
+	</include>
+	<include name="ImageWidget">
+		<param name="visible">true</param>
+		<param name="visible_1">true</param>
+		<param name="visible_2">true</param>
+		<param name="visible_3">false</param>
+		<param name="button2_label">$LOCALIZE[31116]</param>
+		<param name="button2_onclick">true</param>
+		<definition>
+			<control type="group" id="$PARAM[button_id]889">
+				<visible>$PARAM[visible]</visible>
+				<control type="grouplist" id="$PARAM[button_id]577">
+					<orientation>vertical</orientation>
+					<itemgap>20</itemgap>
+					<top>0</top>
+					<bottom>0</bottom>
+					<left>50</left>
+					<right>50</right>
+					<align>center</align>
+					<!-- Texto sobre el fondo de pantalla (en XP cae sobre el cielo): va dentro de un panel opaco del tema, como los dialogos. -->
+					<control type="group">
+						<width>100%</width>
+						<height>280</height>
+						<include content="ImageWidgetPanel95" condition="$EXP[theme_95]" />
+						<include content="ImageWidgetPanelLinux" condition="$EXP[theme_linux]" />
+						<include content="ImageWidgetPanelXp" condition="$EXP[theme_xp]">
+							<param name="text_label" value="$PARAM[text_label]" />
+						</include>
+						<include content="ImageWidgetPanelWin7" condition="$EXP[theme_win7]" />
+						<include content="ImageWidgetPanelWin11" condition="$EXP[theme_win11]" />
+						<include content="ImageWidgetPanelWin10" condition="$EXP[theme_win10]" />
+						<include content="ImageWidgetPanelMac" condition="$EXP[theme_mac]" />
+						<include content="ImageWidgetText" condition="!$EXP[theme_xp]">
+							<param name="text_label" value="$PARAM[text_label]" />
+						</include>
+					</control>
+					<control type="grouplist" id="$PARAM[button_id]567">
+						<width>100%</width>
+						<itemgap>8</itemgap>
+						<onup>9000</onup>
+						<ondown>9000</ondown>
+						<orientation>horizontal</orientation>
+						<align>center</align>
+						<onleft>9000</onleft>
+						<include content="ImageWidgetButton95" condition="$EXP[theme_95]">
+							<param name="id" value="$PARAM[button_id]" />
+							<param name="label" value="$PARAM[button_label]" />
+							<param name="onclick" value="$PARAM[button_onclick]" />
+							<param name="onright" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_1]" />
+						</include>
+						<!-- Ventanitas 10: boton plano de cristal oscuro, borde blanco al enfocar (como las fichas). -->
+						<include content="ImageWidgetButtonWin10" condition="$EXP[theme_win10]">
+							<param name="id" value="$PARAM[button_id]" />
+							<param name="label" value="$PARAM[button_label]" />
+							<param name="onclick" value="$PARAM[button_onclick]" />
+							<param name="onright" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_1]" />
+						</include>
+						<!-- Ventanitas 7: boton Aero (gris, con halo azul al enfocar). -->
+						<include content="ImageWidgetButtonWin7" condition="$EXP[theme_win7]">
+							<param name="id" value="$PARAM[button_id]" />
+							<param name="label" value="$PARAM[button_label]" />
+							<param name="onclick" value="$PARAM[button_onclick]" />
+							<param name="onright" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_1]" />
+						</include>
+						<!-- XP: arte Luna del boton (el $VAR no vale en texturefocus, de ahi el hermano por tema). -->
+						<include content="ImageWidgetButtonXp" condition="$EXP[theme_xp]">
+							<param name="id" value="$PARAM[button_id]" />
+							<param name="label" value="$PARAM[button_label]" />
+							<param name="onclick" value="$PARAM[button_onclick]" />
+							<param name="onright" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_1]" />
+						</include>
+						<include content="ImageWidgetButtonMac" condition="$EXP[theme_mac]">
+							<param name="id" value="$PARAM[button_id]" />
+							<param name="label" value="$PARAM[button_label]" />
+							<param name="onclick" value="$PARAM[button_onclick]" />
+							<param name="onright" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_1]" />
+						</include>
+						<include content="ImageWidgetButtonWin11" condition="$EXP[theme_win11]">
+							<param name="id" value="$PARAM[button_id]" />
+							<param name="label" value="$PARAM[button_label]" />
+							<param name="onclick" value="$PARAM[button_onclick]" />
+							<param name="onright" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_1]" />
+						</include>
+						<include content="ImageWidgetButtonLinux" condition="$EXP[theme_linux]">
+							<param name="id" value="$PARAM[button_id]" />
+							<param name="label" value="$PARAM[button_label]" />
+							<param name="onclick" value="$PARAM[button_onclick]" />
+							<param name="onright" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_1]" />
+						</include>
+						<include content="ImageWidgetButton95Focus" condition="$EXP[theme_95]">
+							<param name="id" value="$PARAM[button_id]568" />
+							<param name="label" value="$PARAM[button2_label]" />
+							<param name="onclick" value="$PARAM[button2_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]" />
+							<param name="visible" value="$PARAM[visible_2]" />
+						</include>
+						<!-- Ventanitas 10: boton plano de cristal oscuro, borde blanco al enfocar (como las fichas). -->
+						<include content="ImageWidgetButtonWin10Focus" condition="$EXP[theme_win10]">
+							<param name="id" value="$PARAM[button_id]568" />
+							<param name="label" value="$PARAM[button2_label]" />
+							<param name="onclick" value="$PARAM[button2_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]" />
+							<param name="visible" value="$PARAM[visible_2]" />
+						</include>
+						<!-- Ventanitas 7: boton Aero (gris, con halo azul al enfocar). -->
+						<include content="ImageWidgetButtonWin7Focus" condition="$EXP[theme_win7]">
+							<param name="id" value="$PARAM[button_id]568" />
+							<param name="label" value="$PARAM[button2_label]" />
+							<param name="onclick" value="$PARAM[button2_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]" />
+							<param name="visible" value="$PARAM[visible_2]" />
+						</include>
+						<!-- XP: arte Luna del boton (el $VAR no vale en texturefocus, de ahi el hermano por tema). -->
+						<include content="ImageWidgetButtonXpFocus" condition="$EXP[theme_xp]">
+							<param name="id" value="$PARAM[button_id]568" />
+							<param name="label" value="$PARAM[button2_label]" />
+							<param name="onclick" value="$PARAM[button2_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]" />
+							<param name="visible" value="$PARAM[visible_2]" />
+						</include>
+						<include content="ImageWidgetButtonMacFocus" condition="$EXP[theme_mac]">
+							<param name="id" value="$PARAM[button_id]568" />
+							<param name="label" value="$PARAM[button2_label]" />
+							<param name="onclick" value="$PARAM[button2_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]" />
+							<param name="visible" value="$PARAM[visible_2]" />
+						</include>
+						<include content="ImageWidgetButtonWin11Focus" condition="$EXP[theme_win11]">
+							<param name="id" value="$PARAM[button_id]568" />
+							<param name="label" value="$PARAM[button2_label]" />
+							<param name="onclick" value="$PARAM[button2_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]" />
+							<param name="visible" value="$PARAM[visible_2]" />
+						</include>
+						<include content="ImageWidgetButtonLinuxFocus" condition="$EXP[theme_linux]">
+							<param name="id" value="$PARAM[button_id]568" />
+							<param name="label" value="$PARAM[button2_label]" />
+							<param name="onclick" value="$PARAM[button2_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]" />
+							<param name="visible" value="$PARAM[visible_2]" />
+						</include>
+						<include content="ImageWidgetButton95Focus" condition="$EXP[theme_95]">
+							<param name="id" value="$PARAM[button_id]569" />
+							<param name="label" value="$PARAM[button3_label]" />
+							<param name="onclick" value="$PARAM[button3_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_3]" />
+						</include>
+						<!-- Ventanitas 10: boton plano de cristal oscuro, borde blanco al enfocar (como las fichas). -->
+						<include content="ImageWidgetButtonWin10Focus" condition="$EXP[theme_win10]">
+							<param name="id" value="$PARAM[button_id]569" />
+							<param name="label" value="$PARAM[button3_label]" />
+							<param name="onclick" value="$PARAM[button3_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_3]" />
+						</include>
+						<!-- Ventanitas 7: boton Aero (gris, con halo azul al enfocar). -->
+						<include content="ImageWidgetButtonWin7Focus" condition="$EXP[theme_win7]">
+							<param name="id" value="$PARAM[button_id]569" />
+							<param name="label" value="$PARAM[button3_label]" />
+							<param name="onclick" value="$PARAM[button3_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_3]" />
+						</include>
+						<!-- XP: arte Luna del boton (el $VAR no vale en texturefocus, de ahi el hermano por tema). -->
+						<include content="ImageWidgetButtonXpFocus" condition="$EXP[theme_xp]">
+							<param name="id" value="$PARAM[button_id]569" />
+							<param name="label" value="$PARAM[button3_label]" />
+							<param name="onclick" value="$PARAM[button3_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_3]" />
+						</include>
+						<include content="ImageWidgetButtonMacFocus" condition="$EXP[theme_mac]">
+							<param name="id" value="$PARAM[button_id]569" />
+							<param name="label" value="$PARAM[button3_label]" />
+							<param name="onclick" value="$PARAM[button3_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_3]" />
+						</include>
+						<include content="ImageWidgetButtonWin11Focus" condition="$EXP[theme_win11]">
+							<param name="id" value="$PARAM[button_id]569" />
+							<param name="label" value="$PARAM[button3_label]" />
+							<param name="onclick" value="$PARAM[button3_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_3]" />
+						</include>
+						<include content="ImageWidgetButtonLinuxFocus" condition="$EXP[theme_linux]">
+							<param name="id" value="$PARAM[button_id]569" />
+							<param name="label" value="$PARAM[button3_label]" />
+							<param name="onclick" value="$PARAM[button3_onclick]" />
+							<param name="prev_id" value="$PARAM[button_id]568" />
+							<param name="visible" value="$PARAM[visible_3]" />
+						</include>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListEpisodes">
+		<param name="main_label">$INFO[ListItem.Title]</param>
+		<param name="sub_label">$INFO[ListItem.TVShowTitle]</param>
+		<param name="thumb_label">$INFO[ListItem.Season,,x]$INFO[ListItem.Episode]</param>
+		<param name="sortby"></param>
+		<param name="visible">True</param>
+		<param name="sortorder">ascending</param>
+		<param name="widget_limit">15</param>
+		<param name="browse_mode">auto</param>
+		<definition>
+			<include content="CategoryLabel">
+				<param name="label">$PARAM[widget_header]</param>
+				<param name="list_id" value="$PARAM[list_id]"/>
+			</include>
+			<include content="BusyListSpinner">
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="posy" value="200"/>
+			</include>
+			<control type="panel" id="$PARAM[list_id]">
+				<left>0</left>
+				<top>105</top>
+				<right>0</right>
+				<height>410</height>
+				<include content="WidgetListCommon">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+				<visible>$PARAM[visible]</visible>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
+				<itemlayout width="310" height="500">
+					<control type="group">
+						<left>70</left>
+						<top>5</top>
+						<include content="InfoWallEpisodeLayout">
+							<param name="main_label" value="$PARAM[main_label]" />
+							<param name="sub_label" value="$PARAM[sub_label]" />
+							<param name="thumb_label" value="$PARAM[thumb_label]" />
+							<param name="focused" value="false" />
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="310" height="500">
+					<control type="group">
+						<depth>DepthContentPopout</depth>
+						<left>70</left>
+						<top>5</top>
+						<include content="InfoWallEpisodeLayout">
+							<param name="main_label" value="$PARAM[main_label]" />
+							<param name="sub_label" value="$PARAM[sub_label]" />
+							<param name="thumb_label" value="$PARAM[thumb_label]" />
+							<param name="focused" value="true" />
+						</include>
+					</control>
+				</focusedlayout>
+				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" target="$PARAM[widget_target]" limit="$PARAM[widget_limit]" browse="$PARAM[browse_mode]">$PARAM[content_path]</content>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListSquare">
+		<param name="sub_label">$INFO[ListItem.Label]</param>
+		<param name="sortby"></param>
+		<param name="visible">True</param>
+		<param name="sortorder">ascending</param>
+		<param name="widget_limit">15</param>
+		<param name="fallback_icon">$VAR[ThemeDefaultDefaultAudioVar]</param>
+		<param name="onclick_condition">false</param>
+		<param name="browse_mode">auto</param>
+		<!-- carga_externa + fila: delega la comprobacion de elementos en un cargador externo fuera del grouplist para evitar bucles de visibilidad con listas asincronas vacias. -->
+		<param name="carga_externa">false</param>
+		<param name="fila">true</param>
+		<definition>
+			<!-- El panel de Manzana lleva su propio id ($PARAM[list_id]9): con dos paneles del mismo id, la navegacion que el
+			     grouplist encadena por id se cerraba en bucle entre ellos y abajo no pasaba de la fila. Por eso rotulo e
+			     indicador van duplicados, cada uno mirando su panel. -->
+			<include condition="$EXP[theme_mac]" content="WidgetListSquarePanelMac">
+				<param name="widget_header" value="$PARAM[widget_header]" />
+				<param name="list_id" value="$PARAM[list_id]" />
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="carga_externa" value="$PARAM[carga_externa]" />
+				<param name="fila" value="$PARAM[fila]" />
+				<param name="onclick_condition" value="$PARAM[onclick_condition]" />
+				<param name="onclick_action" value="$PARAM[onclick_action]" />
+				<param name="widget_target" value="$PARAM[widget_target]" />
+				<param name="widget_limit" value="$PARAM[widget_limit]" />
+				<param name="browse_mode" value="$PARAM[browse_mode]" />
+				<param name="content_path" value="$PARAM[content_path]" />
+				<param name="sortby" value="$PARAM[sortby]" />
+				<param name="sortorder" value="$PARAM[sortorder]" />
+				<param name="main_label" value="$PARAM[main_label]" />
+				<param name="single_label" value="$PARAM[single_label]" />
+				<param name="sub_label" value="$PARAM[sub_label]" />
+			</include>
+			<include condition="!$EXP[theme_mac]" content="WidgetListSquarePanelOther">
+				<param name="widget_header" value="$PARAM[widget_header]" />
+				<param name="list_id" value="$PARAM[list_id]" />
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="carga_externa" value="$PARAM[carga_externa]" />
+				<param name="fila" value="$PARAM[fila]" />
+				<param name="onclick_condition" value="$PARAM[onclick_condition]" />
+				<param name="onclick_action" value="$PARAM[onclick_action]" />
+				<param name="widget_target" value="$PARAM[widget_target]" />
+				<param name="widget_limit" value="$PARAM[widget_limit]" />
+				<param name="browse_mode" value="$PARAM[browse_mode]" />
+				<param name="content_path" value="$PARAM[content_path]" />
+				<param name="sortby" value="$PARAM[sortby]" />
+				<param name="sortorder" value="$PARAM[sortorder]" />
+				<param name="main_label" value="$PARAM[main_label]" />
+				<param name="single_label" value="$PARAM[single_label]" />
+				<param name="sub_label" value="$PARAM[sub_label]" />
+			</include>
+		</definition>
+	</include>
+	<include name="WidgetListCategories">
+		<param name="item_limit">20</param>
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<param name="icon_height">72</param>
+		<param name="icon_top">62</param>
+		<param name="additional_movie_items">false</param>
+		<param name="additional_tvshow_items">false</param>
+		<param name="visible">true</param>
+		<param name="browse">auto</param>
+		<definition>
+			<include content="CategoryLabel">
+				<param name="label">$PARAM[widget_header]</param>
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="visible" value="$PARAM[visible]"/>
+			</include>
+			<include content="BusyListSpinner">
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="visible" value="$PARAM[visible]"/>
+			</include>
+			<control type="panel" id="$PARAM[list_id]">
+				<left>0</left>
+				<top>110</top>
+				<right>0</right>
+				<height>290</height>
+				<include content="WidgetListCommon">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+				<visible>$PARAM[visible]</visible>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
+				<!-- Linux: tarjeta moderna (misma sombra y radio que las fichas), icono centrado y etiqueta de 2 lineas. -->
+				<itemlayout width="310" height="340" condition="Skin.HasSetting(linux_theme)">
+					<control type="group">
+						<left>70</left>
+						<control type="image">
+							<left>8</left>
+							<width>300</width>
+							<height>184</height>
+							<texture border="36">windows/linux-card2-nofo.png</texture>
+						</control>
+						<control type="image">
+							<left>108</left>
+							<top>34</top>
+							<width>100</width>
+							<height>64</height>
+							<texture fallback="DefaultFolder.png" colordiffuse="$VAR[ThemeCardIconTintVar]">$PARAM[icon]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+						<!-- Fuente fija: con $VAR el textbox descentra las 2 lineas. -->
+						<control type="textbox">
+							<left>32</left>
+							<top>102</top>
+							<width>252</width>
+							<height>70</height>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Label]</label>
+							<font>font12_win10</font>
+							<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+						</control>
+					</control>
+				</itemlayout>
+				<itemlayout width="310" height="340" condition="!Skin.HasSetting(linux_theme)">
+					<control type="group">
+						<left>70</left>
+						<control type="image">
+							<width>316</width>
+							<height>200</height>
+							<texture border="21">$VAR[ThemeBtnNoFocusPathVar]</texture>
+							<bordersize>20</bordersize>
+						</control>
+						<include condition="$EXP[theme_95] | $EXP[theme_xp] | $EXP[theme_win7] | $EXP[theme_win10]" content="WidgetListCategoriesItemNormal">
+							<param name="icon" value="$PARAM[icon]"/>
+							<param name="icon_top" value="$PARAM[icon_top]"/>
+							<param name="icon_height" value="$PARAM[icon_height]"/>
+						</include>
+						<include condition="$EXP[theme_mac]" content="WidgetListCategoriesItemMac">
+							<param name="icon" value="$PARAM[icon]"/>
+							<param name="icon_top" value="$PARAM[icon_top]"/>
+							<param name="icon_height" value="$PARAM[icon_height]"/>
+						</include>
+						<include condition="$EXP[theme_win11]" content="WidgetListCategoriesItemWin11">
+							<param name="icon" value="$PARAM[icon]"/>
+							<param name="icon_top" value="$PARAM[icon_top]"/>
+							<param name="icon_height" value="$PARAM[icon_height]"/>
+						</include>
+						<include condition="$EXP[theme_linux]" content="WidgetListCategoriesItemLinux">
+							<param name="icon" value="$PARAM[icon]"/>
+							<param name="icon_top" value="$PARAM[icon_top]"/>
+							<param name="icon_height" value="$PARAM[icon_height]"/>
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="310" height="340" condition="Skin.HasSetting(linux_theme)">
+					<control type="group">
+						<left>70</left>
+						<control type="image">
+							<left>8</left>
+							<width>300</width>
+							<height>184</height>
+							<texture border="36">windows/linux-card2-nofo.png</texture>
+						</control>
+						<control type="image">
+							<left>8</left>
+							<width>300</width>
+							<height>184</height>
+							<texture border="36">windows/linux-card2-fo.png</texture>
+							<include>Animation_FocusTextureFade</include>
+						</control>
+						<control type="image">
+							<left>108</left>
+							<top>34</top>
+							<width>100</width>
+							<height>64</height>
+							<texture fallback="DefaultFolder.png" colordiffuse="$VAR[ThemeCardIconTintVar]">$PARAM[icon]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+						<!-- Fuente fija: con $VAR el textbox descentra las 2 lineas. -->
+						<control type="textbox">
+							<left>32</left>
+							<top>102</top>
+							<width>252</width>
+							<height>70</height>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Label]</label>
+							<font>font12_win10</font>
+							<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+						</control>
+					</control>
+				</focusedlayout>
+				<focusedlayout width="310" height="340" condition="!Skin.HasSetting(linux_theme)">
+					<control type="group">
+						<depth>DepthContentPopout</depth>
+						<left>70</left>
+						<control type="image">
+							<width>316</width>
+							<height>200</height>
+							<texture border="21">$VAR[ThemeBtnNoFocusPathVar]</texture>
+							<bordersize>20</bordersize>
+						</control>
+						<control type="image">
+							<width>316</width>
+							<height>200</height>
+							<texture border="21" colordiffuse="$VAR[ThemeFocusHexVar]">$VAR[ThemeCardFocusFillVar]</texture>
+							<bordersize>20</bordersize>
+							<include>Animation_FocusTextureFade</include>
+						</control>
+						<include condition="$EXP[theme_95] | $EXP[theme_xp] | $EXP[theme_win7] | $EXP[theme_win10]" content="WidgetListCategoriesFocusNormal">
+							<param name="icon" value="$PARAM[icon]"/>
+							<param name="icon_top" value="$PARAM[icon_top]"/>
+							<param name="icon_height" value="$PARAM[icon_height]"/>
+						</include>
+						<include condition="$EXP[theme_mac]" content="WidgetListCategoriesFocusMac">
+							<param name="icon" value="$PARAM[icon]"/>
+							<param name="icon_top" value="$PARAM[icon_top]"/>
+							<param name="icon_height" value="$PARAM[icon_height]"/>
+						</include>
+						<include condition="$EXP[theme_win11]" content="WidgetListCategoriesFocusWin11">
+							<param name="icon" value="$PARAM[icon]"/>
+							<param name="icon_top" value="$PARAM[icon_top]"/>
+							<param name="icon_height" value="$PARAM[icon_height]"/>
+						</include>
+						<include condition="$EXP[theme_linux]" content="WidgetListCategoriesFocusLinux">
+							<param name="icon" value="$PARAM[icon]"/>
+							<param name="icon_top" value="$PARAM[icon_top]"/>
+							<param name="icon_height" value="$PARAM[icon_height]"/>
+						</include>
+					</control>
+				</focusedlayout>
+				<include condition="$PARAM[additional_movie_items]" content="MovieSubmenuItems" />
+				<include condition="$PARAM[additional_tvshow_items]" content="TVShowSubmenuItems" />
+				<content target="$PARAM[widget_target]" limit="$PARAM[item_limit]" browse="$PARAM[browse_mode]">$PARAM[content_path]</content>
+			</control>
+		</definition>
+	</include>
+	<include name="MovieSubmenuItems">
+		<content>
+			<item>
+				<label>$LOCALIZE[31146]</label>
+				<onclick>ActivateWindow(videos,plugin://script.embuary.info/movie/now_playing,return)</onclick>
+				<thumb>$VAR[ThemeDefaultDefaultStudiosVar]</thumb>
+				<visible>System.AddonIsEnabled(script.embuary.info)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[31147]</label>
+				<onclick>ActivateWindow(videos,plugin://script.embuary.info/movie/upcoming,return)</onclick>
+				<thumb>$VAR[ThemeDefaultDefaultYearVar]</thumb>
+				<visible>System.AddonIsEnabled(script.embuary.info)</visible>
+			</item>
+		</content>
+	</include>
+	<include name="TVShowSubmenuItems">
+		<content>
+			<item>
+				<label>$LOCALIZE[31027]</label>
+				<onclick>ActivateWindow(videos,plugin://script.embuary.info/nextaired,return)</onclick>
+				<thumb>$VAR[ThemeDefaultDefaultYearVar]</thumb>
+				<visible>System.AddonIsEnabled(script.embuary.info)</visible>
+			</item>
+		</content>
+	</include>
+	<include name="WidgetListPVR">
+		<param name="item_treshold">0</param>
+		<param name="icon">$INFO[ListItem.Icon]</param>
+		<param name="label">$INFO[ListItem.Label]</param>
+		<param name="label2">$INFO[ListItem.Title]</param>
+		<param name="info_update">0</param>
+		<param name="browse_mode">auto</param>
+		<definition>
+			<include content="CategoryLabel">
+				<param name="label">$PARAM[widget_header]</param>
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="item_treshold" value="$PARAM[item_treshold]"/>
+			</include>
+			<include content="BusyListSpinner">
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="posy" value="200"/>
+			</include>
+			<control type="panel" id="$PARAM[list_id]">
+				<left>0</left>
+				<top>120</top>
+				<right>0</right>
+				<height>430</height>
+				<include content="WidgetListCommon">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,$PARAM[item_treshold]) | [Container($PARAM[list_id]).IsUpdating + Integer.IsEqual(Container($PARAM[list_id]).NumItems,0)]</visible>
+				<itemlayout width="310" height="500" infoupdate="$PARAM[info_update]">
+					<control type="group">
+						<left>70</left>
+						<control type="image">
+							<width>319</width>
+							<height>340</height>
+							<texture border="21">$VAR[ThemeBtnNoFocusPathVar]</texture>
+							<bordersize>20</bordersize>
+						</control>
+						<control type="image">
+							<top>43</top>
+							<left>38</left>
+							<width>245</width>
+							<height>190</height>
+							<texture fallback="DefaultTVShows.png">$PARAM[icon]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+						<control type="group">
+							<visible>!String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
+							<control type="label">
+								<left>42</left>
+								<top>247</top>
+								<width>245</width>
+								<height>70</height>
+								<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+								<label>$PARAM[label]</label>
+								<include>ThemeFont12</include>
+								<shadowcolor>text_shadow</shadowcolor>
+								<align>center</align>
+								<aligny>top</aligny>
+							</control>
+							<control type="label">
+								<left>42</left>
+								<top>277</top>
+								<width>245</width>
+								<height>65</height>
+								<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+								<label>$PARAM[label2]</label>
+								<include>ThemeFont12</include>
+								<shadowcolor>text_shadow</shadowcolor>
+								<align>center</align>
+								<aligny>top</aligny>
+							</control>
+						</control>
+						<control type="label">
+							<left>42</left>
+							<top>247</top>
+							<width>245</width>
+							<height>70</height>
+							<visible>String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
+							<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<include>ThemeFont12</include>
+							<shadowcolor>text_shadow</shadowcolor>
+							<align>center</align>
+							<aligny>top</aligny>
+						</control>
+						<control type="image">
+							<left>260</left>
+							<top>30</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="FF000000">$VAR[ItemStatusIconVar]</texture>
+						</control>
+						<control type="progress">
+							<left>20</left>
+							<top>300</top>
+							<width>280</width>
+							<height>1</height>
+							<texturebg></texturebg>
+							<midtexture colordiffuse="$VAR[ThemeFocusHexVar]" border="3">progress/texturebg_alt_white.png</midtexture>
+							<info>ListItem.PercentPlayed</info>
+							<visible>!Integer.IsEqual(ListItem.PercentPlayed,0)</visible>
+						</control>
+						<control type="progress">
+							<left>20</left>
+							<top>300</top>
+							<width>280</width>
+							<height>1</height>
+							<texturebg></texturebg>
+							<midtexture colordiffuse="$VAR[ThemeFocusHexVar]" border="3">progress/texturebg_alt_white.png</midtexture>
+							<info>ListItem.Progress</info>
+							<visible>!Integer.IsEqual(ListItem.Progress,0)</visible>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="310" height="500" infoupdate="$PARAM[info_update]">
+					<control type="group">
+						<depth>DepthContentPopout</depth>
+						<left>70</left>
+						<control type="image">
+							<width>319</width>
+							<height>340</height>
+							<texture border="21">$VAR[ThemeBtnNoFocusPathVar]</texture>
+							<bordersize>20</bordersize>
+						</control>
+						<control type="image">
+							<width>319</width>
+							<height>340</height>
+							<texture border="21" colordiffuse="$VAR[ThemeFocusHexVar]">$VAR[ThemeCardFocusFillVar]</texture>
+							<bordersize>20</bordersize>
+							<include>Animation_FocusTextureFade</include>
+						</control>
+						<control type="image">
+							<top>43</top>
+							<left>38</left>
+							<width>245</width>
+							<height>190</height>
+							<texture fallback="DefaultTVShows.png">$PARAM[icon]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+						<control type="group">
+							<visible>!String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
+							<control type="label">
+								<left>42</left>
+								<top>247</top>
+								<width>245</width>
+								<height>70</height>
+								<label>$PARAM[label]</label>
+								<include>ThemeFont12</include>
+								<shadowcolor>text_shadow</shadowcolor>
+								<align>center</align>
+								<scroll>true</scroll>
+								<aligny>top</aligny>
+							</control>
+							<control type="label">
+								<left>42</left>
+								<top>277</top>
+								<width>245</width>
+								<height>65</height>
+								<label>$PARAM[label2]</label>
+								<include>ThemeFont12</include>
+								<shadowcolor>text_shadow</shadowcolor>
+								<align>center</align>
+								<scroll>true</scroll>
+								<aligny>top</aligny>
+							</control>
+						</control>
+						<control type="label">
+							<left>42</left>
+							<top>247</top>
+							<width>245</width>
+							<height>70</height>
+							<visible>String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
+							<label>$INFO[ListItem.Label]</label>
+							<include>ThemeFont12</include>
+							<shadowcolor>text_shadow</shadowcolor>
+							<align>center</align>
+							<scroll>true</scroll>
+							<aligny>top</aligny>
+						</control>
+						<control type="image">
+							<left>260</left>
+							<top>30</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="FF000000">$VAR[ItemStatusIconVar]</texture>
+						</control>
+						<control type="progress">
+							<left>20</left>
+							<top>300</top>
+							<width>280</width>
+							<height>1</height>
+							<texturebg></texturebg>
+							<midtexture colordiffuse="$VAR[ThemeFocusHexVar]" border="3">progress/texturebg_alt_white.png</midtexture>
+							<info>ListItem.PercentPlayed</info>
+							<visible>!Integer.IsEqual(ListItem.PercentPlayed,0)</visible>
+						</control>
+						<control type="progress">
+							<left>20</left>
+							<top>300</top>
+							<width>280</width>
+							<height>1</height>
+							<texturebg></texturebg>
+							<midtexture colordiffuse="$VAR[ThemeFocusHexVar]" border="3">progress/texturebg_alt_white.png</midtexture>
+							<info>ListItem.Progress</info>
+							<visible>!Integer.IsEqual(ListItem.Progress,0)</visible>
+						</control>
+					</control>
+				</focusedlayout>
+				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" target="$PARAM[widget_target]" limit="$PARAM[item_limit]" browse="$PARAM[browse_mode]">$PARAM[content_path]</content>
+			</control>
+		</definition>
+	</include>
+	<include name="WeatherWidget">
+		<param name="width">266</param>
+		<definition>
+			<include content="CategoryLabel">
+				<param name="label">$PARAM[widget_header]</param>
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="visible" value="$PARAM[visible]"/>
+			</include>
+			<control type="panel" id="$PARAM[list_id]">
+				<left>0</left>
+				<top>90</top>
+				<right>0</right>
+				<height>396</height>
+				<include content="WidgetListCommon">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+				<visible>$PARAM[visible]</visible>
+				<itemlayout width="$PARAM[width]" height="320">
+					<control type="group">
+						<left>70</left>
+						<control type="image">
+							<left>0</left>
+							<top>20</top>
+							<width>254</width>
+							<height>280</height>
+							<texture border="21">$VAR[ThemeBtnNoFocusPathVar]</texture>
+							<bordersize>20</bordersize>
+						</control>
+						<control type="multiimage">
+							<left>60</left>
+							<top>108</top>
+							<width>130</width>
+							<height>130</height>
+							<imagepath>$INFO[ListItem.Icon]</imagepath>
+							<aspectratio>keep</aspectratio>
+							<timeperimage>20</timeperimage>
+							<fadetime>10</fadetime>
+							<randomize>false</randomize>
+						</control>
+						<control type="label">
+						<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+							<left>15</left>
+							<top>45</top>
+							<align>center</align>
+							<label>$INFO[ListItem.Label]</label>
+							<width>230</width>
+						</control>
+						<control type="label">
+						<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+							<left>15</left>
+							<top>78</top>
+							<align>center</align>
+							<include>ThemeFont12</include>
+							<label>$INFO[ListItem.Property(ShortDate)]</label>
+							<width>230</width>
+						</control>
+						<control type="label">
+						<textcolor>$VAR[ThemeCardTextHexVar]</textcolor>
+							<left>15</left>
+							<top>236</top>
+							<align>center</align>
+							<label>$INFO[ListItem.Label2]</label>
+							<include>ThemeFont12</include>
+							<width>230</width>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="$PARAM[width]" height="400">
+					<control type="group">
+						<left>70</left>
+						<depth>DepthContentPopout</depth>
+						<control type="image">
+							<left>0</left>
+							<top>20</top>
+							<width>254</width>
+							<height>280</height>
+							<texture border="21">$VAR[ThemeBtnNoFocusPathVar]</texture>
+							<bordersize>20</bordersize>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>20</top>
+							<width>254</width>
+							<height>280</height>
+							<texture border="21" colordiffuse="$VAR[ThemeFocusHexVar]">$VAR[ThemeCardFocusFillVar]</texture>
+							<bordersize>20</bordersize>
+							<include>Animation_FocusTextureFade</include>
+						</control>
+						<control type="multiimage">
+							<left>60</left>
+							<top>108</top>
+							<width>130</width>
+							<height>130</height>
+							<imagepath>$INFO[ListItem.Icon]</imagepath>
+							<aspectratio>keep</aspectratio>
+							<timeperimage>20</timeperimage>
+							<fadetime>10</fadetime>
+							<randomize>false</randomize>
+						</control>
+						<control type="label">
+						<textcolor>white</textcolor>
+							<left>15</left>
+							<top>45</top>
+							<align>center</align>
+							<label>$INFO[ListItem.Label]</label>
+							<width>230</width>
+						</control>
+						<control type="label">
+						<textcolor>white</textcolor>
+							<left>15</left>
+							<top>78</top>
+							<align>center</align>
+							<include>ThemeFont12</include>
+							<label>$INFO[ListItem.Property(ShortDate)]</label>
+							<width>230</width>
+						</control>
+						<control type="label">
+						<textcolor>white</textcolor>
+							<left>15</left>
+							<top>236</top>
+							<align>center</align>
+							<label>$INFO[ListItem.Label2]</label>
+							<include>ThemeFont12</include>
+							<width>230</width>
+						</control>
+					</control>
+				</focusedlayout>
+				<include>$PARAM[content_include]</include>
+			</control>
+		</definition>
+	</include>
+	<include name="HourlyItems">
+		<content>
+			<item>
+				<icon>$VAR[WeatherOutlookIconPrefixVar]na$VAR[WeatherOutlookIconPostfixVar]</icon>
+				<onclick>noop</onclick>
+				<visible>String.IsEmpty(Weather.Data(Hourly.IsFetched))</visible>
+			</item>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="1" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="2" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="3" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="4" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="5" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="6" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="7" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="8" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="9" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="10" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="11" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="12" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="13" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="14" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="15" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="16" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="17" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="18" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="19" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="20" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="21" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="22" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="23" />
+			</include>
+			<include content="WeatherHourlyItem">
+				<param name="item_index" value="24" />
+			</include>
+		</content>
+	</include>
+	<include name="DailyItems">
+		<content>
+			<item>
+				<icon>$VAR[WeatherOutlookIconPrefixVar]na$VAR[WeatherOutlookIconPostfixVar]</icon>
+				<onclick>noop</onclick>
+				<visible>!Weather.IsFetched</visible>
+			</item>
+			<include content="WeatherDayItem">
+				<param name="item_index" value="0" />
+			</include>
+			<include content="WeatherDayItem">
+				<param name="item_index" value="1" />
+			</include>
+			<include content="WeatherDayItem">
+				<param name="item_index" value="2" />
+			</include>
+			<include content="WeatherDayItem">
+				<param name="item_index" value="3" />
+			</include>
+			<include content="WeatherDayItem">
+				<param name="item_index" value="4" />
+			</include>
+			<include content="WeatherDayItem">
+				<param name="item_index" value="5" />
+			</include>
+			<include content="WeatherDayItem">
+				<param name="item_index" value="6" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="1" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="2" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="3" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="4" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="5" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="6" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="7" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="8" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="9" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="10" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="11" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="12" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="13" />
+			</include>
+			<include content="WeatherDailyItem">
+				<param name="item_index" value="14" />
+			</include>
+		</content>
+	</include>
+	<include name="WeatherHourlyItem">
+		<item>
+			<label>$INFO[Weather.Data(Hourly.$PARAM[item_index].Time)]</label>
+			<label2>$INFO[Weather.Data(Hourly.$PARAM[item_index].Temperature)]$INFO[Weather.Data(Hourly.$PARAM[item_index].Precipitation), • ]</label2>
+			<property name="Temperature">$INFO[Weather.Data(Hourly.$PARAM[item_index].Temperature)]</property>
+			<property name="Outlook">$INFO[Weather.Data(Hourly.$PARAM[item_index].Outlook)]</property>
+			<property name="Cloudiness">$INFO[Weather.Data(Hourly.$PARAM[item_index].Cloudiness)]</property>
+			<property name="ShortDate">$INFO[Weather.Data(Hourly.$PARAM[item_index].ShortDate)]</property>
+			<property name="FanartCode">$INFO[Weather.Data(Hourly.$PARAM[item_index].FanartCode)]</property>
+			<icon>$VAR[WeatherOutlookIconPrefixVar]$INFO[Weather.Data(Hourly.$PARAM[item_index].FanartCode)]$VAR[WeatherOutlookIconPostfixVar]</icon>
+			<onclick>noop</onclick>
+			<visible>!String.IsEmpty(Weather.Data(Hourly.$PARAM[item_index].Outlook))</visible>
+		</item>
+	</include>
+	<include name="WeatherDailyItem">
+		<item>
+			<label>$INFO[Weather.Data(Daily.$PARAM[item_index].ShortDay)]</label>
+			<label2>[COLOR blue]$INFO[Weather.Data(Daily.$PARAM[item_index].LowTemperature)][/COLOR]$INFO[Weather.Data(Daily.$PARAM[item_index].HighTemperature), • [COLOR red],[/COLOR]]</label2>
+			<property name="LongDay">$INFO[Weather.Data(Daily.$PARAM[item_index].LongDay)]</property>
+			<property name="TempDay">$INFO[Weather.Data(Daily.$PARAM[item_index].TempDay)]</property>
+			<property name="Cloudiness">$INFO[Weather.Data(Daily.$PARAM[item_index].Cloudiness)]</property>
+			<property name="Outlook">$INFO[Weather.Data(Daily.$PARAM[item_index].Outlook)]</property>
+			<property name="ShortDate">$INFO[Weather.Data(Daily.$PARAM[item_index].ShortDate)]</property>
+			<property name="FanartCode">$INFO[Weather.Data(Daily.$PARAM[item_index].FanartCode)]</property>
+			<icon>$VAR[WeatherOutlookIconPrefixVar]$INFO[Weather.Data(Daily.$PARAM[item_index].FanartCode)]$VAR[WeatherOutlookIconPostfixVar]</icon>
+			<onclick>noop</onclick>
+			<visible>!String.IsEmpty(Weather.Data(Daily.IsFetched)) + !String.IsEmpty(Weather.Data(Daily.$PARAM[item_index].Outlook))</visible>
+		</item>
+	</include>
+	<include name="WeatherDayItem">
+		<item>
+			<label>$INFO[Weather.Data(Day$PARAM[item_index].Title)]</label>
+			<label2>[COLOR blue]$INFO[Weather.Data(Day$PARAM[item_index].LowTemp)][/COLOR] • [COLOR red]$INFO[Weather.Data(Day$PARAM[item_index].HighTemp)][/COLOR]</label2>
+			<property name="LongDay"></property>
+			<property name="TempDay"></property>
+			<property name="Cloudiness"></property>
+			<property name="Outlook"></property>
+			<property name="ShortDate"></property>
+			<property name="FanartCode">$INFO[Weather.Data(Day$PARAM[item_index].FanartCode)]</property>
+			<icon>$VAR[WeatherOutlookIconPrefixVar]$INFO[Weather.Data(Day$PARAM[item_index].FanartCode)]$VAR[WeatherOutlookIconPostfixVar]</icon>
+			<onclick>noop</onclick>
+			<visible>String.IsEmpty(Weather.Data(Daily.IsFetched)) + !String.IsEmpty(Weather.Data(Day$PARAM[item_index].Outlook))</visible>
+		</item>
+	</include>
+	<include name="WeatherMapItem">
+		<control type="group" id="700$PARAM[item_id]">
+			<height>1110</height>
+			<visible>Weather.IsFetched + !String.IsEmpty(Weather.Data(Map.$PARAM[item_id].Area)) + !String.IsEmpty(Weather.Data(Map.IsFetched))</visible>
+			<centerleft>50%</centerleft>
+			<width>1920</width>
+			<control type="button" id="700$PARAM[item_id]0">
+				<left>50</left>
+				<top>100</top>
+				<width>1820</width>
+				<height>920</height>
+				<onup>$PARAM[onup_id]</onup>
+				<ondown>$PARAM[ondown_id]</ondown>
+			</control>
+			<control type="image" id="700$PARAM[item_id]1">
+				<left>50</left>
+				<top>100</top>
+				<width>1820</width>
+				<height>920</height>
+				<texture border="21">$VAR[ThemeBtnNoFocusPathVar]</texture>
+				<bordersize>20</bordersize>
+			</control>
+			<control type="image" id="700$PARAM[item_id]2">
+				<left>120</left>
+				<top>160</top>
+				<width>1680</width>
+				<height>800</height>
+				<texture>$INFO[Weather.Data(Map.$PARAM[item_id].Area)]</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="image" id="700$PARAM[item_id]3">
+				<left>120</left>
+				<top>160</top>
+				<width>1680</width>
+				<height>800</height>
+				<texture>$INFO[Weather.Data(Map.$PARAM[item_id].Layer)]</texture>
+				<aspectratio>scale</aspectratio>
+				<colordiffuse>B0FFFFFF</colordiffuse>
+			</control>
+			<control type="image" id="700$PARAM[item_id]4">
+				<left>1000</left>
+				<top>858</top>
+				<width>340</width>
+				<height>100</height>
+				<texture border="21">$VAR[ThemeBtnNoFocusPathVar]</texture>
+			</control>
+			<control type="image" id="700$PARAM[item_id]5">
+				<left>1340</left>
+				<top>880</top>
+				<width>350</width>
+				<height>55</height>
+				<texture>$INFO[Weather.Data(Map.$PARAM[item_id].Legend)]</texture>
+			</control>
+		</control>
+		<control type="label" id="700$PARAM[item_id]9">
+			<left>1000</left>
+			<top>0</top>
+			<width>340</width>
+			<height>100</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<animation effect="slide" end="0,-92" time="0" condition="true">Conditional</animation>
+			<include>ThemeFont30_title</include>
+			<label>$INFO[Weather.Data(Map.$PARAM[item_id].Heading)]</label>
+			<visible>Weather.IsFetched + !String.IsEmpty(Weather.Data(Map.$PARAM[item_id].Area)) + !String.IsEmpty(Weather.Data(Map.IsFetched))</visible>
+		</control>
+	</include>
+	<include name="WidgetListCommon">
+		<scrolltime tween="cubic" easing="out">500</scrolltime>
+		<orientation>horizontal</orientation>
+		<onleft>9000</onleft>
+		<onright>noop</onright>
+		<onunfocus>SetProperty(listposition,$INFO[Container($PARAM[list_id]).Position],home)</onunfocus>
+		<onfocus>Control.Move($PARAM[list_id],-$INFO[Container($PARAM[list_id]).Position])</onfocus>
+		<onfocus>Control.Move($PARAM[list_id],$INFO[Window(home).Property(listposition)])</onfocus>
+		<onback condition="!Container($PARAM[list_id]).Position(0)">SetFocus($PARAM[list_id],0,absolute)</onback>
+		<onback condition="Container($PARAM[list_id]).Position(0)">9000</onback>
+		<preloaditems>2</preloaditems>
+	</include>
+	<!-- Indicador de carga tematizado para cada estilo de escritorio.
+	     Se centra en el grupo que lo contiene. size: tamano del indicador; xpwidth: ancho de la barra de XP;
+	     plate: tamano de la placa. -->
+	<include name="BusyIndicator">
+		<param name="size">112</param>
+		<param name="xpwidth">136</param>
+		<param name="plate">160</param>
+		<definition>
+			<include condition="$EXP[theme_xp] | $EXP[theme_win7] | $EXP[theme_win10] | $EXP[theme_win11] | $EXP[theme_linux]" content="BusyIndicatorPlate">
+				<param name="plate" value="$PARAM[plate]"/>
+			</include>
+			<include condition="$EXP[theme_mac]" content="BusyIndicatorMac">
+				<param name="plate" value="$PARAM[plate]"/>
+				<param name="size" value="$PARAM[size]"/>
+			</include>
+			<include condition="$EXP[theme_95]" content="BusyIndicator95"/>
+			<include condition="$EXP[theme_xp]" content="BusyIndicatorXp">
+				<param name="xpwidth" value="$PARAM[xpwidth]"/>
+			</include>
+			<include condition="$EXP[theme_win7]" content="BusyIndicatorWin7">
+				<param name="size" value="$PARAM[size]"/>
+			</include>
+			<include condition="$EXP[theme_win10]" content="BusyIndicatorWin10">
+				<param name="size" value="$PARAM[size]"/>
+			</include>
+			<include condition="$EXP[theme_win11]" content="BusyIndicatorWin11">
+				<param name="size" value="$PARAM[size]"/>
+			</include>
+			<include condition="$EXP[theme_linux]" content="BusyIndicatorLinux">
+				<param name="size" value="$PARAM[size]"/>
+			</include>
+		</definition>
+	</include>
+	<include name="BusyListSpinner">
+		<param name="posy">160</param>
+		<param name="visible">true</param>
+		<param name="fila">true</param>
+		<definition>
+			<control type="group" id="$PARAM[list_id]599">
+				<height>160</height>
+				<left>180</left>
+				<visible>Container($PARAM[list_id]).IsUpdating + !Integer.IsGreater(Container($PARAM[list_id]).NumItems,0)</visible>
+				<visible>$PARAM[visible]</visible>
+				<visible>$PARAM[fila]</visible>
+				<control type="group">
+					<top>$PARAM[posy]</top>
+					<width>100</width>
+					<height>100</height>
+					<include content="BusyIndicator">
+						<param name="size" value="80" />
+						<param name="xpwidth" value="110" />
+						<param name="plate" value="120" />
+					</include>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetScrollbar">
+		<control type="group">
+			<right>0</right>
+			<top>80</top>
+			<bottom>80</bottom>
+			<width>60</width>
+			<control type="scrollbar" id="$PARAM[scrollbar_id]">
+				<right>0</right>
+				<top>0</top>
+				<bottom>0</bottom>
+				<width>13</width>
+				<onleft>50</onleft>
+				<onright>50</onright>
+				<orientation>vertical</orientation>
+				<include condition="$EXP[theme_95]">ScrollbarBg_95</include>
+				<texturesliderbackground />
+				<hitrect x="0" y="0" w="60" h="100%" />
+				<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+				<animation effect="slide" end="6,0" time="300" tween="sine" easing="inout" condition="!Control.HasFocus($PARAM[scrollbar_id]) + !$EXP[theme_95]">conditional</animation>
+			</control>
+		</control>
+	</include>
+	<!-- Fondo dinamico para la etiqueta del icono de escritorio, ajustado al ancho del texto.
+	     En temas clasicos aplica bloque de seleccion; en Manzana estilo pastilla. -->
+	<include name="DeskLabelBg">
+		<param name="dots">true</param>
+		<definition>
+			<include condition="$EXP[theme_95] | $EXP[theme_xp]" content="DeskLabelBg95">
+				<param name="id" value="$PARAM[id]"/>
+				<param name="x95" value="$PARAM[x95]"/>
+				<param name="w95" value="$PARAM[w95]"/>
+				<param name="fill95" value="$PARAM[fill95]"/>
+				<param name="dots" value="$PARAM[dots]"/>
+			</include>
+			<include condition="$EXP[theme_mac]" content="DeskLabelBgMac">
+				<param name="id" value="$PARAM[id]"/>
+				<param name="xmac" value="$PARAM[xmac]"/>
+				<param name="wmac" value="$PARAM[wmac]"/>
+				<param name="fillmac" value="$PARAM[fillmac]"/>
+			</include>
+		</definition>
+	</include>
+	<include name="DeskLabelBgAll">
+		<param name="dots">true</param>
+		<definition>
+			<include content="DeskLabelBg"><param name="id" value="movies"/><param name="x95" value="54"/><param name="w95" value="123"/><param name="xmac" value="43"/><param name="wmac" value="144"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="tvshows"/><param name="x95" value="71"/><param name="w95" value="88"/><param name="xmac" value="61"/><param name="wmac" value="109"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="music"/><param name="x95" value="65"/><param name="w95" value="101"/><param name="xmac" value="54"/><param name="wmac" value="122"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="video"/><param name="x95" value="67"/><param name="w95" value="96"/><param name="xmac" value="57"/><param name="wmac" value="117"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="weather"/><param name="x95" value="23"/><param name="w95" value="184"/><param name="xmac" value="15"/><param name="wmac" value="201"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="addons"/><param name="x95" value="57"/><param name="w95" value="117"/><param name="xmac" value="44"/><param name="wmac" value="142"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="favorites"/><param name="x95" value="51"/><param name="w95" value="129"/><param name="xmac" value="40"/><param name="wmac" value="150"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="disc"/><param name="x95" value="2"/><param name="w95" value="226"/><param name="xmac" value="-8"/><param name="wmac" value="247"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="musicvideos"/><param name="x95" value="45"/><param name="w95" value="141"/><param name="xmac" value="34"/><param name="wmac" value="163"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="livetv"/><param name="x95" value="94"/><param name="w95" value="42"/><param name="xmac" value="83"/><param name="wmac" value="64"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="radio"/><param name="x95" value="74"/><param name="w95" value="83"/><param name="xmac" value="65"/><param name="wmac" value="101"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="games"/><param name="x95" value="67"/><param name="w95" value="96"/><param name="xmac" value="53"/><param name="wmac" value="124"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+			<include content="DeskLabelBg"><param name="id" value="pictures"/><param name="x95" value="45"/><param name="w95" value="140"/><param name="xmac" value="37"/><param name="wmac" value="156"/><param name="fill95" value="$PARAM[fill95]"/><param name="fillmac" value="$PARAM[fillmac]"/><param name="dots" value="$PARAM[dots]"/></include>
+		</definition>
+	</include>
+</includes>

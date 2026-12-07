@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="View_504_MediaList">
+		<param name="bottom_offset">list_bottom_offset</param>
+		<definition>
+			<control type="group">
+				<include>OpenClose_Right</include>
+				<visible>Control.IsVisible(504)</visible>
+				<include>Visible_Right</include>
+				<include content="ViewSurface">
+					<param name="left" value="594" />
+					<param name="right" value="0" />
+				</include>
+				<control type="list" id="504">
+					<visible>$EXP[videoasset_true]</visible>
+					<left>594</left>
+					<top>list_top_offset</top>
+					<bottom>$PARAM[bottom_offset]</bottom>
+					<right>0</right>
+					<scrolltime tween="cubic" easing="out">500</scrolltime>
+					<orientation>vertical</orientation>
+					<pagecontrol>531</pagecontrol>
+					<onleft condition="!String.IsEmpty(Container.PluginName) + Window.IsVisible(videos)">9900</onleft>
+					<onleft condition="String.IsEmpty(Container.PluginName) | !Window.IsVisible(videos)">9000</onleft>
+					<onright>531</onright>
+					<onup>504</onup>
+					<ondown>504</ondown>
+					<viewtype label="$LOCALIZE[31108]">list</viewtype>
+					<focusedlayout height="100" condition="$EXP[videoasset_true]">
+					<control type="image">
+							<left>0</left>
+							<right>0</right>
+							<bottom>0</bottom>
+							<texture border="8" colordiffuse="$VAR[ThemeListFocusTintVar]">$VAR[ThemeViewFocusPathVar]</texture>
+							<visible>Control.HasFocus(504)</visible>
+							<visible>!Skin.HasSetting(mac_theme)</visible>
+					</control>
+					<control type="image">
+							<left>32</left>
+							<right>12</right>
+							<bottom>0</bottom>
+							<texture border="8" colordiffuse="$VAR[ThemeListFocusTintVar]">$VAR[ThemeViewFocusPathVar]</texture>
+							<visible>Control.HasFocus(504)</visible>
+							<visible>Skin.HasSetting(mac_theme) + !$EXP[mac_addons_dark]</visible>
+					</control>
+					<control type="image">
+							<left>32</left>
+							<right>56</right>
+							<top>4</top>
+							<bottom>4</bottom>
+							<texture border="22">windows/mac-glass-focus-r.png</texture>
+							<visible>Control.HasFocus(504)</visible>
+							<visible>$EXP[mac_addons_dark]</visible>
+					</control>
+						<include content="ListFocusPill">
+							<param name="visible" value="Control.HasFocus(504)" />
+						</include>
+						<control type="image">
+							<left>35</left>
+							<top>17</top>
+							<width>32</width>
+							<height>32</height>
+							<texture>$VAR[ListWatchedIconVar]</texture>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>10</top>
+							<height>50</height>
+							<right>40</right>
+							<aligny>center</aligny>
+							<label>$VAR[ListLabelVar]</label>
+							<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>10</top>
+							<height>50</height>
+							<right>40</right>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Duration]</label>
+							<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+						<control type="label" id="50401">
+							<left>105</left>
+							<right>40</right>
+							<top>53</top>
+							<height>30</height>
+							<include>ThemeFont12</include>
+							<aligny>top</aligny>
+							<label>$VAR[MediaVideoPropVar]$VAR[MediaAudioPropVar, | ]</label>
+							<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<right>40</right>
+							<top>53</top>
+							<height>30</height>
+							<include>ThemeFont12</include>
+							<aligny>top</aligny>
+							<align>right</align>
+							<label>$VAR[ListLabel2Var]</label>
+							<textcolor>$VAR[ThemeListFocusedTextHexVar]</textcolor>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+					</focusedlayout>
+					<itemlayout height="100" condition="$EXP[videoasset_true]">
+					<control type="image">
+							<left>35</left>
+							<top>17</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="$VAR[ThemeListWatchedTintVar]">$VAR[ListWatchedIconVar]</texture>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>10</top>
+							<height>50</height>
+							<right>40</right>
+							<aligny>center</aligny>
+							<label>$VAR[ListLabelVar]</label>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<top>10</top>
+							<height>50</height>
+							<right>40</right>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Duration]</label>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<right>40</right>
+							<top>53</top>
+							<height>30</height>
+							<include>ThemeFont12</include>
+							<aligny>top</aligny>
+							<label>$VAR[MediaVideoPropVar]$VAR[MediaAudioPropVar, | ]</label>
+							<textcolor>white</textcolor>
+						</control>
+						<control type="label">
+							<left>105</left>
+							<right>40</right>
+							<top>53</top>
+							<height>30</height>
+							<include>ThemeFont12</include>
+							<aligny>top</aligny>
+							<align>right</align>
+							<label>$VAR[ListLabel2Var]</label>
+							<shadowcolor>$VAR[ThemeLabelShadowVar]</shadowcolor>
+						</control>
+					</itemlayout>
+				</control>
+			</control>
+		</definition>
+	</include>
+</includes>

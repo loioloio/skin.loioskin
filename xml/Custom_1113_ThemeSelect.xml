@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1113">
+	<!-- Selector de tema en cuadricula 4+4. Precedencia: manzana -> linux -> win11 -> win10 -> win7 -> xp -> 95.
+	     Las baldosas usan capas de imagen independientes para soportar resolucion dinamica en $VAR. -->
+	<defaultcontrol>9941</defaultcontrol>
+	<!-- Foco inicial condicionado a la precedencia de temas. -->
+	<onload condition="Skin.HasSetting(xp_theme)">SetFocus(9942)</onload>
+	<onload condition="Skin.HasSetting(win7_theme)">SetFocus(9943)</onload>
+	<onload condition="Skin.HasSetting(win10_theme)">SetFocus(9944)</onload>
+	<onload condition="Skin.HasSetting(win11_theme)">SetFocus(9945)</onload>
+	<onload condition="Skin.HasSetting(linux_theme)">SetFocus(9946)</onload>
+	<onload condition="Skin.HasSetting(mac_theme)">SetFocus(9947)</onload>
+	<include>Animation_DialogPopupOpenClose</include>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>880</width>
+			<height>620</height>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="880" />
+				<param name="height" value="620" />
+				<param name="header_label" value="Tema" />
+				<param name="header_id" value="2" />
+			</include>
+			<!-- Baldosa 95 -->
+			<control type="image">
+				<left>66</left>
+				<top>100</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileNoFoVar]</texture>
+			</control>
+			<control type="image">
+				<left>66</left>
+				<top>100</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileFoVar]</texture>
+				<visible>Control.HasFocus(9941)</visible>
+			</control>
+			<control type="image">
+				<left>123</left>
+				<top>130</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/win95-flag.png</texture>
+			</control>
+			<control type="label">
+				<left>70</left>
+				<top>208</top>
+				<width>170</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeTileTextHexVar]</textcolor>
+				<label> 95</label>
+			</control>
+			<control type="image">
+				<left>188</left>
+				<top>112</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/select-check.png</texture>
+				<visible>$EXP[theme_95] + !$EXP[theme_mac]</visible>
+			</control>
+			<!-- Baldosa XP -->
+			<control type="image">
+				<left>256</left>
+				<top>100</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileNoFoVar]</texture>
+			</control>
+			<control type="image">
+				<left>256</left>
+				<top>100</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileFoVar]</texture>
+				<visible>Control.HasFocus(9942)</visible>
+			</control>
+			<control type="image">
+				<left>313</left>
+				<top>130</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/xp-flag.png</texture>
+			</control>
+			<control type="label">
+				<left>260</left>
+				<top>208</top>
+				<width>170</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeTileTextHexVar]</textcolor>
+				<label>XP</label>
+			</control>
+			<control type="image">
+				<left>378</left>
+				<top>112</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/select-check.png</texture>
+				<visible>$EXP[theme_xp] + !$EXP[theme_mac]</visible>
+			</control>
+			<!-- Baldosa 7 -->
+			<control type="image">
+				<left>446</left>
+				<top>100</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileNoFoVar]</texture>
+			</control>
+			<control type="image">
+				<left>446</left>
+				<top>100</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileFoVar]</texture>
+				<visible>Control.HasFocus(9943)</visible>
+			</control>
+			<control type="image">
+				<left>503</left>
+				<top>130</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/win7-start-orb.png</texture>
+			</control>
+			<control type="label">
+				<left>450</left>
+				<top>208</top>
+				<width>170</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeTileTextHexVar]</textcolor>
+				<label> 7</label>
+			</control>
+			<control type="image">
+				<left>568</left>
+				<top>112</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/select-check.png</texture>
+				<visible>$EXP[theme_win7] + !$EXP[theme_mac]</visible>
+			</control>
+			<!-- Baldosa 10 -->
+			<control type="image">
+				<left>636</left>
+				<top>100</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileNoFoVar]</texture>
+			</control>
+			<control type="image">
+				<left>636</left>
+				<top>100</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileFoVar]</texture>
+				<visible>Control.HasFocus(9944)</visible>
+			</control>
+			<control type="image">
+				<left>693</left>
+				<top>130</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/win10-tilted.png</texture>
+			</control>
+			<control type="label">
+				<left>640</left>
+				<top>208</top>
+				<width>170</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeTileTextHexVar]</textcolor>
+				<label> 10</label>
+			</control>
+			<control type="image">
+				<left>758</left>
+				<top>112</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/select-check.png</texture>
+				<visible>$EXP[theme_win10] + !$EXP[theme_mac]</visible>
+			</control>
+			<!-- Baldosa 11 -->
+			<control type="image">
+				<left>66</left>
+				<top>300</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileNoFoVar]</texture>
+			</control>
+			<control type="image">
+				<left>66</left>
+				<top>300</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileFoVar]</texture>
+				<visible>Control.HasFocus(9945)</visible>
+			</control>
+			<control type="image">
+				<left>123</left>
+				<top>330</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/win11-start-orb.png</texture>
+			</control>
+			<control type="label">
+				<left>70</left>
+				<top>408</top>
+				<width>170</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeTileTextHexVar]</textcolor>
+				<label> 11</label>
+			</control>
+			<control type="image">
+				<left>188</left>
+				<top>312</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/select-check.png</texture>
+				<visible>$EXP[theme_win11] + !$EXP[theme_mac]</visible>
+			</control>
+			<!-- Baldosa Linux -->
+			<control type="image">
+				<left>256</left>
+				<top>300</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileNoFoVar]</texture>
+			</control>
+			<control type="image">
+				<left>256</left>
+				<top>300</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileFoVar]</texture>
+				<visible>Control.HasFocus(9946)</visible>
+			</control>
+			<control type="image">
+				<left>313</left>
+				<top>330</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/linux-start-orb.png</texture>
+			</control>
+			<control type="label">
+				<left>260</left>
+				<top>408</top>
+				<width>170</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeTileTextHexVar]</textcolor>
+				<label>Linux</label>
+			</control>
+			<control type="image">
+				<left>378</left>
+				<top>312</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/select-check.png</texture>
+				<visible>$EXP[theme_linux] + !$EXP[theme_mac]</visible>
+			</control>
+			<!-- Baldosa Manzana -->
+			<control type="image">
+				<left>446</left>
+				<top>300</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileNoFoVar]</texture>
+			</control>
+			<control type="image">
+				<left>446</left>
+				<top>300</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileFoVar]</texture>
+				<visible>Control.HasFocus(9947)</visible>
+			</control>
+			<control type="image">
+				<left>503</left>
+				<top>330</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>$VAR[MacStartOrbVar]</texture>
+			</control>
+			<control type="label">
+				<left>450</left>
+				<top>408</top>
+				<width>170</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeTileTextHexVar]</textcolor>
+				<label>Manzana</label>
+			</control>
+			<control type="image">
+				<left>568</left>
+				<top>312</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/select-check.png</texture>
+				<visible>$EXP[theme_mac]</visible>
+			</control>
+			<!-- Baldosa Estuary -->
+			<control type="image">
+				<left>636</left>
+				<top>300</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileNoFoVar]</texture>
+			</control>
+			<control type="image">
+				<left>636</left>
+				<top>300</top>
+				<width>178</width>
+				<height>188</height>
+				<texture border="20">$VAR[ThemeTileFoVar]</texture>
+				<visible>Control.HasFocus(9949)</visible>
+			</control>
+			<control type="image">
+				<left>693</left>
+				<top>330</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/win95-kodi.png</texture>
+			</control>
+			<control type="label">
+				<left>640</left>
+				<top>408</top>
+				<width>170</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeTileTextHexVar]</textcolor>
+				<label>Estuary</label>
+			</control>
+			<control type="button" id="9941">
+				<left>70</left>
+				<top>104</top>
+				<width>170</width>
+				<height>180</height>
+				<texturefocus />
+				<texturenofocus />
+				<!-- Sin sonidos, la cadena de siempre: arrancar Python añade unos 150 ms al cambio.
+				     Con sonidos, el script cambia el tema y suena tras recargar (ReloadSkin corta cualquier sonido anterior).
+				     El selector se cierra ya para que un script lento
+				     no admita un segundo clic. -->
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(xp_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win7_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win10_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win11_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(linux_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(mac_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">ReloadSkin()</onclick>
+				<onclick condition="Skin.HasSetting(sonidos_tema)">RunScript(special://skin/scripts/cambiar_tema.py,95)</onclick>
+				<onclick>Dialog.Close(1113)</onclick>
+				<onback>Dialog.Close(1113)</onback>
+				<onup>9940</onup>
+				<ondown>9945</ondown>
+				<onleft>9944</onleft>
+				<onright>9942</onright>
+			</control>
+			<control type="button" id="9942">
+				<left>260</left>
+				<top>104</top>
+				<width>170</width>
+				<height>180</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(xp_theme,true)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win7_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win10_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win11_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(linux_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(mac_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">ReloadSkin()</onclick>
+				<onclick condition="Skin.HasSetting(sonidos_tema)">RunScript(special://skin/scripts/cambiar_tema.py,xp)</onclick>
+				<onclick>Dialog.Close(1113)</onclick>
+				<onback>Dialog.Close(1113)</onback>
+				<onup>9940</onup>
+				<ondown>9946</ondown>
+				<onleft>9941</onleft>
+				<onright>9943</onright>
+			</control>
+			<control type="button" id="9943">
+				<left>450</left>
+				<top>104</top>
+				<width>170</width>
+				<height>180</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(xp_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win7_theme,true)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win10_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win11_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(linux_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(mac_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">ReloadSkin()</onclick>
+				<onclick condition="Skin.HasSetting(sonidos_tema)">RunScript(special://skin/scripts/cambiar_tema.py,win7)</onclick>
+				<onclick>Dialog.Close(1113)</onclick>
+				<onback>Dialog.Close(1113)</onback>
+				<onup>9940</onup>
+				<ondown>9947</ondown>
+				<onleft>9942</onleft>
+				<onright>9944</onright>
+			</control>
+			<control type="button" id="9944">
+				<left>640</left>
+				<top>104</top>
+				<width>170</width>
+				<height>180</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(xp_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win7_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win10_theme,true)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win11_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(linux_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(mac_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">ReloadSkin()</onclick>
+				<onclick condition="Skin.HasSetting(sonidos_tema)">RunScript(special://skin/scripts/cambiar_tema.py,win10)</onclick>
+				<onclick>Dialog.Close(1113)</onclick>
+				<onback>Dialog.Close(1113)</onback>
+				<onup>9940</onup>
+				<ondown>9949</ondown>
+				<onleft>9943</onleft>
+				<onright>9941</onright>
+			</control>
+			<control type="button" id="9945">
+				<left>70</left>
+				<top>304</top>
+				<width>170</width>
+				<height>180</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick>RunScript(special://skin/scripts/variante_tema.py,win11)</onclick>
+				<onback>Dialog.Close(1113)</onback>
+				<onup>9941</onup>
+				<ondown>9948</ondown>
+				<onleft>9949</onleft>
+				<onright>9946</onright>
+			</control>
+			<control type="button" id="9946">
+				<left>260</left>
+				<top>304</top>
+				<width>170</width>
+				<height>180</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(xp_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win7_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win10_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(win11_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(linux_theme,true)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">Skin.SetBool(mac_theme,false)</onclick>
+				<onclick condition="!Skin.HasSetting(sonidos_tema)">ReloadSkin()</onclick>
+				<onclick condition="Skin.HasSetting(sonidos_tema)">RunScript(special://skin/scripts/cambiar_tema.py,linux)</onclick>
+				<onclick>Dialog.Close(1113)</onclick>
+				<onback>Dialog.Close(1113)</onback>
+				<onup>9942</onup>
+				<ondown>9948</ondown>
+				<onleft>9945</onleft>
+				<onright>9947</onright>
+			</control>
+			<control type="button" id="9947">
+				<left>450</left>
+				<top>304</top>
+				<width>170</width>
+				<height>180</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick>RunScript(special://skin/scripts/variante_tema.py,mac)</onclick>
+				<onback>Dialog.Close(1113)</onback>
+				<onup>9943</onup>
+				<ondown>9940</ondown>
+				<onleft>9946</onleft>
+				<onright>9949</onright>
+			</control>
+			<control type="button" id="9949">
+				<left>640</left>
+				<top>304</top>
+				<width>170</width>
+				<height>180</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick>Dialog.Close(1113,true)</onclick>
+				<onclick>RunScript(special://skin/scripts/cambiar_skin.py)</onclick>
+				<onback>Dialog.Close(1113)</onback>
+				<onup>9944</onup>
+				<ondown>9940</ondown>
+				<onleft>9947</onleft>
+				<onright>9945</onright>
+			</control>
+			<!-- Cierra el selector antes de abrir ajustes o lanzar un script, para no bloquear la acción. -->
+			<control type="group">
+				<include content="PadButton">
+					<param name="id" value="9948" />
+					<param name="label" value="Ajustes de la skin" />
+					<param name="font" value="ThemeFont25_title" />
+					<param name="width" value="368" />
+					<param name="height" value="64" />
+					<param name="left" value="66" />
+					<param name="top" value="512" />
+					<param name="onclick" value="Dialog.Close(1113,true)" />
+					<param name="onclick_2" value="ActivateWindow(skinsettings)" />
+					<param name="onup" value="9945" />
+					<param name="ondown" value="9941" />
+					<param name="onleft" value="9940" />
+					<param name="onright" value="9940" />
+				</include>
+			</control>
+			<control type="group">
+				<include content="PadButton">
+					<param name="id" value="9940" />
+					<param name="label" value="$LOCALIZE[20177]" />
+					<param name="font" value="ThemeFont25_title" />
+					<param name="shape" value="$VAR[ThemeDlgBtnPrimaryShapeVar]" />
+					<param name="face" value="$VAR[ThemeDoneFaceHexVar]" />
+					<param name="textcolor" value="$VAR[ThemeDoneTextHexVar]" />
+					<param name="width" value="368" />
+					<param name="height" value="64" />
+					<param name="left" value="446" />
+					<param name="top" value="512" />
+					<param name="onclick" value="Dialog.Close(1113)" />
+					<param name="onup" value="9949" />
+					<param name="ondown" value="9941" />
+					<param name="onleft" value="9948" />
+					<param name="onright" value="9948" />
+				</include>
+			</control>
+		</control>
+	</controls>
+</window>

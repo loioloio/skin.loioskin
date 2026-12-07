@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>9000</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include>DefaultBackground</include>
+		<control type="multiimage">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
+			<animation effect="fade" start="0" end="100" time="400" reversible="true" condition="!Window.Previous(SettingsCategory.xml)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" reversible="true" condition="!Window.Next(SettingsCategory.xml)">WindowClose</animation>
+			<animation effect="fade" time="400">VisibleChange</animation>
+			<imagepath background="true" colordiffuse="35FFFFFF">$INFO[Skin.String(HomeFanart.path)]settings$INFO[Skin.String(HomeFanart.ext)]</imagepath>
+			<visible>!Player.HasMedia + !String.IsEmpty(Skin.String(HomeFanart.path))</visible>
+		</control>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<width>1600</width>
+			<top>0</top>
+			<bottom>0</bottom>
+			<include>OpenClose_Right</include>
+			<control type="label">
+				<left>0</left>
+				<right>0</right>
+				<top>420</top>
+				<height>400</height>
+				<label>$LOCALIZE[5]</label>
+				<align>center</align>
+				<include>ThemeFont37</include>
+				<textcolor>$VAR[ThemeTopBarTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeTopBarShadowVar]</shadowcolor>
+			</control>
+			<control type="panel" id="9000">
+				<!-- 5 px de margen a cada lado: las casillas se dibujan 5 px mas anchas que su celda y el panel recortaba el borde exterior de las de los extremos -->
+				<left>-5</left>
+				<width>1610</width>
+				<top>120</top>
+				<height>300</height>
+				<onup>Control.SetFocus(9001,$INFO[Container(9000).Position],absolute)</onup>
+				<onup>Down</onup>
+				<ondown>Control.SetFocus(9001,$INFO[Container(9000).Position],absolute)</ondown>
+				<include>SettingsPanel</include>
+				<content>
+					<item>
+						<label>$LOCALIZE[10003]</label>
+						<onclick>ActivateWindow(filemanager)</onclick>
+						<icon>icons/settings/filemanager.png</icon>
+						<property name="xpicon">icons/xp-settings/filemanager.png</property>
+						<property name="win7icon">icons/win7-settings/filemanager.png</property>
+						<property name="win10icon">icons/win10-settings/filemanager.png</property>
+						<property name="win11icon">icons/win11-settings/filemanager.png</property>
+						<property name="linuxicon">icons/linux-settings/filemanager.png</property>
+						<property name="macicon">icons/mac-settings/filemanager.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[24001]</label>
+						<onclick>ActivateWindow(addonbrowser)</onclick>
+						<icon>icons/settings/addons.png</icon>
+						<property name="xpicon">icons/xp-settings/addons.png</property>
+						<property name="win7icon">icons/win7-settings/addons.png</property>
+						<property name="win10icon">icons/win10-settings/addons.png</property>
+						<property name="win11icon">icons/win11-settings/addons.png</property>
+						<property name="linuxicon">icons/linux-settings/addons.png</property>
+						<property name="macicon">icons/mac-settings/addons.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[138]</label>
+						<onclick>ActivateWindow(systeminfo)</onclick>
+						<icon>icons/settings/sysinfo.png</icon>
+						<property name="xpicon">icons/xp-settings/sysinfo.png</property>
+						<property name="win7icon">icons/win7-settings/sysinfo.png</property>
+						<property name="win10icon">icons/win10-settings/sysinfo.png</property>
+						<property name="win11icon">icons/win11-settings/sysinfo.png</property>
+						<property name="linuxicon">icons/linux-settings/sysinfo.png</property>
+						<property name="macicon">icons/mac-settings/sysinfo.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[31067]</label>
+						<onclick>ActivateWindow(eventlog)</onclick>
+						<icon>icons/settings/eventlog.png</icon>
+						<property name="xpicon">icons/xp-settings/eventlog.png</property>
+						<property name="win7icon">icons/win7-settings/eventlog.png</property>
+						<property name="win10icon">icons/win10-settings/eventlog.png</property>
+						<property name="win11icon">icons/win11-settings/eventlog.png</property>
+						<property name="linuxicon">icons/linux-settings/eventlog.png</property>
+						<property name="macicon">icons/mac-settings/eventlog.png</property>
+					</item>
+				</content>
+			</control>
+			<control type="panel" id="9001">
+				<left>-5</left>
+				<right>-5</right>
+				<top>470</top>
+				<bottom>0</bottom>
+				<onup>Control.SetFocus(9000,$INFO[Container(9001).Position],absolute)</onup>
+				<ondown>Up</ondown>
+				<ondown>Control.SetFocus(9000,$INFO[Container(9001).Position],absolute)</ondown>
+				<include>SettingsPanel</include>
+				<content>
+					<item>
+						<label>$LOCALIZE[14200]</label>
+						<onclick>ActivateWindow(PlayerSettings)</onclick>
+						<icon>icons/settings/player.png</icon>
+						<property name="xpicon">icons/xp-settings/player.png</property>
+						<property name="win7icon">icons/win7-settings/player.png</property>
+						<property name="win10icon">icons/win10-settings/player.png</property>
+						<property name="win11icon">icons/win11-settings/player.png</property>
+						<property name="linuxicon">icons/linux-settings/player.png</property>
+						<property name="macicon">icons/mac-settings/player.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[14211]</label>
+						<onclick>ActivateWindow(MediaSettings)</onclick>
+						<icon>icons/settings/media.png</icon>
+						<property name="xpicon">icons/xp-settings/media.png</property>
+						<property name="win7icon">icons/win7-settings/media.png</property>
+						<property name="win10icon">icons/win10-settings/media.png</property>
+						<property name="win11icon">icons/win11-settings/media.png</property>
+						<property name="linuxicon">icons/linux-settings/media.png</property>
+						<property name="macicon">icons/mac-settings/media.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[14204]</label>
+						<onclick>ActivateWindow(PVRSettings)</onclick>
+						<icon>icons/settings/livetv.png</icon>
+						<property name="xpicon">icons/xp-settings/livetv.png</property>
+						<property name="win7icon">icons/win7-settings/livetv.png</property>
+						<property name="win10icon">icons/win10-settings/livetv.png</property>
+						<property name="win11icon">icons/win11-settings/livetv.png</property>
+						<property name="linuxicon">icons/linux-settings/livetv.png</property>
+						<property name="macicon">icons/mac-settings/livetv.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[14036]</label>
+						<onclick>ActivateWindow(ServiceSettings)</onclick>
+						<icon>icons/settings/network.png</icon>
+						<property name="xpicon">icons/xp-settings/network.png</property>
+						<property name="win7icon">icons/win7-settings/network.png</property>
+						<property name="win10icon">icons/win10-settings/network.png</property>
+						<property name="win11icon">icons/win11-settings/network.png</property>
+						<property name="linuxicon">icons/linux-settings/network.png</property>
+						<property name="macicon">icons/mac-settings/network.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[15016]</label>
+						<visible>System.GetBool(gamesgeneral.enable)</visible>
+						<onclick>ActivateWindow(GameSettings)</onclick>
+						<icon>icons/settings/games.png</icon>
+						<property name="xpicon">icons/xp-settings/games.png</property>
+						<property name="win7icon">icons/win7-settings/games.png</property>
+						<property name="win10icon">icons/win10-settings/games.png</property>
+						<property name="win11icon">icons/win11-settings/games.png</property>
+						<property name="linuxicon">icons/linux-settings/games.png</property>
+						<property name="macicon">icons/mac-settings/games.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[14206]</label>
+						<onclick>ActivateWindow(InterfaceSettings)</onclick>
+						<icon>icons/settings/interface.png</icon>
+						<property name="xpicon">icons/xp-settings/interface.png</property>
+						<property name="win7icon">icons/win7-settings/interface.png</property>
+						<property name="win10icon">icons/win10-settings/interface.png</property>
+						<property name="win11icon">icons/win11-settings/interface.png</property>
+						<property name="linuxicon">icons/linux-settings/interface.png</property>
+						<property name="macicon">icons/mac-settings/interface.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[13200]</label>
+						<onclick>ActivateWindow(Profiles)</onclick>
+						<icon>icons/settings/profiles.png</icon>
+						<property name="xpicon">icons/xp-settings/profiles.png</property>
+						<property name="win7icon">icons/win7-settings/profiles.png</property>
+						<property name="win10icon">icons/win10-settings/profiles.png</property>
+						<property name="win11icon">icons/win11-settings/profiles.png</property>
+						<property name="linuxicon">icons/linux-settings/profiles.png</property>
+						<property name="macicon">icons/mac-settings/profiles.png</property>
+					</item>
+					<item>
+						<label>$LOCALIZE[13000]</label>
+						<onclick>ActivateWindow(SystemSettings)</onclick>
+						<icon>icons/settings/system.png</icon>
+						<property name="xpicon">icons/xp-settings/system.png</property>
+						<property name="win7icon">icons/win7-settings/system.png</property>
+						<property name="win10icon">icons/win10-settings/system.png</property>
+						<property name="win11icon">icons/win11-settings/system.png</property>
+						<property name="linuxicon">icons/linux-settings/system.png</property>
+						<property name="macicon">icons/mac-settings/system.png</property>
+					</item>
+					<item>
+						<label>LibreELEC</label>
+						<onclick>RunAddon(service.libreelec.settings)</onclick>
+						<icon>icons/settings/libreelec.png</icon>
+						<property name="xpicon">icons/xp-settings/libreelec.png</property>
+						<property name="win7icon">icons/win7-settings/libreelec.png</property>
+						<property name="win10icon">icons/win10-settings/libreelec.png</property>
+						<property name="win11icon">icons/win11-settings/libreelec.png</property>
+						<property name="linuxicon">icons/linux-settings/libreelec.png</property>
+						<property name="macicon">icons/mac-settings/libreelec.png</property>
+						<visible>System.AddonIsEnabled(service.libreelec.settings)</visible>
+					</item>
+				</content>
+			</control>
+		</control>
+		<include content="TopBar">
+			<param name="breadcrumbs_label" value="$LOCALIZE[13000]" />
+		</include>
+		<include>BottomBar</include>
+	</controls>
+</window>

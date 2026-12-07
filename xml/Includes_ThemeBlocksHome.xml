@@ -1,0 +1,2617 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Bloques por tema de la barra de tareas de Home, el menu de Inicio, la fila de plugins de
+	     video y los paneles de WidgetListSquare. Igual que en Includes_ThemeBlocks.xml, el include
+	     condicional se resuelve al cargar la ventana (el tema solo cambia con ReloadSkin) y la
+	     condicion lleva solo la parte de tema; lo dinamico se queda en el <visible>. -->
+	<include name="HomeTaskbar95">
+		<definition>
+			<!-- 95: Inicio a la izquierda del todo, accesos, tareas del mismo ancho y bandeja -->
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<bottom>0</bottom>
+				<texture colordiffuse="FFC0C0C0">colors/white.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<height>4</height>
+				<texture>colors/white.png</texture>
+			</control>
+			<control type="button" id="9900">
+				<left>8</left>
+				<top>10</top>
+				<width>218</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="6">windows/win95-sunken-80.png</texturefocus>
+				<texturenofocus border="6">windows/win95-raised-80.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>700</ondown>
+				<onleft>9921</onleft>
+				<onright>801</onright>
+				<onclick>ActivateWindow(1111)</onclick>
+			</control>
+			<control type="image">
+				<left>18</left>
+				<top>17</top>
+				<width>32</width>
+				<height>46</height>
+				<texture>icons/win95-tb-flag.png</texture>
+				<visible>!Control.HasFocus(9900) + !Window.IsVisible(1111)</visible>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>19</top>
+				<width>32</width>
+				<height>46</height>
+				<texture>icons/win95-tb-flag.png</texture>
+				<visible>Control.HasFocus(9900) | Window.IsVisible(1111)</visible>
+			</control>
+			<control type="label">
+				<left>58</left>
+				<top>10</top>
+				<width>164</width>
+				<height>64</height>
+				<label>loioskin</label>
+				<font>font32_title_start</font>
+				<textcolor>black</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<visible>!Control.HasFocus(9900) + !Window.IsVisible(1111)</visible>
+			</control>
+			<control type="label">
+				<left>60</left>
+				<top>12</top>
+				<width>162</width>
+				<height>64</height>
+				<label>loioskin</label>
+				<font>font32_title_start</font>
+				<textcolor>black</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<visible>Control.HasFocus(9900) | Window.IsVisible(1111)</visible>
+			</control>
+			<control type="button" id="801">
+				<left>234</left>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="6">windows/win95-sunken-80.png</texturefocus>
+				<texturenofocus border="6">windows/win95-raised-80.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9900</onleft>
+				<onright>802</onright>
+				<onclick>ActivateWindow(1107)</onclick>
+			</control>
+			<control type="image">
+				<left>248</left>
+				<top>18</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win95-tb-search.png</texture>
+				<visible>!Control.HasFocus(801)</visible>
+			</control>
+			<control type="image">
+				<left>250</left>
+				<top>20</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win95-tb-search.png</texture>
+				<visible>Control.HasFocus(801)</visible>
+			</control>
+			<control type="button" id="802">
+				<left>314</left>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="6">windows/win95-sunken-80.png</texturefocus>
+				<texturenofocus border="6">windows/win95-raised-80.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>801</onleft>
+				<onright>804</onright>
+				<onclick>ActivateWindow(settings)</onclick>
+			</control>
+			<control type="image">
+				<left>328</left>
+				<top>18</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win95-tb-settings.png</texture>
+				<visible>!Control.HasFocus(802)</visible>
+			</control>
+			<control type="image">
+				<left>330</left>
+				<top>20</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win95-tb-settings.png</texture>
+				<visible>Control.HasFocus(802)</visible>
+			</control>
+			<control type="button" id="804">
+				<left>394</left>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="6">windows/win95-sunken-80.png</texturefocus>
+				<texturenofocus border="6">windows/win95-raised-80.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>802</onleft>
+				<!-- Las listas recuerdan el elemento al salir: sin esto, en la 2a vuelta se entra por la ultima app. Igual en los 7 temas. -->
+				<onright condition="Integer.IsGreater(Container(9911).NumItems,0)">SetFocus(9911,0,absolute)</onright>
+				<onright condition="!Integer.IsGreater(Container(9911).NumItems,0)">9911</onright>
+				<onclick>ActivateWindow(shutdownmenu)</onclick>
+			</control>
+			<control type="image">
+				<left>408</left>
+				<top>18</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win95-tb-power.png</texture>
+				<visible>!Control.HasFocus(804)</visible>
+			</control>
+			<control type="image">
+				<left>410</left>
+				<top>20</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win95-tb-power.png</texture>
+				<visible>Control.HasFocus(804)</visible>
+			</control>
+			<control type="list" id="9911">
+				<left>474</left>
+				<right>340</right>
+				<top>10</top>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>804</onleft>
+				<onright>9920</onright>
+				<!-- Ultimos add-ons usados (igual en las 7 listas 9911). sources/video y no user/xbmc.addon.video: user consulta
+				     ademas las actualizaciones en la base de datos (~30 ms, en serie con el resto de listas addons:// que Kodi
+				     recarga al usar un add-on) y la barra tardaba ~0,45 s en reordenarse. target abre el add-on al pulsar;
+				     browse="never" evita el boton "Mas..." que Kodi anade al haber target y limit. -->
+				<content limit="4" sortby="lastused" sortorder="descending" target="videos" browse="never">addons://sources/video/</content>
+				<itemlayout width="276" height="64">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>274</width>
+						<height>64</height>
+						<texture border="6">windows/win95-raised-80.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>8</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="label">
+						<left>66</left>
+						<top>0</top>
+						<width>198</width>
+						<height>64</height>
+						<label>$VAR[AddonLabelPlainVar]</label>
+						<include>ThemeFont13</include>
+						<textcolor>black</textcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<scroll>false</scroll>
+					</control>
+				</itemlayout>
+				<focusedlayout width="276" height="64">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>274</width>
+						<height>64</height>
+						<texture border="6">windows/win95-sunken-80.png</texture>
+					</control>
+					<control type="image">
+						<left>5</left>
+						<top>5</top>
+						<width>264</width>
+						<height>54</height>
+						<texture>windows/win95-dither-face-272.png</texture>
+					</control>
+					<control type="image">
+						<left>12</left>
+						<top>10</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="label">
+						<left>68</left>
+						<top>0</top>
+						<width>196</width>
+						<height>64</height>
+						<label>$VAR[AddonLabelPlainVar]</label>
+						<include>ThemeFont13</include>
+						<textcolor>black</textcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<scroll>false</scroll>
+					</control>
+					<control type="image">
+						<left>6</left>
+						<top>6</top>
+						<width>262</width>
+						<height>52</height>
+						<texture>windows/win95-tb-dots-262x52.png</texture>
+						<visible>Control.HasFocus(9911)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="image">
+				<right>110</right>
+				<top>14</top>
+				<width>2</width>
+				<height>56</height>
+				<texture colordiffuse="FF808080">colors/white.png</texture>
+			</control>
+			<control type="image">
+				<right>108</right>
+				<top>14</top>
+				<width>2</width>
+				<height>56</height>
+				<texture>colors/white.png</texture>
+			</control>
+			<control type="button" id="9921">
+				<right>8</right>
+				<top>10</top>
+				<width>96</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="6">windows/win95-sunken-80.png</texturefocus>
+				<texturenofocus border="6">windows/win95-raised-80.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9920</onleft>
+				<onright>9900</onright>
+				<onclick>ActivateWindow(1113)</onclick>
+			</control>
+			<control type="image">
+				<right>34</right>
+				<top>20</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win95-tb-switcher.png</texture>
+			</control>
+			<control type="image">
+				<right>14</right>
+				<top>16</top>
+				<width>84</width>
+				<height>52</height>
+				<texture>windows/win95-tb-dots-84x52.png</texture>
+				<visible>Control.HasFocus(9921)</visible>
+			</control>
+			<control type="button" id="9920">
+				<right>112</right>
+				<top>10</top>
+				<width>220</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="6">windows/win95-sunken-80.png</texturefocus>
+				<texturenofocus border="6">windows/win95-sunken-80.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9911</onleft>
+				<onright>9921</onright>
+				<onclick>ActivateWindow(SystemInfo)</onclick>
+			</control>
+			<control type="label">
+				<right>112</right>
+				<top>10</top>
+				<width>220</width>
+				<height>64</height>
+				<label>$INFO[System.Time(h:mm xx)]</label>
+				<include>ThemeFont_clockmono</include>
+				<textcolor>black</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="image">
+				<right>118</right>
+				<top>16</top>
+				<width>208</width>
+				<height>52</height>
+				<texture>windows/win95-tb-dots-208x52.png</texture>
+				<visible>Control.HasFocus(9920)</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="HomeTaskbarXp">
+		<definition>
+			<!-- XP (Luna): Inicio verde a la izquierda, Inicio rapido, tareas separadas 3 px y bandeja -->
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<bottom>0</bottom>
+				<texture>windows/xp-tb-bar.png</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="button" id="9900">
+				<left>0</left>
+				<top>0</top>
+				<width>274</width>
+				<height>84</height>
+				<label></label>
+				<texturefocus>windows/xp-tb-start-fo.png</texturefocus>
+				<texturenofocus>windows/xp-tb-start-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>700</ondown>
+				<onleft>9920</onleft>
+				<onright>801</onright>
+				<onclick>ActivateWindow(1111)</onclick>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>274</width>
+				<height>84</height>
+				<texture>windows/xp-tb-start-fo.png</texture>
+				<visible>Window.IsVisible(1111) + !Control.HasFocus(9900)</visible>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>16</top>
+				<width>52</width>
+				<height>52</height>
+				<texture>icons/xp-tb-flag.png</texture>
+			</control>
+			<control type="label">
+				<left>82</left>
+				<top>0</top>
+				<width>160</width>
+				<height>84</height>
+				<label>loioskin</label>
+				<font>font32_title_start</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>CC0C3A0A</shadowcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="image">
+				<left>284</left>
+				<top>10</top>
+				<width>8</width>
+				<height>64</height>
+				<texture>windows/xp-tb-sep.png</texture>
+			</control>
+			<control type="button" id="801">
+				<left>298</left>
+				<top>10</top>
+				<width>60</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="8">windows/xp-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9900</onleft>
+				<onright>802</onright>
+				<onclick>ActivateWindow(1107)</onclick>
+			</control>
+			<control type="image">
+				<left>305</left>
+				<top>19</top>
+				<width>46</width>
+				<height>46</height>
+				<texture>icons/xp/tb-search.png</texture>
+			</control>
+			<control type="button" id="802">
+				<left>362</left>
+				<top>10</top>
+				<width>60</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="8">windows/xp-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>801</onleft>
+				<onright>804</onright>
+				<onclick>ActivateWindow(settings)</onclick>
+			</control>
+			<control type="image">
+				<left>369</left>
+				<top>19</top>
+				<width>46</width>
+				<height>46</height>
+				<texture>icons/xp/tb-settings.png</texture>
+			</control>
+			<control type="button" id="804">
+				<left>426</left>
+				<top>10</top>
+				<width>60</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="8">windows/xp-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>802</onleft>
+				<onright condition="Integer.IsGreater(Container(9911).NumItems,0)">SetFocus(9911,0,absolute)</onright>
+				<onright condition="!Integer.IsGreater(Container(9911).NumItems,0)">9911</onright>
+				<onclick>ActivateWindow(shutdownmenu)</onclick>
+			</control>
+			<control type="image">
+				<left>433</left>
+				<top>19</top>
+				<width>46</width>
+				<height>46</height>
+				<texture>icons/xp/tb-power.png</texture>
+			</control>
+			<control type="image">
+				<left>492</left>
+				<top>10</top>
+				<width>8</width>
+				<height>64</height>
+				<texture>windows/xp-tb-sep.png</texture>
+			</control>
+			<control type="list" id="9911">
+				<left>504</left>
+				<top>8</top>
+				<width>1140</width>
+				<height>68</height>
+				<orientation>horizontal</orientation>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>804</onleft>
+				<onright>9921</onright>
+				<content limit="4" sortby="lastused" sortorder="descending" target="videos" browse="never">addons://sources/video/</content>
+				<itemlayout width="285" height="68">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>282</width>
+						<height>68</height>
+						<texture>windows/xp-tb-task-nofo.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>12</top>
+						<width>44</width>
+						<height>44</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="label">
+						<left>64</left>
+						<top>0</top>
+						<width>208</width>
+						<height>68</height>
+						<label>$VAR[AddonLabelPlainVar]</label>
+						<include>ThemeFont13</include>
+						<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+						<shadowcolor>FF0F2F80</shadowcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<scroll>false</scroll>
+					</control>
+				</itemlayout>
+				<focusedlayout width="285" height="68">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>282</width>
+						<height>68</height>
+						<texture>windows/xp-tb-task-act.png</texture>
+					</control>
+					<control type="image">
+						<left>11</left>
+						<top>13</top>
+						<width>44</width>
+						<height>44</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="label">
+						<left>65</left>
+						<top>0</top>
+						<width>208</width>
+						<height>68</height>
+						<label>$VAR[AddonLabelPlainVar]</label>
+						<include>ThemeFont13</include>
+						<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+						<shadowcolor>FF0A1F5A</shadowcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<scroll>false</scroll>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>282</width>
+						<height>68</height>
+						<texture border="8">windows/xp-tb-ring.png</texture>
+						<visible>Control.HasFocus(9911)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="image">
+				<right>0</right>
+				<top>0</top>
+				<width>268</width>
+				<height>84</height>
+				<texture>windows/xp-tb-tray.png</texture>
+			</control>
+			<control type="button" id="9921">
+				<right>196</right>
+				<top>10</top>
+				<width>64</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="8">windows/xp-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9911</onleft>
+				<onright>9920</onright>
+				<onclick>ActivateWindow(1113)</onclick>
+			</control>
+			<control type="image">
+				<right>204</right>
+				<top>18</top>
+				<width>48</width>
+				<height>48</height>
+				<texture>icons/xp/tb-switcher.png</texture>
+			</control>
+			<control type="button" id="9920">
+				<right>8</right>
+				<top>10</top>
+				<width>180</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus border="8">windows/xp-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9921</onleft>
+				<onright>9900</onright>
+				<onclick>ActivateWindow(SystemInfo)</onclick>
+			</control>
+			<control type="label">
+				<right>8</right>
+				<top>10</top>
+				<width>180</width>
+				<height>64</height>
+				<label>$INFO[System.Time(h:mm xx)]</label>
+				<include>ThemeFont13</include>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>FF053F7F</shadowcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="HomeTaskbarWin7">
+		<definition>
+			<!-- Ventanitas 7 (Aero): vidrio, orbe que sobresale, iconos anclados, tareas de cristal separadas 4 px -->
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<bottom>0</bottom>
+				<texture>windows/win7-tb-bar.png</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="button" id="9900">
+				<left>4</left>
+				<top>2</top>
+				<width>256</width>
+				<height>80</height>
+				<label></label>
+				<texturefocus>windows/win7-tb-start-fo.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>700</ondown>
+				<onleft>9920</onleft>
+				<onright>801</onright>
+				<onclick>ActivateWindow(1111)</onclick>
+			</control>
+			<control type="image">
+				<left>4</left>
+				<top>2</top>
+				<width>256</width>
+				<height>80</height>
+				<texture>windows/win7-tb-start-fo.png</texture>
+				<visible>Window.IsVisible(1111) + !Control.HasFocus(9900)</visible>
+			</control>
+			<control type="image">
+				<left>2</left>
+				<top>-10</top>
+				<width>92</width>
+				<height>92</height>
+				<texture>icons/win7-tb-orb.png</texture>
+			</control>
+			<control type="label">
+				<left>98</left>
+				<top>0</top>
+				<width>160</width>
+				<height>84</height>
+				<label>loioskin</label>
+				<font>font32_title_start</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>FF000000</shadowcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="button" id="801">
+				<left>262</left>
+				<top>6</top>
+				<width>64</width>
+				<height>72</height>
+				<label></label>
+				<texturefocus border="8">windows/win7-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9900</onleft>
+				<onright>802</onright>
+				<onclick>ActivateWindow(1107)</onclick>
+			</control>
+			<control type="image">
+				<left>268</left>
+				<top>16</top>
+				<width>52</width>
+				<height>52</height>
+				<texture>icons/win7/tb-search.png</texture>
+			</control>
+			<control type="button" id="802">
+				<left>330</left>
+				<top>6</top>
+				<width>64</width>
+				<height>72</height>
+				<label></label>
+				<texturefocus border="8">windows/win7-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>801</onleft>
+				<onright>804</onright>
+				<onclick>ActivateWindow(settings)</onclick>
+			</control>
+			<control type="image">
+				<left>336</left>
+				<top>16</top>
+				<width>52</width>
+				<height>52</height>
+				<texture>icons/win7/tb-settings.png</texture>
+			</control>
+			<control type="button" id="804">
+				<left>398</left>
+				<top>6</top>
+				<width>64</width>
+				<height>72</height>
+				<label></label>
+				<texturefocus border="8">windows/win7-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>802</onleft>
+				<onright condition="Integer.IsGreater(Container(9911).NumItems,0)">SetFocus(9911,0,absolute)</onright>
+				<onright condition="!Integer.IsGreater(Container(9911).NumItems,0)">9911</onright>
+				<onclick>ActivateWindow(shutdownmenu)</onclick>
+			</control>
+			<control type="image">
+				<left>404</left>
+				<top>16</top>
+				<width>52</width>
+				<height>52</height>
+				<texture>icons/win7/tb-power.png</texture>
+			</control>
+			<control type="list" id="9911">
+				<left>474</left>
+				<top>6</top>
+				<width>1136</width>
+				<height>72</height>
+				<orientation>horizontal</orientation>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>804</onleft>
+				<onright>9921</onright>
+				<content limit="4" sortby="lastused" sortorder="descending" target="videos" browse="never">addons://sources/video/</content>
+				<itemlayout width="284" height="72">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>280</width>
+						<height>72</height>
+						<texture>windows/win7-tb-task-nofo.png</texture>
+					</control>
+					<control type="image">
+						<left>12</left>
+						<top>14</top>
+						<width>44</width>
+						<height>44</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="label">
+						<left>66</left>
+						<top>0</top>
+						<width>204</width>
+						<height>72</height>
+						<label>$VAR[AddonLabelPlainVar]</label>
+						<include>ThemeFont13</include>
+						<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<scroll>false</scroll>
+					</control>
+				</itemlayout>
+				<focusedlayout width="284" height="72">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>280</width>
+						<height>72</height>
+						<texture>windows/win7-tb-task-act.png</texture>
+					</control>
+					<control type="image">
+						<left>12</left>
+						<top>14</top>
+						<width>44</width>
+						<height>44</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="label">
+						<left>66</left>
+						<top>0</top>
+						<width>204</width>
+						<height>72</height>
+						<label>$VAR[AddonLabelPlainVar]</label>
+						<include>ThemeFont13</include>
+						<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+						<shadowcolor>FF000000</shadowcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<scroll>false</scroll>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>280</width>
+						<height>72</height>
+						<texture border="8">windows/win7-tb-ring.png</texture>
+						<visible>Control.HasFocus(9911)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="button" id="9921">
+				<right>200</right>
+				<top>6</top>
+				<width>64</width>
+				<height>72</height>
+				<label></label>
+				<texturefocus border="8">windows/win7-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9911</onleft>
+				<onright>9920</onright>
+				<onclick>ActivateWindow(1113)</onclick>
+			</control>
+			<control type="image">
+				<right>206</right>
+				<top>16</top>
+				<width>52</width>
+				<height>52</height>
+				<texture>icons/win7/tb-switcher.png</texture>
+			</control>
+			<control type="button" id="9920">
+				<right>24</right>
+				<top>6</top>
+				<width>172</width>
+				<height>72</height>
+				<label></label>
+				<texturefocus border="8">windows/win7-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9921</onleft>
+				<onright>9900</onright>
+				<onclick>ActivateWindow(SystemInfo)</onclick>
+			</control>
+			<control type="label">
+				<right>24</right>
+				<top>8</top>
+				<width>172</width>
+				<height>34</height>
+				<label>$INFO[System.Time(h:mm xx)]</label>
+				<include>ThemeFont13</include>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>FF000000</shadowcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="label">
+				<right>24</right>
+				<top>40</top>
+				<width>172</width>
+				<height>30</height>
+				<label>$INFO[System.Date(DD/MM/YYYY)]</label>
+				<include>ThemeFont10</include>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>FF000000</shadowcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="image">
+				<right>0</right>
+				<top>0</top>
+				<width>18</width>
+				<height>84</height>
+				<texture>windows/win7-tb-showdesk.png</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="HomeTaskbarWin10">
+		<definition>
+			<!-- Ventanitas 10: barra casi negra, Inicio, caja de busqueda, iconos de linea, tareas continuas -->
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<bottom>0</bottom>
+				<texture>windows/win10-tb-bar.png</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="button" id="9900">
+				<left>0</left>
+				<top>0</top>
+				<width>206</width>
+				<height>84</height>
+				<label></label>
+				<texturefocus border="4">windows/win10-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>700</ondown>
+				<onleft>9920</onleft>
+				<onright>801</onright>
+				<onclick>ActivateWindow(1111)</onclick>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>206</width>
+				<height>84</height>
+				<texture border="4">windows/win10-tb-hov.png</texture>
+				<visible>Window.IsVisible(1111) + !Control.HasFocus(9900)</visible>
+			</control>
+			<control type="image">
+				<left>14</left>
+				<top>20</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win10-tb-flag.png</texture>
+			</control>
+			<control type="label">
+				<left>68</left>
+				<top>0</top>
+				<width>136</width>
+				<height>84</height>
+				<label>loioskin</label>
+				<include>ThemeFont32_title</include>
+				<textcolor>FFFFFFFF</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="button" id="801">
+				<left>210</left>
+				<top>0</top>
+				<width>58</width>
+				<height>84</height>
+				<label></label>
+				<texturefocus border="4">windows/win10-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9900</onleft>
+				<onright>802</onright>
+				<onclick>ActivateWindow(1107)</onclick>
+			</control>
+			<control type="image">
+				<left>217</left>
+				<top>20</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win10/tb-search.png</texture>
+			</control>
+			<control type="button" id="802">
+				<left>272</left>
+				<top>0</top>
+				<width>58</width>
+				<height>84</height>
+				<label></label>
+				<texturefocus border="4">windows/win10-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>801</onleft>
+				<onright>804</onright>
+				<onclick>ActivateWindow(settings)</onclick>
+			</control>
+			<control type="image">
+				<left>279</left>
+				<top>20</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win10/tb-settings.png</texture>
+			</control>
+			<control type="button" id="804">
+				<left>334</left>
+				<top>0</top>
+				<width>58</width>
+				<height>84</height>
+				<label></label>
+				<texturefocus border="4">windows/win10-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>802</onleft>
+				<onright condition="Integer.IsGreater(Container(9911).NumItems,0)">SetFocus(9911,0,absolute)</onright>
+				<onright condition="!Integer.IsGreater(Container(9911).NumItems,0)">9911</onright>
+				<onclick>ActivateWindow(shutdownmenu)</onclick>
+			</control>
+			<control type="image">
+				<left>341</left>
+				<top>20</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win10/tb-power.png</texture>
+			</control>
+			<control type="list" id="9911">
+				<left>400</left>
+				<top>0</top>
+				<width>1232</width>
+				<height>84</height>
+				<orientation>horizontal</orientation>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>804</onleft>
+				<onright>9920</onright>
+				<content limit="4" sortby="lastused" sortorder="descending" target="videos" browse="never">addons://sources/video/</content>
+					<!-- Como la barra real de Ventanitas 10: las abiertas solo con el icono y una linea corta; la ultima usada (la seleccionada, con la linea azul) se ensancha con el nombre. -->
+					<itemlayout width="100" height="84">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>100</width>
+							<height>84</height>
+							<texture>windows/win10-tb-task-open.png</texture>
+						</control>
+						<control type="image">
+							<left>28</left>
+							<top>18</top>
+							<width>44</width>
+							<height>44</height>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+					</itemlayout>
+					<focusedlayout width="308" height="84">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>308</width>
+							<height>84</height>
+							<texture>windows/win10-tb-task-act.png</texture>
+						</control>
+						<control type="image">
+							<left>12</left>
+							<top>22</top>
+							<width>40</width>
+							<height>40</height>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="label">
+							<left>62</left>
+							<top>0</top>
+							<width>236</width>
+							<height>84</height>
+							<label>$VAR[AddonLabelPlainVar]</label>
+							<include>ThemeFont13</include>
+							<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<scroll>false</scroll>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>308</width>
+							<height>84</height>
+							<texture border="4">windows/win10-tb-ring.png</texture>
+							<visible>Control.HasFocus(9911)</visible>
+						</control>
+					</focusedlayout>
+			</control>
+			<control type="button" id="9921">
+				<right>0</right>
+				<top>0</top>
+				<width>62</width>
+				<height>84</height>
+				<label></label>
+				<texturefocus border="4">windows/win10-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9920</onleft>
+				<onright>9900</onright>
+				<onclick>ActivateWindow(1113)</onclick>
+			</control>
+			<control type="image">
+				<right>9</right>
+				<top>20</top>
+				<width>44</width>
+				<height>44</height>
+				<texture>icons/win10/tb-switcher.png</texture>
+			</control>
+			<control type="button" id="9920">
+				<right>62</right>
+				<top>0</top>
+				<width>164</width>
+				<height>84</height>
+				<label></label>
+				<texturefocus border="4">windows/win10-tb-focus.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9911</onleft>
+				<onright>9921</onright>
+				<onclick>ActivateWindow(SystemInfo)</onclick>
+			</control>
+			<control type="label">
+				<right>62</right>
+				<top>6</top>
+				<width>164</width>
+				<height>40</height>
+				<label>$INFO[System.Time(h:mm xx)]</label>
+				<include>ThemeFont13</include>
+				<textcolor>FFFFFFFF</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="label">
+				<right>62</right>
+				<top>42</top>
+				<width>164</width>
+				<height>34</height>
+				<label>$INFO[System.Date(DD/MM/YYYY)]</label>
+				<include>ThemeFont10</include>
+				<textcolor>FFFFFFFF</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="HomeTaskbarWin11">
+		<definition>
+			<!-- Ventanitas 11: sin cambios de posicion; indicador de pastilla y arte de tareas con esquinas -->
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>0</top>
+				<bottom>0</bottom>
+				<texture colordiffuse="$VAR[Win11TaskbarTintVar]">windows/win11-taskbar-1920.png</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="button" id="801">
+				<left>8</left>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-quick-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[Win11TaskbarTintVar]">windows/win11-quick-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9921</onleft>
+				<onright>802</onright>
+				<onclick>ActivateWindow(1107)</onclick>
+			</control>
+			<control type="image">
+				<left>24</left>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>icons/win11/tb-search$VAR[Win11DarkSfxVar].png</texture>
+			</control>
+			<control type="button" id="802">
+				<left>88</left>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-quick-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[Win11TaskbarTintVar]">windows/win11-quick-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>801</onleft>
+				<onright>804</onright>
+				<onclick>ActivateWindow(settings)</onclick>
+			</control>
+			<control type="image">
+				<left>104</left>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>icons/win11/tb-settings$VAR[Win11DarkSfxVar].png</texture>
+			</control>
+			<control type="button" id="804">
+				<left>168</left>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-quick-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[Win11TaskbarTintVar]">windows/win11-quick-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>802</onleft>
+				<onright>9900</onright>
+				<onclick>ActivateWindow(shutdownmenu)</onclick>
+			</control>
+			<control type="image">
+				<left>184</left>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>icons/win11/tb-power$VAR[Win11DarkSfxVar].png</texture>
+			</control>
+			<!-- Centrado sobre 1920 para mantener alineacion en relaciones de aspecto ultrapanoramicas (21:9 o 19.5:9) -->
+			<control type="group">
+				<centerleft>50%</centerleft>
+				<width>1920</width>
+				<height>84</height>
+			<control type="button" id="9900">
+				<left>691</left>
+				<top>10</top>
+				<width>218</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-start-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[Win11TaskbarTintVar]">windows/win11-start-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>700</ondown>
+				<onleft>804</onleft>
+				<onright condition="Integer.IsGreater(Container(9911).NumItems,0)">SetFocus(9911,0,absolute)</onright>
+				<onright condition="!Integer.IsGreater(Container(9911).NumItems,0)">9911</onright>
+				<onclick>ActivateWindow(1111)</onclick>
+			</control>
+			<control type="image">
+				<left>695</left>
+				<top>19</top>
+				<width>46</width>
+				<height>46</height>
+				<texture>icons/win11-start-orb.png</texture>
+				<visible>!Control.HasFocus(9900) + !Window.IsVisible(1111)</visible>
+			</control>
+			<control type="image">
+				<left>697</left>
+				<top>21</top>
+				<width>46</width>
+				<height>46</height>
+				<texture>icons/win11-start-orb.png</texture>
+				<visible>Control.HasFocus(9900) | Window.IsVisible(1111)</visible>
+			</control>
+			<control type="label">
+				<left>745</left>
+				<top>10</top>
+				<width>158</width>
+				<height>64</height>
+				<label>loioskin</label>
+				<include>ThemeFont32_title</include>
+				<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeDialogShadowVar]</shadowcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<visible>!Control.HasFocus(9900) + !Window.IsVisible(1111)</visible>
+			</control>
+			<!-- Hundido 2 px con el foco o el menu abierto, igual que el logo -->
+			<control type="label">
+				<left>747</left>
+				<top>12</top>
+				<width>158</width>
+				<height>64</height>
+				<label>loioskin</label>
+				<include>ThemeFont32_title</include>
+				<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeDialogShadowVar]</shadowcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<visible>Control.HasFocus(9900) | Window.IsVisible(1111)</visible>
+			</control>
+			<control type="list" id="9911">
+				<left>925</left>
+				<right>360</right>
+				<top>10</top>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9900</onleft>
+				<onright>9920</onright>
+				<content limit="4" sortby="lastused" sortorder="descending" target="videos" browse="never">addons://sources/video/</content>
+				<itemlayout width="76" height="64">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>76</width>
+						<height>64</height>
+						<texture>windows/win11-tb-mini-nofo.png</texture>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>8</top>
+						<width>48</width>
+						<height>48</height>
+						<texture diffuse="windows/win11-tb-iconmask.png">$INFO[ListItem.Icon]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="76" height="64">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>76</width>
+						<height>64</height>
+						<texture>windows/win11-tb-mini-act.png</texture>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>8</top>
+						<width>48</width>
+						<height>48</height>
+						<texture diffuse="windows/win11-tb-iconmask.png">$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>76</width>
+						<height>64</height>
+						<texture border="10">windows/win11-tb-ring$VAR[Win11DarkSfxVar].png</texture>
+						<visible>Control.HasFocus(9911)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			</control>
+			<control type="button" id="9921">
+				<right>8</right>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-quick-fo.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[Win11TaskbarTintVar]">windows/win11-quick-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9920</onleft>
+				<onright>801</onright>
+				<onclick>ActivateWindow(1113)</onclick>
+			</control>
+			<control type="image">
+				<right>24</right>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>icons/win11/tb-switcher$VAR[Win11DarkSfxVar].png</texture>
+			</control>
+			<control type="button" id="9920">
+				<right>88</right>
+				<top>10</top>
+				<width>220</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus colordiffuse="$VAR[Win11TaskbarTintVar]">windows/win11-tray.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[Win11TaskbarTintVar]">windows/win11-tray.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9911</onleft>
+				<onright>9921</onright>
+				<onclick>ActivateWindow(SystemInfo)</onclick>
+			</control>
+			<control type="image">
+				<right>88</right>
+				<top>10</top>
+				<width>220</width>
+				<height>64</height>
+				<texture border="16" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-quick-fo.png</texture>
+				<visible>Control.HasFocus(9920)</visible>
+			</control>
+			<control type="label">
+				<right>102</right>
+				<top>10</top>
+				<width>206</width>
+				<height>36</height>
+				<label>$INFO[System.Time(h:mm xx)]</label>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeClockTextVar]</textcolor>
+				<align>right</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="label">
+				<right>102</right>
+				<top>42</top>
+				<width>206</width>
+				<height>28</height>
+				<label>$INFO[System.Date(DD/MM/YYYY)]</label>
+				<include>ThemeFont12</include>
+				<textcolor>$VAR[ThemeClockTextVar]</textcolor>
+				<align>right</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="HomeTaskbarLinux">
+		<definition>
+			<!-- Linux (Breeze): Tux solo en Inicio, selector con icono propio, franja de acento bajo la tarea activa -->
+			<control type="image">
+				<left>0</left>
+				<right>0</right>
+				<top>-12</top>
+				<bottom>0</bottom>
+				<texture>windows/linux-taskbar-md-1920.png</texture>
+				<aspectratio>scale</aspectratio>
+			</control>
+			<control type="button" id="801">
+				<left>8</left>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus>windows/linux-tb-btn-fo.png</texturefocus>
+				<texturenofocus>windows/linux-tb-btn-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9920</onleft>
+				<onright>802</onright>
+				<onclick>ActivateWindow(1107)</onclick>
+			</control>
+			<control type="image">
+				<left>24</left>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>icons/linux/search.png</texture>
+			</control>
+			<control type="button" id="802">
+				<left>88</left>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus>windows/linux-tb-btn-fo.png</texturefocus>
+				<texturenofocus>windows/linux-tb-btn-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>801</onleft>
+				<onright>804</onright>
+				<onclick>ActivateWindow(settings)</onclick>
+			</control>
+			<control type="image">
+				<left>104</left>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>icons/linux/settings.png</texture>
+			</control>
+			<control type="button" id="804">
+				<left>168</left>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus>windows/linux-tb-btn-fo.png</texturefocus>
+				<texturenofocus>windows/linux-tb-btn-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>802</onleft>
+				<onright>9900</onright>
+				<onclick>ActivateWindow(shutdownmenu)</onclick>
+			</control>
+			<control type="image">
+				<left>184</left>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>icons/linux/power.png</texture>
+			</control>
+			<!-- Centrado sobre 1920 para mantener alineacion en relaciones de aspecto ultrapanoramicas (21:9 o 19.5:9) -->
+			<control type="group">
+				<centerleft>50%</centerleft>
+				<width>1920</width>
+				<height>84</height>
+			<control type="button" id="9900">
+				<left>691</left>
+				<top>10</top>
+				<width>218</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus>windows/linux-tb-pill-218-fo.png</texturefocus>
+				<texturenofocus>windows/linux-tb-pill-218-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>700</ondown>
+				<onleft>804</onleft>
+				<onright condition="Integer.IsGreater(Container(9911).NumItems,0)">SetFocus(9911,0,absolute)</onright>
+				<onright condition="!Integer.IsGreater(Container(9911).NumItems,0)">9911</onright>
+				<onclick>ActivateWindow(1111)</onclick>
+			</control>
+			<control type="image">
+				<left>703</left>
+				<top>19</top>
+				<width>46</width>
+				<height>46</height>
+				<texture>icons/linux-start-orb.png</texture>
+				<visible>!Control.HasFocus(9900) + !Window.IsVisible(1111)</visible>
+			</control>
+			<control type="image">
+				<left>705</left>
+				<top>21</top>
+				<width>46</width>
+				<height>46</height>
+				<texture>icons/linux-start-orb.png</texture>
+				<visible>Control.HasFocus(9900) | Window.IsVisible(1111)</visible>
+			</control>
+			<control type="label">
+				<left>757</left>
+				<top>10</top>
+				<width>146</width>
+				<height>64</height>
+				<label>loioskin</label>
+				<include>ThemeFont32_title</include>
+				<textcolor>$VAR[ThemeTaskTextHexVar]</textcolor>
+				<shadowcolor>$VAR[ThemeDialogShadowVar]</shadowcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="list" id="9911">
+				<left>925</left>
+				<right>360</right>
+				<top>10</top>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9900</onleft>
+				<onright>9921</onright>
+				<content limit="4" sortby="lastused" sortorder="descending" target="videos" browse="never">addons://sources/video/</content>
+				<itemlayout width="88" height="64">
+					<control type="image">
+						<left>6</left>
+						<top>0</top>
+						<width>76</width>
+						<height>64</height>
+						<texture>windows/linux-tb-mini-md-nofo.png</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>8</top>
+						<width>48</width>
+						<height>48</height>
+						<texture diffuse="windows/linux-tb-iconmask.png">$INFO[ListItem.Icon]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="88" height="64">
+					<control type="image">
+						<left>6</left>
+						<top>0</top>
+						<width>76</width>
+						<height>64</height>
+						<texture>windows/linux-tb-mini-md-act.png</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>8</top>
+						<width>48</width>
+						<height>48</height>
+						<texture diffuse="windows/linux-tb-iconmask.png">$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="image">
+						<left>6</left>
+						<top>0</top>
+						<width>76</width>
+						<height>64</height>
+						<texture border="18">windows/linux-tb-ring-md.png</texture>
+						<visible>Control.HasFocus(9911)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			</control>
+			<control type="button" id="9921">
+				<right>236</right>
+				<top>10</top>
+				<width>72</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus>windows/linux-tb-btn-fo.png</texturefocus>
+				<texturenofocus>windows/linux-tb-btn-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9911</onleft>
+				<onright>9920</onright>
+				<onclick>ActivateWindow(1113)</onclick>
+			</control>
+			<control type="image">
+				<right>252</right>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>icons/linux/tb-switcher.png</texture>
+			</control>
+			<control type="button" id="9920">
+				<right>8</right>
+				<top>10</top>
+				<width>220</width>
+				<height>64</height>
+				<label></label>
+				<texturefocus>windows/linux-tb-pill-220-fo.png</texturefocus>
+				<texturenofocus>windows/linux-tb-pill-220-nofo.png</texturenofocus>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9921</onleft>
+				<onright>801</onright>
+				<onclick>ActivateWindow(SystemInfo)</onclick>
+			</control>
+			<control type="label">
+				<right>8</right>
+				<top>10</top>
+				<width>220</width>
+				<height>36</height>
+				<label>$INFO[System.Time(h:mm xx)]</label>
+				<include>ThemeFont13</include>
+				<textcolor>$VAR[ThemeClockTextVar]</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="label">
+				<right>8</right>
+				<top>42</top>
+				<width>220</width>
+				<height>28</height>
+				<label>$INFO[System.Date(DD/MM/YYYY)]</label>
+				<include>ThemeFont12</include>
+				<textcolor>$VAR[ThemeClockTextVar]</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+		</definition>
+	</include>
+	<include name="HomeTaskbarMac">
+		<definition>
+			<!-- Manzana: Dock con iconos de 78 px y punto bajo app activa -->
+			<!-- Centrado sobre 1920 para mantener alineacion del Dock en formatos ultrapanoramicos -->
+			<control type="group">
+				<centerleft>50%</centerleft>
+				<width>1920</width>
+				<height>84</height>
+			<control type="image">
+				<left>588</left>
+				<top>0</top>
+				<width>744</width>
+				<height>84</height>
+				<texture border="18" colordiffuse="$VAR[MacSidebarTintVar]">windows/mac-dock.png</texture>
+			</control>
+			<control type="image">
+				<left>999</left>
+				<top>15</top>
+				<width>2</width>
+				<height>54</height>
+				<texture>$VAR[MacDockSepVar]</texture>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>584</left>
+				<top>-14</top>
+				<width>104</width>
+				<height>104</height>
+				<texture>windows/mac-tb-shadow.png</texture>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>604</left>
+				<top>6</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>$VAR[MacDockStartVar]</texture>
+			</control>
+			<control type="button" id="9900">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>598</left>
+				<top>0</top>
+				<width>76</width>
+				<height>76</height>
+				<label></label>
+				<texturefocus>windows/mac-tb-ring.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>700</ondown>
+				<onleft>9921</onleft>
+				<onright condition="Integer.IsGreater(Container(9911).NumItems,0)">SetFocus(9911,0,absolute)</onright>
+				<onright condition="!Integer.IsGreater(Container(9911).NumItems,0)">9911</onright>
+				<onclick>ActivateWindow(1111)</onclick>
+			</control>
+			<control type="image">
+				<left>632</left>
+				<top>74</top>
+				<width>8</width>
+				<height>8</height>
+				<texture>$VAR[MacDockDotVar]</texture>
+				<visible>Window.IsVisible(1111) | Control.HasFocus(9900)</visible>
+			</control>
+			<control type="list" id="9911">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>676</left>
+				<top>0</top>
+				<width>312</width>
+				<height>76</height>
+				<orientation>horizontal</orientation>
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9900</onleft>
+				<onright>801</onright>
+				<content limit="4" sortby="lastused" sortorder="descending" target="videos" browse="never">addons://sources/video/</content>
+				<itemlayout width="78" height="76">
+					<control type="image">
+						<left>-14</left>
+						<top>-14</top>
+						<width>104</width>
+						<height>104</height>
+						<texture>windows/mac-tb-shadow.png</texture>
+					</control>
+					<control type="image">
+						<left>6</left>
+						<top>6</top>
+						<width>64</width>
+						<height>64</height>
+						<texture diffuse="windows/mac-tb-mask.png">$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="image">
+						<left>6</left>
+						<top>6</top>
+						<width>64</width>
+						<height>64</height>
+						<texture>windows/mac-tb-edge.png</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="78" height="76">
+					<control type="image">
+						<left>-14</left>
+						<top>-14</top>
+						<width>104</width>
+						<height>104</height>
+						<texture>windows/mac-tb-shadow.png</texture>
+					</control>
+					<control type="image">
+						<left>6</left>
+						<top>6</top>
+						<width>64</width>
+						<height>64</height>
+						<texture diffuse="windows/mac-tb-mask.png">$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="image">
+						<left>6</left>
+						<top>6</top>
+						<width>64</width>
+						<height>64</height>
+						<texture>windows/mac-tb-edge.png</texture>
+					</control>
+					<control type="image">
+						<animation effect="slide" end="0,-4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+						<left>34</left>
+						<top>74</top>
+						<width>8</width>
+						<height>8</height>
+						<texture>$VAR[MacDockDotVar]</texture>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>76</width>
+						<height>76</height>
+						<texture>windows/mac-tb-ring.png</texture>
+						<visible>Control.HasFocus(9911)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>998</left>
+				<top>-14</top>
+				<width>104</width>
+				<height>104</height>
+				<texture>windows/mac-tb-shadow.png</texture>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1018</left>
+				<top>6</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/mac/tb-search.png</texture>
+			</control>
+			<control type="button" id="801">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1012</left>
+				<top>0</top>
+				<width>76</width>
+				<height>76</height>
+				<label></label>
+				<texturefocus>windows/mac-tb-ring.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>9911</onleft>
+				<onright>802</onright>
+				<onclick>ActivateWindow(1107)</onclick>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1076</left>
+				<top>-14</top>
+				<width>104</width>
+				<height>104</height>
+				<texture>windows/mac-tb-shadow.png</texture>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1096</left>
+				<top>6</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/mac/tb-settings.png</texture>
+			</control>
+			<control type="button" id="802">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1090</left>
+				<top>0</top>
+				<width>76</width>
+				<height>76</height>
+				<label></label>
+				<texturefocus>windows/mac-tb-ring.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>801</onleft>
+				<onright>804</onright>
+				<onclick>ActivateWindow(settings)</onclick>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1154</left>
+				<top>-14</top>
+				<width>104</width>
+				<height>104</height>
+				<texture>windows/mac-tb-shadow.png</texture>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1174</left>
+				<top>6</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/mac/tb-power.png</texture>
+			</control>
+			<control type="button" id="804">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1168</left>
+				<top>0</top>
+				<width>76</width>
+				<height>76</height>
+				<label></label>
+				<texturefocus>windows/mac-tb-ring.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>802</onleft>
+				<onright>9921</onright>
+				<onclick>ActivateWindow(shutdownmenu)</onclick>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1232</left>
+				<top>-14</top>
+				<width>104</width>
+				<height>104</height>
+				<texture>windows/mac-tb-shadow.png</texture>
+			</control>
+			<control type="image">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1252</left>
+				<top>6</top>
+				<width>64</width>
+				<height>64</height>
+				<texture>icons/mac/tb-switcher.png</texture>
+			</control>
+			<control type="button" id="9921">
+				<animation effect="slide" end="0,4" time="0" condition="Skin.HasSetting(mac_theme)">Conditional</animation>
+				<left>1246</left>
+				<top>0</top>
+				<width>76</width>
+				<height>76</height>
+				<label></label>
+				<texturefocus>windows/mac-tb-ring.png</texturefocus>
+				<texturenofocus />
+				<onup>SetFocus($VAR[HomeFavPanelVar],$VAR[HomeFavPosVar],absolute)</onup>
+				<ondown>9000</ondown>
+				<onleft>804</onleft>
+				<onright>9900</onright>
+				<onclick>ActivateWindow(1113)</onclick>
+			</control>
+			</control>
+		</definition>
+	</include>
+	<include name="StartMenuGroups95">
+		<definition>
+			<control type="group">
+				<left>0</left>
+				<bottom>84</bottom>
+				<width>1920</width>
+				<height>932</height>
+				<visible>!String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<animation effect="slide" start="0,0" end="36,0" time="0" condition="true">Conditional</animation>
+				<include>StartMenu_95</include>
+			</control>
+			<!-- Despliegue alternativo bajo la fila de opciones cuando inicio_arriba esta activo -->
+			<control type="group">
+				<left>83</left>
+				<top>-422</top>
+				<width>1920</width>
+				<height>932</height>
+				<visible>String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<include>StartMenu_95</include>
+			</control>
+		</definition>
+	</include>
+	<include name="StartMenuGroupsXp">
+		<definition>
+			<control type="group">
+				<left>0</left>
+				<bottom>84</bottom>
+				<width>1920</width>
+				<height>590</height>
+				<visible>!String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<include>StartMenu_xp</include>
+			</control>
+			<control type="group">
+				<left>24</left>
+				<top>74</top>
+				<width>1920</width>
+				<height>590</height>
+				<visible>String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<include>StartMenu_xp</include>
+			</control>
+		</definition>
+	</include>
+	<include name="StartMenuGroupsWin7">
+		<definition>
+			<control type="group">
+				<left>0</left>
+				<bottom>84</bottom>
+				<width>1920</width>
+				<height>572</height>
+				<visible>!String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<animation effect="slide" start="0,0" end="0,0" time="0" condition="true">Conditional</animation>
+				<include>StartMenu_win7</include>
+			</control>
+			<control type="group">
+				<left>24</left>
+				<top>74</top>
+				<width>1920</width>
+				<height>572</height>
+				<visible>String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<include>StartMenu_win7</include>
+			</control>
+		</definition>
+	</include>
+	<include name="StartMenuGroupsWin10">
+		<definition>
+			<control type="group">
+				<left>0</left>
+				<bottom>84</bottom>
+				<width>1920</width>
+				<height>820</height>
+				<visible>!String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<include>StartMenu_win10</include>
+			</control>
+			<control type="group">
+				<left>24</left>
+				<top>74</top>
+				<width>1920</width>
+				<height>820</height>
+				<visible>String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<include>StartMenu_win10</include>
+			</control>
+		</definition>
+	</include>
+	<include name="StartMenuGroupsWin11">
+		<definition>
+			<control type="group">
+				<centerleft>50%</centerleft>
+				<bottom>84</bottom>
+				<width>1920</width>
+				<height>780</height>
+				<visible>!String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<animation effect="slide" start="0,0" end="580,-12" time="0" condition="true">Conditional</animation>
+				<include>StartMenu_win11</include>
+			</control>
+			<control type="group">
+				<left>24</left>
+				<top>74</top>
+				<width>1920</width>
+				<height>780</height>
+				<visible>String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<include>StartMenu_win11</include>
+			</control>
+		</definition>
+	</include>
+	<include name="StartMenuGroupsLinux">
+		<definition>
+			<control type="group">
+				<centerleft>50%</centerleft>
+				<bottom>84</bottom>
+				<width>1920</width>
+				<height>700</height>
+				<visible>!String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<animation effect="slide" start="0,0" end="530,-12" time="0" condition="true">Conditional</animation>
+				<include>StartMenu_linux</include>
+			</control>
+			<control type="group">
+				<left>24</left>
+				<top>74</top>
+				<width>1920</width>
+				<height>700</height>
+				<visible>String.IsEqual(Window(home).Property(inicio_arriba),true)</visible>
+				<include>StartMenu_linux</include>
+			</control>
+		</definition>
+	</include>
+	<include name="StartMenuGroupsMac">
+		<definition>
+			<control type="group">
+				<left>0</left>
+				<top>36</top>
+				<width>1920</width>
+				<height>428</height>
+				<animation effect="slide" start="0,0" end="10,0" time="0" condition="true">Conditional</animation>
+				<!-- Segunda posicion: si se abre desde la fila de iconos de la hoja de Opciones, el menu nace justo debajo de ella. -->
+				<animation effect="slide" start="0,0" end="16,38" time="0" condition="String.IsEqual(Window(home).Property(inicio_arriba),true)">Conditional</animation>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>440</width>
+					<height>428</height>
+					<texture border="14" colordiffuse="$VAR[MacSidebarTintVar]">windows/mac-start-panel.png</texture>
+				</control>
+				<control type="list" id="9401">
+					<left>8</left>
+					<top>12</top>
+					<width>424</width>
+					<height>392</height>
+					<orientation>vertical</orientation>
+					<onright>9402</onright>
+					<onleft>9431</onleft>
+					<onback>Dialog.Close(1111)</onback>
+					<focusedlayout width="424" height="56">
+						<control type="image">
+							<left>4</left>
+							<top>2</top>
+							<width>416</width>
+							<height>52</height>
+							<texture border="8">windows/mac-start-sel.png</texture>
+							<visible>Control.HasFocus(9401)</visible>
+						</control>
+						<control type="label">
+							<left>26</left>
+							<top>0</top>
+							<width>354</width>
+							<height>56</height>
+							<aligny>center</aligny>
+							<include>ThemeFont23_narrow</include>
+							<textcolor>FFFFFFFF</textcolor>
+							<scroll>true</scroll>
+							<label>$VAR[AddonLabelPlainVar]</label>
+							<visible>Control.HasFocus(9401)</visible>
+						</control>
+						<control type="label">
+							<left>26</left>
+							<top>0</top>
+							<width>354</width>
+							<height>56</height>
+							<aligny>center</aligny>
+							<include>ThemeFont23_narrow</include>
+							<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+							<scroll>true</scroll>
+							<label>$VAR[AddonLabelPlainVar]</label>
+							<visible>![Control.HasFocus(9401)]</visible>
+						</control>
+						<control type="image">
+							<left>388</left>
+							<top>19</top>
+							<width>18</width>
+							<height>18</height>
+							<texture colordiffuse="FFFFFFFF">windows/start-chev.png</texture>
+							<visible>!String.IsEmpty(ListItem.Property(submenu))</visible>
+							<visible>Control.HasFocus(9401)</visible>
+						</control>
+						<control type="image">
+							<left>388</left>
+							<top>19</top>
+							<width>18</width>
+							<height>18</height>
+							<texture colordiffuse="$VAR[ThemeOnPanelTextHexVar]">windows/start-chev.png</texture>
+							<visible>!String.IsEmpty(ListItem.Property(submenu))</visible>
+							<visible>![Control.HasFocus(9401)]</visible>
+						</control>
+					</focusedlayout>
+					<itemlayout width="424" height="56">
+						<control type="label">
+							<left>26</left>
+							<top>0</top>
+							<width>354</width>
+							<height>56</height>
+							<aligny>center</aligny>
+							<include>ThemeFont23_narrow</include>
+							<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+							<scroll>true</scroll>
+							<label>$VAR[AddonLabelPlainVar]</label>
+						</control>
+						<control type="image">
+							<left>388</left>
+							<top>19</top>
+							<width>18</width>
+							<height>18</height>
+							<texture colordiffuse="$VAR[ThemeOnPanelTextHexVar]">windows/start-chev.png</texture>
+							<visible>!String.IsEmpty(ListItem.Property(submenu))</visible>
+						</control>
+					</itemlayout>
+					<content>
+						<item>
+							<label>Acerca de loioskin</label>
+							<property name="ic">favourites</property>
+							<onclick>Dialog.Close(1111)</onclick>
+							<onclick>ActivateWindow(1112)</onclick>
+						</item>
+						<item>
+							<label>Ajustes del Sistema...</label>
+							<property name="ic">settings</property>
+							<onclick>Dialog.Close(1111)</onclick>
+							<onclick>ActivateWindow(settings)</onclick>
+						</item>
+						<item>
+							<label>$LOCALIZE[10134]</label>
+							<property name="ic">favourites</property>
+							<onclick>Dialog.Close(1111)</onclick>
+							<onclick>ActivateWindow(favouritesbrowser)</onclick>
+						</item>
+						<item>
+							<label>Elementos recientes</label>
+							<property name="ic">addons</property>
+							<onclick>SetFocus(9402)</onclick>
+							<property name="submenu">recent</property>
+						</item>
+						<item>
+							<label>Buscar...</label>
+							<property name="ic">search</property>
+							<onclick>ActivateWindow(1107)</onclick>
+						</item>
+						<item>
+							<label>Apagar...</label>
+							<property name="ic">power</property>
+							<onclick>ActivateWindow(shutdownmenu)</onclick>
+						</item>
+						<item>
+							<label>Cerrar menú</label>
+							<property name="ic">power</property>
+							<onclick>Dialog.Close(1111)</onclick>
+						</item>
+					</content>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>179</top>
+					<width>400</width>
+					<height>2</height>
+					<texture colordiffuse="$VAR[MacSeparatorHexVar]">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>291</top>
+					<width>400</width>
+					<height>2</height>
+					<texture colordiffuse="$VAR[MacSeparatorHexVar]">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>347</top>
+					<width>400</width>
+					<height>2</height>
+					<texture colordiffuse="$VAR[MacSeparatorHexVar]">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<left>436</left>
+					<top>172</top>
+					<width>330</width>
+					<height>256</height>
+					<texture border="14" colordiffuse="$VAR[MacSidebarTintVar]">windows/mac-start-panel.png</texture>
+					<visible>String.IsEqual(Container(9401).ListItem.Property(submenu),recent) | Control.HasFocus(9402)</visible>
+				</control>
+				<control type="list" id="9402">
+					<left>444</left>
+					<top>180</top>
+					<width>322</width>
+					<height>240</height>
+					<orientation>vertical</orientation>
+					<onleft>9401</onleft>
+					<onback>Dialog.Close(1111)</onback>
+					<visible>String.IsEqual(Container(9401).ListItem.Property(submenu),recent) | Control.HasFocus(9402)</visible>
+					<onclick>Dialog.Close(1111)</onclick>
+					<onclick condition="String.StartsWith(ListItem.Property(Addon.ID),plugin.video.)">ActivateWindow(Videos,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+					<onclick condition="String.StartsWith(ListItem.Property(Addon.ID),plugin.audio.)">ActivateWindow(Music,$ESCINFO[ListItem.Property(Addon.ID),plugin://,/])</onclick>
+					<onclick condition="!String.StartsWith(ListItem.Property(Addon.ID),plugin.)">RunAddon($INFO[ListItem.Property(Addon.ID)])</onclick>
+					<focusedlayout width="322" height="60">
+						<control type="image">
+							<left>4</left>
+							<top>2</top>
+							<width>314</width>
+							<height>56</height>
+							<texture border="8">windows/mac-start-sel.png</texture>
+							<visible>Control.HasFocus(9402)</visible>
+						</control>
+						<control type="image">
+							<left>12</left>
+							<top>12</top>
+							<width>36</width>
+							<height>36</height>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="label">
+							<left>62</left>
+							<top>0</top>
+							<width>244</width>
+							<height>60</height>
+							<aligny>center</aligny>
+							<include>ThemeFont23_narrow</include>
+							<textcolor>FFFFFFFF</textcolor>
+							<scroll>true</scroll>
+							<label>$VAR[AddonLabelPlainVar]</label>
+							<visible>Control.HasFocus(9402)</visible>
+						</control>
+						<control type="label">
+							<left>62</left>
+							<top>0</top>
+							<width>244</width>
+							<height>60</height>
+							<aligny>center</aligny>
+							<include>ThemeFont23_narrow</include>
+							<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+							<scroll>true</scroll>
+							<label>$VAR[AddonLabelPlainVar]</label>
+							<visible>![Control.HasFocus(9402)]</visible>
+						</control>
+					</focusedlayout>
+					<itemlayout width="322" height="60">
+						<control type="image">
+							<left>12</left>
+							<top>12</top>
+							<width>36</width>
+							<height>36</height>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="label">
+							<left>62</left>
+							<top>0</top>
+							<width>244</width>
+							<height>60</height>
+							<aligny>center</aligny>
+							<include>ThemeFont23_narrow</include>
+							<textcolor>$VAR[ThemeOnPanelTextHexVar]</textcolor>
+							<scroll>true</scroll>
+							<label>$VAR[AddonLabelPlainVar]</label>
+						</control>
+					</itemlayout>
+					<content sortby="label" sortorder="ascending">addons://recently_updated/</content>
+				</control>
+				<control type="button" id="9431">
+					<left>-3000</left>
+					<top>-3000</top>
+					<width>1</width>
+					<height>1</height>
+					<texturefocus />
+					<texturenofocus />
+					<visible allowhiddenfocus="true">false</visible>
+					<onfocus>Dialog.Close(1111)</onfocus>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRow95">
+		<param name="fo_extra">false</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/win95-raised-80.png</texture>
+				<visible>!Control.HasFocus($PARAM[id]) + ![$PARAM[fo_extra]]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/win95-sunken-80.png</texture>
+				<visible>[Control.HasFocus($PARAM[id]) | $PARAM[fo_extra]]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowIcon95">
+		<param name="iy">6</param>
+		<param name="isz">52</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[ix_abs]</left>
+				<top>$PARAM[iy]</top>
+				<width>$PARAM[isz]</width>
+				<height>$PARAM[isz]</height>
+				<texture colordiffuse="$PARAM[icon_tint]">$PARAM[icon]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowXp">
+		<param name="fo_extra">false</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/xp-quick-nofo.png</texture>
+				<visible>!Control.HasFocus($PARAM[id]) + ![$PARAM[fo_extra]]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/xp-quick-fo.png</texture>
+				<visible>[Control.HasFocus($PARAM[id]) | $PARAM[fo_extra]]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowIconXp">
+		<param name="iy">6</param>
+		<param name="isz">52</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[ix_abs]</left>
+				<top>$PARAM[iy]</top>
+				<width>$PARAM[isz]</width>
+				<height>$PARAM[isz]</height>
+				<texture colordiffuse="$PARAM[icon_tint]">$PARAM[icon]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowWin7">
+		<param name="fo_extra">false</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/win7-quick-nofo.png</texture>
+				<visible>!Control.HasFocus($PARAM[id]) + ![$PARAM[fo_extra]]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/win7-quick-fo.png</texture>
+				<visible>[Control.HasFocus($PARAM[id]) | $PARAM[fo_extra]]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowIconWin7">
+		<param name="iy">6</param>
+		<param name="isz">52</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[ix_abs]</left>
+				<top>$PARAM[iy]</top>
+				<width>$PARAM[isz]</width>
+				<height>$PARAM[isz]</height>
+				<texture colordiffuse="$PARAM[icon_tint]">$PARAM[icon]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowWin10">
+		<param name="fo_extra">false</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/win10-quick-nofo.png</texture>
+				<visible>!Control.HasFocus($PARAM[id]) + ![$PARAM[fo_extra]]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/win10-quick-fo.png</texture>
+				<visible>[Control.HasFocus($PARAM[id]) | $PARAM[fo_extra]]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowIconWin10">
+		<param name="iy">6</param>
+		<param name="isz">52</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[ix_abs]</left>
+				<top>$PARAM[iy]</top>
+				<width>$PARAM[isz]</width>
+				<height>$PARAM[isz]</height>
+				<texture colordiffuse="$PARAM[icon_tint]">$PARAM[icon]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowWin11">
+		<param name="fo_extra">false</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6" colordiffuse="$VAR[Win11ControlTintVar]">windows/win11-quick-nofo.png</texture>
+				<visible>!Control.HasFocus($PARAM[id]) + ![$PARAM[fo_extra]]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6" colordiffuse="$VAR[Win11HoverTintVar]">windows/win11-quick-fo.png</texture>
+				<visible>[Control.HasFocus($PARAM[id]) | $PARAM[fo_extra]]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowIconWin11">
+		<param name="iy">6</param>
+		<param name="isz">52</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[ix_abs]</left>
+				<top>$PARAM[iy]</top>
+				<width>$PARAM[isz]</width>
+				<height>$PARAM[isz]</height>
+				<texture colordiffuse="$PARAM[icon_tint]">$PARAM[icon]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowLinux">
+		<param name="fo_extra">false</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/linux-quick-nofo.png</texture>
+				<visible>!Control.HasFocus($PARAM[id]) + ![$PARAM[fo_extra]]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[x]</left>
+				<top>0</top>
+				<width>72</width>
+				<height>64</height>
+				<texture border="6">windows/linux-quick-fo.png</texture>
+				<visible>[Control.HasFocus($PARAM[id]) | $PARAM[fo_extra]]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowIconLinux">
+		<param name="iy">6</param>
+		<param name="isz">52</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[ix_abs]</left>
+				<top>$PARAM[iy]</top>
+				<width>$PARAM[isz]</width>
+				<height>$PARAM[isz]</height>
+				<texture colordiffuse="$PARAM[icon_tint]">$PARAM[icon]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowMac">
+		<param name="fo_extra">false</param>
+		<definition>
+			<!-- Manzana: sin baldosa, solo el halo azul bajo el icono con foco (quick-fo y quick-nofo son iguales). -->
+			<control type="image">
+				<left>$PARAM[halo]</left>
+				<top>0</top>
+				<width>64</width>
+				<height>64</height>
+				<texture border="16">windows/mac-focus-r.png</texture>
+				<visible>[Control.HasFocus($PARAM[id]) | $PARAM[fo_extra]]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="VideoPluginRowIconMac">
+		<param name="iy">6</param>
+		<param name="isz">52</param>
+		<definition>
+			<control type="image">
+				<left>$PARAM[mac_x]</left>
+				<top>4</top>
+				<width>56</width>
+				<height>56</height>
+				<texture colordiffuse="$PARAM[icon_tint]">$PARAM[icon]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListSquarePanelMac">
+		<definition>
+			<include content="CategoryLabel">
+				<param name="label">$PARAM[widget_header]</param>
+				<param name="list_id" value="$PARAM[list_id]9"/>
+				<param name="visible" value="$PARAM[visible]"/>
+				<param name="carga_externa" value="$PARAM[carga_externa]"/>
+				<param name="fila" value="$PARAM[fila]"/>
+			</include>
+			<include content="BusyListSpinner">
+				<param name="list_id" value="$PARAM[list_id]9"/>
+				<param name="posy" value="220"/>
+				<param name="visible" value="$PARAM[visible]"/>
+				<param name="fila" value="$PARAM[fila]"/>
+			</include>
+			<!-- Manzana: tarjetas de vidrio de alto fijo (318) y fila de 500. Resto de temas: tarjeta de 336 y fila de 458 para que las tres filas de Add-ons quepan sobre la barra de tareas. -->
+			<control type="panel" id="$PARAM[list_id]9">
+				<left>0</left>
+				<top>120</top>
+				<right>0</right>
+				<height>500</height>
+				<onclick condition="$PARAM[onclick_condition]">$PARAM[onclick_action]</onclick>
+				<include content="WidgetListCommon">
+					<param name="list_id" value="$PARAM[list_id]9"/>
+				</include>
+				<visible>$PARAM[visible]</visible>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]9).NumItems,0) | Container($PARAM[list_id]9).IsUpdating | $PARAM[carga_externa]</visible>
+				<visible>$PARAM[fila]</visible>
+				<itemlayout width="310" height="500">
+					<control type="group">
+						<left>70</left>
+						<include content="ViewThemeInfoWallMusicLayout">
+							<param name="main_label" value="$PARAM[main_label]" />
+							<param name="single_label" value="$PARAM[single_label]" />
+							<param name="sub_label" value="$PARAM[sub_label]" />
+							<param name="focused" value="false" />
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="310" height="500">
+					<control type="group">
+						<depth>DepthContentPopout</depth>
+						<left>70</left>
+						<include content="ViewThemeInfoWallMusicLayout">
+							<param name="main_label" value="$PARAM[main_label]" />
+							<param name="single_label" value="$PARAM[single_label]" />
+							<param name="sub_label" value="$PARAM[sub_label]" />
+							<param name="focused" value="true" />
+							<param name="tcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						</include>
+					</control>
+				</focusedlayout>
+				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" target="$PARAM[widget_target]" limit="$PARAM[widget_limit]" browse="$PARAM[browse_mode]">$PARAM[content_path]</content>
+			</control>
+		</definition>
+	</include>
+	<include name="WidgetListSquarePanelOther">
+		<definition>
+			<include content="CategoryLabel">
+				<param name="label">$PARAM[widget_header]</param>
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="visible" value="$PARAM[visible]"/>
+				<param name="carga_externa" value="$PARAM[carga_externa]"/>
+				<param name="fila" value="$PARAM[fila]"/>
+			</include>
+			<include content="BusyListSpinner">
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="posy" value="220"/>
+				<param name="visible" value="$PARAM[visible]"/>
+				<param name="fila" value="$PARAM[fila]"/>
+			</include>
+			<control type="panel" id="$PARAM[list_id]">
+				<left>0</left>
+				<top>120</top>
+				<right>0</right>
+				<height>458</height>
+				<onclick condition="$PARAM[onclick_condition]">$PARAM[onclick_action]</onclick>
+				<include content="WidgetListCommon">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+				<visible>$PARAM[visible]</visible>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating | $PARAM[carga_externa]</visible>
+				<visible>$PARAM[fila]</visible>
+				<!-- Linux: ficha moderna (InfoWallLinuxFavLayout) con el mismo alto de fila que la tarjeta de 336. -->
+				<itemlayout width="310" height="458" condition="Skin.HasSetting(linux_theme)">
+					<control type="group">
+						<left>70</left>
+						<include content="InfoWallLinuxFavLayout">
+							<param name="w" value="310" />
+							<param name="h" value="360" />
+							<param name="img" value="238" />
+							<param name="img_left" value="36" />
+							<param name="txt_top" value="268" />
+							<param name="txt_w" value="262" />
+							<param name="txt_h" value="72" />
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="310" height="458" condition="Skin.HasSetting(linux_theme)">
+					<control type="group">
+						<left>70</left>
+						<include content="InfoWallLinuxFavLayout">
+							<param name="focused" value="true" />
+							<param name="w" value="310" />
+							<param name="h" value="360" />
+							<param name="img" value="238" />
+							<param name="img_left" value="36" />
+							<param name="txt_top" value="268" />
+							<param name="txt_w" value="262" />
+							<param name="txt_h" value="72" />
+						</include>
+					</control>
+				</focusedlayout>
+				<itemlayout width="310" height="458" condition="!Skin.HasSetting(linux_theme)">
+					<control type="group">
+						<left>70</left>
+						<include content="ViewThemeInfoWallMusicLayout">
+							<param name="main_label" value="$PARAM[main_label]" />
+							<param name="single_label" value="$PARAM[single_label]" />
+							<param name="sub_label" value="$PARAM[sub_label]" />
+							<param name="focused" value="false" />
+							<param name="card_h" value="336" />
+							<param name="img_h" value="230" />
+							<param name="txt_top" value="262" />
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="310" height="458" condition="!Skin.HasSetting(linux_theme)">
+					<control type="group">
+						<depth>DepthContentPopout</depth>
+						<left>70</left>
+						<include content="ViewThemeInfoWallMusicLayout">
+							<param name="main_label" value="$PARAM[main_label]" />
+							<param name="single_label" value="$PARAM[single_label]" />
+							<param name="sub_label" value="$PARAM[sub_label]" />
+							<param name="focused" value="true" />
+							<param name="card_h" value="336" />
+							<param name="img_h" value="230" />
+							<param name="txt_top" value="262" />
+							<param name="tcolor" value="$VAR[ThemeListFocusTextHexVar]" />
+						</include>
+					</control>
+				</focusedlayout>
+				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" target="$PARAM[widget_target]" limit="$PARAM[widget_limit]" browse="$PARAM[browse_mode]">$PARAM[content_path]</content>
+			</control>
+		</definition>
+	</include>
+</includes>
