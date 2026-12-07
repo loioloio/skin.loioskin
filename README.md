@@ -15,13 +15,13 @@
 ## Screenshots
 
 <p align="center">
-  <img src="capturas/tema1.png" alt="Theme 1" width="48%" />
-  <img src="capturas/tema2.png" alt="Theme 2" width="48%" />
-  <img src="capturas/tema3.png" alt="Theme 3" width="48%" />
-  <img src="capturas/tema4.png" alt="Theme 4" width="48%" />
-  <img src="capturas/tema5.png" alt="Theme 5" width="48%" />
-  <img src="capturas/tema6.png" alt="Theme 6" width="48%" />
-  <img src="capturas/tema7.png" alt="Theme 7" width="48%" />
+  <img src="screenshots/theme1.png" alt="Theme 1" width="48%" />
+  <img src="screenshots/theme2.png" alt="Theme 2" width="48%" />
+  <img src="screenshots/theme3.png" alt="Theme 3" width="48%" />
+  <img src="screenshots/theme4.png" alt="Theme 4" width="48%" />
+  <img src="screenshots/theme5.png" alt="Theme 5" width="48%" />
+  <img src="screenshots/theme6.png" alt="Theme 6" width="48%" />
+  <img src="screenshots/theme7.png" alt="Theme 7" width="48%" />
 </p>
 
 ## Installation
