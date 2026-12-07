@@ -28,6 +28,8 @@
 
 Download `skin.loioskin-1.0.0.zip` from [Releases](https://github.com/loioloio/skin.loioskin/releases/latest) and install it in Kodi via **Settings > Add-ons > Install from zip file**.
 
+2 - https://github.com/loioloio/loioskin
+
 ## License
 
 Based on Estuary (phil65 and Ichabod Fletchman). See [LICENSE.txt](LICENSE.txt).
